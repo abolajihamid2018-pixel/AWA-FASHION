@@ -9,13 +9,13 @@
 <meta property="og:title" content="AWA Fashion · Africa Grace. Global Style.">
 <meta property="og:description" content="Kaftans, embroidered sets and everyday pieces. Make one yours.">
 <!-- DEPLOY STEP: set og:image and og:url to absolute live URLs once the domain is known -->
-<meta property="og:image" content="assets/img/teal-kaftan-front.webp">
+<meta property="og:image" content="assets/img/cat/kaftan-03.webp">
 <meta property="og:url" content="">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eceff3'/%3E%3Cpath d='M8 46 20 18h7L15 46z' fill='%230f2440'/%3E%3Cpath d='M22 46 34 18h5L27 46z' fill='%2386acd6'/%3E%3Cpath d='M34 18h7l15 28h-7l-8-15-4 8-3-6z' fill='%230f2440'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Figtree:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/teal-kaftan-front.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/cat/kaftan-03.webp" fetchpriority="high">
 <style>
 :root{
   /* Palette sampled from the AWA studio and brand posts */
@@ -215,7 +215,7 @@ section{position:relative}
 .details{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,96px);align-items:center;background:var(--ink);color:var(--canvas);overflow:hidden}
 .details .kicker{color:#a9b6c9}
 .details .lede{color:#c6d0dd}
-.details .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:330/339;max-width:440px;justify-self:end;width:100%}
+.details .ph{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:3/4;max-width:440px;justify-self:end;width:100%}
 .details .ph img{width:100%;height:100%;object-fit:cover}
 .details .ph::before{content:"";position:absolute;inset:-30%;background:radial-gradient(circle at 70% 20%,rgba(240,194,74,.25),transparent 55%);z-index:1;pointer-events:none;opacity:.6}
 .details .ph.live::before{animation:pulse 7s ease-in-out infinite;animation-delay:-2s}
@@ -240,7 +240,7 @@ section{position:relative}
 .opt input:focus-visible + span{outline:2px solid var(--glow);outline-offset:3px}
 .sw{width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(15,36,64,.2)}
 .field{display:grid;gap:6px}
-.field label{font-size:.88rem;color:var(--ink-2)}
+.field label,.field .field-l{font-size:.88rem;color:var(--ink-2)}
 .field input,.field select,.field textarea{min-height:48px;padding:12px 14px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel);transition:border-color .3s var(--ease-out),box-shadow .3s var(--ease-out)}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(240,194,74,.35)}
 .field textarea{min-height:96px;resize:vertical}
@@ -417,6 +417,90 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:120;max-width:calc(100% - 32px);transform:translate(-50%,16px);opacity:0;background:var(--ink);color:var(--canvas);padding:12px 20px;border-radius:999px;font-size:.92rem;pointer-events:none;transition:opacity .4s var(--ease-out),transform .4s var(--ease-out)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
+/* ── Shop by collection ── */
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px)}
+.col-tile{position:relative;display:block;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--panel-2);text-decoration:none;color:var(--canvas);isolation:isolate}
+.col-tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease-out)}
+.col-tile:hover img{transform:scale(1.04)}
+.col-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,36,64,0) 30%,rgba(15,36,64,.55) 58%,rgba(15,36,64,.92) 100%);z-index:1}
+.col-tile span{text-shadow:0 1px 8px rgba(15,36,64,.5)}
+@media (max-width:480px){.col-tile span{left:12px;right:12px;bottom:12px}.col-tile b{font-size:1.15rem}.col-tile small:last-child{display:none}}
+.col-tile span{position:absolute;left:18px;right:18px;bottom:16px;z-index:2;display:grid;gap:2px}
+.col-tile b{font-family:var(--f-display);font-weight:400;font-size:clamp(1.3rem,2vw,1.7rem);line-height:1.1}
+.col-tile small{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+@media (max-width:880px){.cols{grid-template-columns:repeat(2,1fr)}}
+
+/* ── Catalogue tools ── */
+.shop-tools{display:grid;gap:14px;margin-bottom:clamp(24px,3vw,36px)}
+.search{position:relative;max-width:520px}
+.search input{width:100%;min-height:50px;padding:0 18px 0 46px;border-radius:999px;border:1px solid var(--line-strong);background:var(--panel);font-size:.95rem}
+.search input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 3px rgba(240,194,74,.35)}
+.search svg{position:absolute;left:16px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--ink-2)}
+.filters{overflow-x:auto;flex-wrap:nowrap;scrollbar-width:none;padding-bottom:2px}
+.filters::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;flex:none}
+.result-count{font-family:var(--f-mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.empty{padding:40px 0;color:var(--ink-2)}
+.card .col-l{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.card .meta{margin-top:12px;display:grid;gap:2px}
+.card h3{font-size:1.18rem}
+
+/* ── Piece page extras ── */
+.colours{display:flex;flex-wrap:wrap;gap:8px}
+.related{grid-column:1 / -1;border-top:1px solid var(--line);padding-top:32px;margin-top:8px}
+.related h3{font-family:var(--f-display);font-weight:400;font-size:1.6rem;margin-bottom:18px}
+.related .grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:720px){.related .grid{grid-template-columns:repeat(2,1fr)}}
+.avail{font-size:.88rem;color:var(--ink-2);margin-top:4px}
+
+/* ── Bag qty, checkout delivery, receipt ── */
+.bag-item .q{display:inline-flex;align-items:center;gap:4px;margin-top:6px;border:1px solid var(--line-strong);border-radius:999px}
+.bag-item .q button{width:34px;height:34px;border:0;background:none;cursor:pointer;font-size:1rem;border-radius:50%}
+.bag-item .q output{min-width:20px;text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.bag-item .acts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.req-note{font-size:.84rem;color:var(--ink-2)}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.receipt{background:#fff;color:#0f2440;border-radius:14px;padding:22px;box-shadow:inset 0 0 0 1px var(--line);font-size:.9rem}
+.receipt .r-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid #dde3ea;padding-bottom:14px;margin-bottom:14px}
+.receipt .r-top svg{width:46px;height:30px}
+.receipt .r-top b{display:block;letter-spacing:.14em;font-size:.82rem}
+.receipt .r-top small{font-family:var(--f-mono);font-size:.62rem;color:#46546a}
+.receipt dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 14px}
+.receipt dt{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:#46546a;padding-top:2px}
+.receipt dd{margin:0;word-break:break-word}
+.receipt .r-foot{margin-top:14px;font-size:.8rem;color:#46546a}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.76rem;font-weight:600}
+.pill.ok{background:#dff3e6;color:#17623d}.pill.wait{background:#fdf1d6;color:#7a5410}
+.track-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 16px}
+.track-facts div{background:var(--canvas);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.track-facts small{font-family:var(--f-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2)}
+.track-facts b{font-size:.9rem;font-weight:600}
+@media (max-width:480px){.track-facts{grid-template-columns:1fr}}
+
+/* ── Custom tailoring ── */
+.meas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.meas .field input{min-height:44px;padding:8px 12px}
+@media (max-width:720px){.meas{grid-template-columns:repeat(2,1fr)}}
+.unit{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.drop{display:grid;place-items:center;gap:6px;min-height:110px;border:1.5px dashed var(--line-strong);border-radius:14px;background:var(--panel);text-align:center;padding:16px;cursor:pointer;color:var(--ink-2);font-size:.9rem}
+.drop:hover,.drop:focus-within{border-color:var(--ink)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs figure{position:relative;margin:0;width:76px;height:76px;border-radius:10px;overflow:hidden;background:var(--panel-2)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.thumbs button{position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;border:0;background:rgba(15,36,64,.8);color:#fff;cursor:pointer;font-size:.75rem}
+.field select{min-height:48px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);background:var(--panel)}
+
+/* Custom request summary: label above value, so long labels never push values out of line */
+.ticket dl{grid-template-columns:1fr;gap:2px}
+.ticket dd{margin-bottom:8px}
+@media print{
+  body>*:not(#coLayer),.layer-head,.co-actions,#coDone .done-copy small,#coForm{display:none !important}
+  #coLayer{position:static !important;background:none !important;opacity:1 !important;visibility:visible !important}
+  #coLayer .dialog{position:static !important;transform:none !important;box-shadow:none !important;width:100% !important;max-height:none !important}
+  .receipt{box-shadow:none}
+}
+
 @media (pointer:coarse){.btn,.chip,.handle{min-height:48px}}
 
 @media (prefers-reduced-motion:reduce){
@@ -452,8 +536,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <nav aria-label="Main">
     <ul class="nav-links" id="navLinks">
       <li><a href="#edit">The Edit</a></li>
-      <li><a href="#collection">Collection</a></li>
-      <li><a href="#make">Make it yours</a></li>
+      <li><a href="#collection">Shop</a></li>
+      <li><a href="#make">Tailoring</a></li>
       <li><a href="#track">Track order</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
@@ -474,28 +558,39 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <path class="w-core" pathLength="1" d="M-20 112 C 110 30, 230 26, 350 92 S 590 168, 720 96 S 960 18, 1090 80 S 1330 150, 1460 70"/>
   </svg>
   <div class="hero-copy">
-    <p class="kicker">AWA Fashion · Kaftans &amp; embroidered sets</p>
+    <p class="kicker">AWA Fashion · Premium African menswear</p>
     <h1 class="display" id="heroTitle"><span class="l"><span>Africa Grace.</span></span><span class="l"><span>Global Style.</span></span></h1>
-    <p class="lede">Long kaftans and embroidered sets, made to stand tall and sit easy. See the pieces, then make one yours.</p>
+    <p class="lede">Kaftan sets, agbada, stitch-detail shirts, trousers and leather slides. Shop the 2026 collections, or have a piece tailored to you.</p>
     <div class="hero-actions">
-      <a class="btn btn-solid" href="#collection">See the collection</a>
-      <a class="btn btn-ghost" href="#make">Make it yours</a>
+      <a class="btn btn-solid" href="#collection">Shop the collection</a>
+      <a class="btn btn-ghost" href="#make">Get it tailored</a>
     </div>
   </div>
   <figure class="hero-figure">
-    <div class="arch"><img src="assets/img/teal-kaftan-front.webp" width="330" height="397" alt="A man in a floor-length teal kaftan with tonal chest embroidery, standing in front of the lit AWA Fashion wall" fetchpriority="high"></div>
-    <figcaption class="hero-cap"><span>Teal long kaftan</span><a href="#/piece/teal-kaftan">View piece</a></figcaption>
+    <div class="arch"><img src="assets/img/cat/kaftan-03.webp" width="904" height="1100" alt="A man in the royal purple kaftan set with embroidered motifs down the placket" fetchpriority="high"></div>
+    <figcaption class="hero-cap"><span>Royal Purple Kaftan Set</span><a href="#/piece/kaftans-03">View piece</a></figcaption>
   </figure>
   <div class="scroll-cue" aria-hidden="true"><i></i>Scroll</div>
+</section>
+
+<section id="shop" class="sec" aria-labelledby="shopTitle" style="padding-bottom:0">
+  <div class="sec-head">
+    <div>
+      <p class="kicker">Shop by collection</p>
+      <h2 class="h2" id="shopTitle">Four collections, <em>one house.</em></h2>
+    </div>
+    <p class="lede">Every piece from the 2026 catalogues, photographed in the AWA studio.</p>
+  </div>
+  <div class="cols" id="colTiles"></div>
 </section>
 
 <section id="edit" class="edit" aria-labelledby="editTitle">
   <div class="edit-intro">
     <div>
       <p class="kicker">The Edit</p>
-      <h2 class="h2" id="editTitle">Five pieces. <em>One wall of light.</em></h2>
+      <h2 class="h2" id="editTitle">Featured <em>looks.</em></h2>
     </div>
-    <p class="lede">Every look here was shot in the AWA studio. Keep scrolling and they stack up.</p>
+    <p class="lede">Five looks from the 2026 catalogues. Keep scrolling and they stack up.</p>
   </div>
   <ol class="stack" id="stack"></ol>
 </section>
@@ -527,67 +622,75 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <p class="kicker">The Collection</p>
       <h2 class="h2" id="colTitle">Shop the <em>collection.</em></h2>
     </div>
-    <div class="filters" role="group" aria-label="Filter the collection">
-      <button class="chip" aria-pressed="true" data-filter="all">All</button>
-      <button class="chip" aria-pressed="false" data-filter="men">Men</button>
-      <button class="chip" aria-pressed="false" data-filter="women">Women</button>
-      <button class="chip" aria-pressed="false" data-filter="accessories">Accessories</button>
-    </div>
+    <p class="lede">Prices are confirmed with you on WhatsApp. Order by piece name or catalogue number.</p>
+  </div>
+  <div class="shop-tools">
+    <label class="search"><span class="sr-only">Search the collection</span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><input id="q" type="search" placeholder="Search kaftans, agbada, slides, colours…" autocomplete="off"></label>
+    <div class="filters" id="filters" role="group" aria-label="Filter by collection"></div>
+    <p class="result-count" id="count" aria-live="polite"></p>
   </div>
   <div class="grid stagger" id="grid"></div>
-  <p class="note">Pieces marked Price on request are priced with you on WhatsApp, since fabric and finish change the cost. Studio photos for the newer pieces are on the way.</p>
+  <p class="empty" id="empty" hidden>No pieces match that search. Try another word, or <a href="#make">ask for it tailored</a>.</p>
 </section>
 
 <section class="details sec" aria-labelledby="detTitle">
   <div>
-    <p class="kicker">In the details</p>
-    <h2 class="h2" id="detTitle">Look <em>closer.</em></h2>
-    <p class="lede" style="margin-top:18px">A woven pattern that catches the light. A clean placket. An embroidered pocket. The small things are where a piece earns its place.</p>
+    <p class="kicker">AWA Monogram</p>
+    <h2 class="h2" id="detTitle">Embroidered <em>in-house.</em></h2>
+    <p class="lede" style="margin-top:18px">Precision stitching that turns a plain garment into a signature piece, done on our own multi-needle machine.</p>
     <ul>
-      <li><b>01</b>Embroidery placed on the placket and pocket</li>
-      <li><b>02</b>Fabrics with pattern you see up close</li>
-      <li><b>03</b>Cuts that hang straight when you stand still</li>
+      <li><b>01</b>Monograms and initials, in the thread colour you choose</li>
+      <li><b>02</b>Collars and pockets, digitised to sit exactly in place</li>
+      <li><b>03</b>Plackets and front panels for kaftans, agbada and shirts</li>
+      <li><b>04</b>Custom motifs: geometric, knotwork and diamond patterns</li>
     </ul>
+    <a class="btn btn-solid" style="margin-top:28px;background:var(--glow);border-color:var(--glow);color:var(--ink)" href="#make" id="monoCta">Request embroidery</a>
   </div>
-  <div class="ph rv" id="detailPh"><img src="assets/img/gold-jacquard-detail.webp" width="330" height="339" loading="lazy" decoding="async" alt="Close-up of a gold jacquard top with a woven floral pattern and an embroidered chest pocket"></div>
+  <div class="ph rv" id="detailPh"><img src="assets/img/cat/embroidery-01.webp" width="710" height="958" loading="lazy" decoding="async" alt="An embroidery machine stitching a white geometric border onto navy fabric"></div>
 </section>
 
 <section id="make" class="sec" aria-labelledby="makeTitle">
   <div class="sec-head">
     <div>
-      <p class="kicker">Make it yours</p>
+      <p class="kicker">Custom tailoring</p>
       <h2 class="h2" id="makeTitle">New month. New style. <em>Make it yours.</em></h2>
     </div>
-    <p class="lede">Pick a starting piece and tell us how you want it. Your request goes to AWA on WhatsApp, and we talk it through with you there.</p>
+    <p class="lede">Tell us what you want made, add your measurements and reference photos, and send it to AWA on WhatsApp. We confirm the price and timing with you there.</p>
   </div>
   <div class="make">
     <form class="make-form" id="makeForm" novalidate>
       <fieldset class="step">
-        <legend><b>01</b>Start from</legend>
-        <div class="opts" id="optPiece"></div>
+        <legend><b>01</b>What should we make?</legend>
+        <div class="opts" id="optCat"></div>
+        <div class="field"><label for="fStart">Start from a piece in the collection (optional)</label><select id="fStart" name="start"></select></div>
       </fieldset>
       <fieldset class="step">
-        <legend><b>02</b>Colour</legend>
-        <div class="opts" id="optColour"></div>
-        <div class="field"><label for="colourOther">Another colour or fabric in mind?</label><input id="colourOther" name="colourOther" placeholder="For example, wine red or a fabric you saw"></div>
-      </fieldset>
-      <fieldset class="step">
-        <legend><b>03</b>Shape</legend>
-        <div class="opts" id="optLength"></div>
+        <legend><b>02</b>Fabric and style</legend>
+        <div class="two">
+          <div class="field"><label for="fFabric">Fabric and colour</label><input id="fFabric" name="fabric" placeholder="For example, navy cashmere or wine red"></div>
+          <div class="field"><label for="fStyle">Style</label><input id="fStyle" name="style" placeholder="For example, long kaftan, short sleeves"></div>
+        </div>
         <div class="opts" id="optFit"></div>
+        <div class="opts" id="optEmb"></div>
       </fieldset>
       <fieldset class="step">
-        <legend><b>04</b>Embroidery</legend>
-        <div class="opts" id="optEmb"></div>
+        <legend><b>03</b>Measurements</legend>
+        <div class="unit"><div class="opts" id="optUnit"></div><label class="opt"><input type="checkbox" id="fHelp" name="help"><span>I need help measuring</span></label></div>
+        <div class="meas" id="meas"></div>
+      </fieldset>
+      <fieldset class="step">
+        <legend><b>04</b>Reference photos</legend>
+        <label class="drop" id="drop"><input type="file" id="fPhotos" accept="image/*" multiple><span><b>Add photos</b><br>Styles you like, or the fabric you have. Up to 6.</span></label>
+        <div class="thumbs" id="thumbs"></div>
       </fieldset>
       <fieldset class="step">
         <legend><b>05</b>About you</legend>
         <div class="two">
-          <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name" placeholder="Your name"></div>
-          <div class="field"><label for="fDate">Needed by (optional)</label><input id="fDate" name="date" type="date"></div>
+          <div class="field"><label for="fName">Your name</label><input id="fName" name="name" autocomplete="name"></div>
+          <div class="field"><label for="fPhone">Phone (optional)</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" placeholder="+234"></div>
         </div>
-        <div class="opts" id="optMeasure"></div>
-        <div class="field"><label for="fNotes">Anything else? (optional)</label><textarea id="fNotes" name="notes" placeholder="The occasion, a photo you will send, or a detail you love"></textarea></div>
+        <div class="field"><label for="fDate">Needed by (optional)</label><input id="fDate" name="date" type="date"></div>
+        <div class="field"><label for="fNotes">Anything else? (optional)</label><textarea id="fNotes" name="notes" placeholder="The occasion, a detail you love, or anything we should know"></textarea></div>
       </fieldset>
     </form>
     <aside class="ticket" aria-labelledby="ticketTitle">
@@ -598,8 +701,9 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       </svg>
       <h3 id="ticketTitle">A piece made yours</h3>
       <dl id="ticketList"></dl>
-      <a class="btn btn-wa" id="sendBtn" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Send on WhatsApp</a>
-      <small>This opens WhatsApp with your request written out. Nothing is sent until you press send there. Custom pieces are priced and paid after AWA confirms them with you.</small>
+      <p class="co-err" id="makeErr" role="alert"></p>
+      <button class="btn btn-wa" type="button" id="sendBtn"><svg aria-hidden="true"><use href="#wa"/></svg>Send request on WhatsApp</button>
+      <small id="sendNote">This opens WhatsApp with your request written out. Nothing is sent until you press send there.</small>
     </aside>
   </div>
 </section>
@@ -626,7 +730,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <p class="kicker">The House</p>
       <h2 class="h2" id="houseTitle">Africa Grace. <em>Global Style.</em></h2>
       <p>That line is the whole brief. AWA Fashion makes native wear for now: long kaftans, embroidered sets and easy everyday pieces, all shot against the lit wall of our own studio.</p>
-      <p>Follow the new pieces as they land on Instagram and TikTok at @fashionwithawa.</p>
+      <p>Follow the new pieces as they land on Instagram at @fashion.with.awa.</p>
     </div>
     <figure class="p1 rv"><div class="ph"><img src="assets/img/butter-set-seated.webp" width="330" height="397" loading="lazy" decoding="async" alt="A man in a butter yellow embroidered set seated on a cream sofa in the AWA studio"></div><figcaption>The studio</figcaption></figure>
     <figure class="p2 rv"><div class="ph"><img src="assets/img/joggers-rack.webp" width="330" height="397" loading="lazy" decoding="async" alt="Grey, black and brown joggers hanging on wooden AWA Fashion hangers"></div><figcaption>On the rail</figcaption></figure>
@@ -639,7 +743,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
   <p class="lede">The quickest way to order or ask about a piece is WhatsApp. We reply there.</p>
   <a class="btn btn-wa" data-wa="Hello AWA Fashion, I would like to place an order." href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Chat on WhatsApp<span class="sr-only"> (opens WhatsApp)</span></a>
   <div class="handles">
-    <a class="handle" href="https://www.instagram.com/fashionwithawa/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>@fashionwithawa</a>
+    <a class="handle" href="https://www.instagram.com/fashion.with.awa/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#ig"/></svg>@fashion.with.awa</a>
     <a class="handle" href="https://www.tiktok.com/@fashionwithawa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#tt"/></svg>@fashionwithawa</a>
     <a class="handle" href="tel:+2349073757945">+234 907 375 7945</a>
   </div>
@@ -660,7 +764,8 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     <div class="layer-head"><h2 id="bagTitle">Your bag</h2><button class="x" type="button" data-close aria-label="Close your bag">✕</button></div>
     <div class="bag-items" id="bagItems"></div>
     <div class="bag-foot" id="bagFoot">
-      <div class="total"><span>Total</span><b id="bagTotal">₦0</b></div>
+      <div class="total"><span>Subtotal</span><b id="bagTotal">₦0</b></div>
+      <p class="req-note" id="bagReq" hidden></p>
       <button class="btn btn-solid" type="button" id="bagCheckout">Checkout</button>
       <a class="btn btn-wa" id="bagWa" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a>
     </div>
@@ -677,7 +782,16 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
         <div class="field"><label for="coPhone">Phone</label><input id="coPhone" name="phone" type="tel" autocomplete="tel" placeholder="+234"></div>
       </div>
       <div class="field"><label for="coEmail">Email (for your Paystack receipt)</label><input id="coEmail" name="email" type="email" autocomplete="email"></div>
-      <div class="field"><label for="coAddr">Delivery address</label><textarea id="coAddr" name="address" autocomplete="street-address"></textarea></div>
+      <div class="field"><span class="field-l" id="coMethodL">Delivery</span><div class="seg opts" id="coMethod" role="radiogroup" aria-labelledby="coMethodL">
+        <label class="opt"><input type="radio" name="method" value="Delivery" checked><span>Deliver to me</span></label>
+        <label class="opt"><input type="radio" name="method" value="Pickup"><span>Pick up at the AWA store</span></label></div></div>
+      <div id="coShip">
+        <div class="two">
+          <div class="field"><label for="coState">State</label><input id="coState" name="state" autocomplete="address-level1" placeholder="Lagos"></div>
+          <div class="field"><label for="coCity">City or area</label><input id="coCity" name="city" autocomplete="address-level2" placeholder="Ikeja"></div>
+        </div>
+        <div class="field" style="margin-top:14px"><label for="coAddr">Street address</label><textarea id="coAddr" name="address" autocomplete="street-address"></textarea></div>
+      </div>
       <p class="co-note" id="coNote"></p>
       <p class="co-err" id="coErr" role="alert"></p>
       <div class="co-actions">
@@ -687,15 +801,16 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
     </form>
     <div id="coDone" hidden>
       <div class="done-copy">
-        <p class="kicker">Payment received</p>
+        <p class="kicker" id="coDoneKicker">Payment received</p>
         <h3>Thank you, <span id="coDoneName"></span>.</h3>
-        <p>Your order reference:</p>
-        <p class="ref" id="coRef"></p>
-        <small>Keep this reference. You can use it to track your order on this site.</small>
+        <small id="coDoneNote">Keep this reference. You can use it to track your order on this site.</small>
       </div>
-      <div class="co-actions">
-        <a class="btn btn-wa" id="coConfirm" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Send confirmation on WhatsApp</a>
+      <div class="receipt" id="receipt"></div>
+      <div class="co-actions" style="margin-top:16px">
+        <a class="btn btn-wa" id="coConfirm" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Send to AWA on WhatsApp</a>
+        <button class="btn btn-ghost" type="button" id="coPrint">Save or print receipt</button>
         <a class="btn btn-ghost" id="coTrack" href="#track">Track this order</a>
+        <button class="btn btn-ghost" type="button" id="coClear" hidden>Clear my bag</button>
       </div>
     </div>
   </div>
@@ -704,7 +819,7 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 <div class="layer" id="sgLayer" hidden>
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="sgTitle">
     <div class="layer-head"><h2 id="sgTitle">Size guide</h2><button class="x" type="button" data-close aria-label="Close size guide">✕</button></div>
-    <p class="lede" style="margin-top:12px">A general guide in centimetres. AWA confirms your fit with you on WhatsApp.</p>
+    <p class="lede" style="margin-top:12px">A general guide for clothing, in centimetres. AWA confirms your fit with you on WhatsApp. For slides and sandals, choose your usual EU shoe size.</p>
     <div style="overflow-x:auto">
       <table class="size-table">
         <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hip</th></tr></thead>
@@ -738,9 +853,12 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <p class="kicker" id="pieceCat"></p>
       <h2 id="pieceName"></h2>
       <p class="piece-price" id="piecePrice">Price on request</p>
+      <p class="avail" id="pieceAvail"></p>
       <p class="desc" id="pieceDesc"></p>
       <h4>What you can see</h4>
       <ul id="pieceDetails"></ul>
+      <h4 id="colLbl">Colour</h4>
+      <div class="colours" id="pieceColours" role="group" aria-labelledby="colLbl"></div>
       <h4 id="sizeLbl">Size</h4>
       <div class="sizes" id="pieceSizes" role="group" aria-labelledby="sizeLbl"></div>
       <button type="button" class="linkish" id="sgOpen">Size guide</button>
@@ -749,9 +867,10 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
       <div class="piece-actions">
         <button class="btn btn-solid" type="button" id="pieceAdd">Add to bag</button>
         <a class="btn btn-wa" id="pieceAsk" href="#contact" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#wa"/></svg>Order on WhatsApp</a>
-        <a class="btn btn-ghost" id="pieceMake" href="#make">Make it yours</a>
+        <a class="btn btn-ghost" id="pieceMake" href="#make">Get it tailored</a>
       </div>
     </div>
+    <section class="related" aria-labelledby="relTitle"><h3 id="relTitle">You may also like</h3><div class="grid" id="related"></div></section>
   </div>
 </div>
 
@@ -763,8 +882,6 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 const WHATSAPP_NUMBER = '2349073757945';
 const waLink = msg => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
 
-const SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'Custom'];   // default sizes when a piece lists none
-const SIGNATURE = 'teal-kaftan';            // the piece featured in The Signature
 
 // Paystack public key from dashboard.paystack.com (Settings, API Keys). Starts with pk_test_ or pk_live_.
 // Never put the secret key (sk_) here. Empty keeps card payment off and checkout goes to WhatsApp.
@@ -780,99 +897,140 @@ const FIREBASE = {
   appId: '1:162922929354:web:6abd4688b4c3378605a833'
 };
 
-// ── Pieces ─────────────────────────────────────────────────────────
-// price: naira, or null for "Price on request" (no Add to bag; ordered on WhatsApp).
-// gender: men | women | accessories (the collection filters). imgs: [] shows a styled placeholder.
-// sizes / unavail: sizes offered and sizes out of stock. tag: small label on the card.
+// ── Catalogue ──────────────────────────────────────────────────────
+// Taken from AWA's 2026 catalogues (Kaftan, Monogram, Trousers, Slides). Every catalogue piece is
+// "price on request", so price is null: it can still go in the bag and is ordered on WhatsApp.
+// Set a price in naira (e.g. price: 85000) and that piece becomes payable with Paystack.
 const IMG = 'assets/img/';
-const pieces = [
-  { slug:'teal-kaftan', price:null, gender:'men', name:'Teal Long Kaftan', tone:'Deep teal', cat:'kaftan', catLabel:'Kaftan',
-    imgs:[['teal-kaftan-front','Front view of the floor-length teal kaftan'],['teal-kaftan-side','Side view of the teal kaftan showing its full length']],
-    line:'Floor length, deep teal, with tonal embroidery down the chest.',
-    desc:'A floor-length kaftan in deep teal. The embroidery stays tone on tone, so the colour does the talking.',
-    details:['Floor-length cut','Tonal embroidery on the chest','Long sleeves'] },
-  { slug:'butter-set', price:null, gender:'men', name:'Butter Embroidered Set', tone:'Butter yellow', cat:'set', catLabel:'Two-piece set',
-    imgs:[['butter-set-front','Front view of the butter yellow embroidered top and trousers'],['butter-set-seated','The butter yellow set worn seated on a sofa']],
-    line:'Soft butter yellow with geometric embroidery on the placket and pocket.',
-    desc:'A top and trousers in soft butter yellow. Dark geometric embroidery runs down the placket and frames the chest pocket.',
-    details:['Top and matching trousers','Geometric embroidery on the placket','Embroidered chest pocket'] },
-  { slug:'pinstripe-set', price:null, gender:'men', name:'Black Pinstripe Set', tone:'Black pinstripe', cat:'set', catLabel:'Two-piece set',
-    imgs:[['pinstripe-set-front','Front view of the black pinstripe set with white embroidered placket'],['pinstripe-set-stride','The black pinstripe set in a relaxed stance']],
-    line:'Fine pinstripe with a white embroidered placket and outlined pocket.',
-    desc:'Black with a fine white pinstripe. A white embroidered placket and an outlined chest pocket keep it sharp.',
-    details:['Pinstripe fabric','White embroidery down the placket','Outlined chest pocket'] },
-  { slug:'olive-set', price:null, gender:'men', name:'Olive Embroidered Set', tone:'Deep olive', cat:'set', catLabel:'Two-piece set',
-    imgs:[['olive-set','Front view of the deep olive set with white embroidery']],
-    line:'Deep olive with white embroidery on the placket, pocket and hem.',
-    desc:'A deep olive top with white embroidery placed on the placket, the chest pocket and both front hem panels.',
-    details:['Embroidered placket','Embroidered chest pocket','Embroidered hem panels'] },
-  { slug:'sky-kaftan', price:null, gender:'men', name:'Sky Blue Kaftan', tone:'Sky blue', cat:'kaftan', catLabel:'Kaftan',
-    imgs:[['sky-kaftan','Front view of the long sky blue kaftan with stitched lines across the chest']],
-    line:'Clear sky blue with fine stitched lines across the chest.',
-    desc:'A long kaftan in clear sky blue. Fine stitched lines cross the chest, and nothing else gets in the way.',
-    details:['Long cut','Stitched lines across the chest','Long sleeves'] },
-  { slug:'black-kaftan', price:null, gender:'men', name:'Black Kaftan', tone:'Black', cat:'kaftan', catLabel:'Kaftan',
-    imgs:[['black-kaftan','Front view of the long plain black kaftan']],
-    line:'Plain black, long, and quiet on purpose.',
-    desc:'A long black kaftan with a fine stitched placket. Plain on purpose, easy to wear anywhere.',
-    details:['Long cut','Stitched placket','Long sleeves'] },
-  { slug:'joggers', price:null, gender:'men', name:'Everyday Joggers', tone:'Grey · Black · Brown', cat:'everyday', catLabel:'Everyday',
-    imgs:[['joggers-rack','Grey, black and brown joggers on AWA hangers']],
-    line:'Relaxed joggers in grey, black and brown.',
-    desc:'Relaxed joggers with a drawstring waist, shown here in grey, black and brown.',
-    details:['Drawstring waist','Relaxed leg','Three colours shown'] },
-  // From the AWA store catalogue (studio photos to come)
-  { slug:'grace-gown', price:195000, gender:'women', tag:'Signature', name:'AWA Grace Signature Gown', tone:'Ankara silk', catLabel:'Signature Collection', imgs:[],
-    sizes:['XS','S','M','L','XL'], unavail:[],
-    line:'Hand-beaded, floor length, cut from an Ankara-silk blend.',
-    desc:'Our most requested piece. A hand-beaded, floor-length gown cut from a premium Ankara-silk blend, with every stitch done in-house by our tailors. This is the dress people remember you in.',
-    details:['Hand-beaded','Floor-length cut','Ankara-silk blend'] },
-  { slug:'executive-blazer', price:85000, gender:'men', tag:'New', name:'The Executive Blazer', tone:'Wool blend', catLabel:"Men's Tailoring", imgs:[],
-    sizes:['S','M','L','XL','XXL'], unavail:[],
-    line:'Slim lapels and structured shoulders in a premium wool blend.',
-    desc:'A power statement cut from premium wool blend fabric. Slim lapels and structured shoulders, made to own any boardroom.',
-    details:['Premium wool blend','Slim lapels','Structured shoulders'] },
-  { slug:'lagos-power-suit', price:145000, gender:'men', tag:'Bestseller', name:'Lagos Power Suit', tone:'Two-piece', catLabel:"Men's Collection", imgs:[],
-    sizes:['S','M','L','XL','XXL'], unavail:['S'],
-    line:'Our signature two-piece: African craftsmanship, a sharp modern cut.',
-    desc:'Our signature two-piece suit. Traditional African craftsmanship meets a sharp modern cut, a true investment piece.',
-    details:['Two-piece suit','Sharp modern cut','Made by AWA tailors'] },
-  { slug:'grace-wrap-dress', price:62000, gender:'women', tag:'New', name:'Grace Wrap Dress', tone:'Ankara trim', catLabel:"Women's Collection", imgs:[],
-    sizes:['XS','S','M','L','XL'], unavail:[],
-    line:'A flowing wrap dress with our signature Ankara trim.',
-    desc:'Flowing, elegant and easy to wear. This wrap dress in our signature Ankara-trim fabric turns every entrance into an occasion.',
-    details:['Wrap silhouette','Signature Ankara trim','Flowing fit'] },
-  { slug:'ankara-accent-shirt', price:38000, gender:'men', name:'Ankara Accent Shirt', tone:'White Oxford', catLabel:"Men's Collection", imgs:[],
-    sizes:['S','M','L','XL','XXL'], unavail:['XXL'],
-    line:'A white Oxford shirt with bold Ankara cuffs and collar.',
-    desc:'A classic white Oxford shirt with bold Ankara cuff and collar accents. The bridge between heritage and everyday style.',
-    details:['White Oxford cotton','Ankara collar','Ankara cuffs'] },
-  { slug:'statement-kick-set', price:55000, gender:'accessories', tag:'Limited', name:'Statement Kick Set', tone:'Sneakers', catLabel:'Accessories', imgs:[],
-    sizes:['40','41','42','43','44','45'], unavail:['40'],
-    line:'Hand-crafted sneakers with woven Kente-inspired detail.',
-    desc:'Limited edition hand-crafted sneakers with woven Kente-inspired detailing. Only 50 pairs available worldwide.',
-    details:['Hand-crafted','Kente-inspired woven detail','Limited edition'] },
-  { slug:'eko-linen-trousers', price:42000, gender:'women', name:'Eko Linen Trousers', tone:'Earth tones', catLabel:"Women's Collection", imgs:[],
-    sizes:['XS','S','M','L','XL','XXL'], unavail:[],
-    line:'Breathable wide-leg linen in earth tones.',
-    desc:'Breathable, wide-leg linen trousers in earth tones. Relaxed tailoring with Lagos coastal ease, right for most occasions.',
-    details:['Breathable linen','Wide leg','Earth tones'] },
+const COLLECTIONS = [
+  { id:'kaftans',    name:'Kaftans & Agbada',        cover:'cat/kaftan-13',   blurb:'Kaftan sets and agbada' },
+  { id:'monogram',   name:'The Monogram Collection', cover:'cat/monogram-03', blurb:'Stitch-detail kaftans & shirts' },
+  { id:'trousers',   name:'Trousers & Shorts',       cover:'cat/trousers-02', blurb:'Prints, cargos and easy colours' },
+  { id:'footwear',   name:'Slides & Sandals',        cover:'cat/slides-07',   blurb:'Premium leather slides' },
+  { id:'tailoring',  name:'Tailoring',               cover:null, blurb:'' },
+  { id:'womenswear', name:'Womenswear',              cover:null, blurb:'' },
 ];
-const EDIT = ['teal-kaftan','butter-set','pinstripe-set','olive-set','sky-kaftan'];
+const TILES = ['kaftans', 'monogram', 'trousers', 'footwear'];
+const CLOTHING = ['S', 'M', 'L', 'XL', 'XXL', 'Custom'];
+const SHOES = ['39', '40', '41', '42', '43', '44', '45', '46'];
+const SIZES = CLOTHING;
+const SIGNATURE = 'kaftans-14';            // the piece featured in The Signature
+const EDIT = ['kaftans-01', 'kaftans-09', 'monogram-03', 'kaftans-13', 'trousers-02'];
+
+// [name, colour (or [colours]), [three details]] in catalogue order
+const CATALOGUE = {
+  kaftans: ['kaftan', 'Kaftan Collection', [
+    ['Ivory Embroidered Kaftan Set', 'Ivory', ['Round neck, relaxed fit', 'Eyelet-style textured fabric', 'Paired with matching trousers']],
+    ['Black Pinstripe Kaftan Set', 'Black pinstripe', ['Fine pinstripe fabric', 'Embroidered chest and pocket detail', 'Paired with matching trousers']],
+    ['Royal Purple Kaftan Set', 'Royal purple', ['Round neck, wide sleeves', 'Embroidered motifs down the placket', 'Paired with matching trousers']],
+    ['Forest Olive Embroidered Kaftan', 'Forest olive', ['Embroidered chest and side pockets', 'Long, tailored kaftan length', 'Paired with black trousers']],
+    ['Deep Green Kaftan Set', 'Deep green', ['Round neck with chest pocket', 'Fine line detail at the hem', 'Paired with matching trousers']],
+    ['Cream Pinstripe Kaftan', 'Cream pinstripe', ['Fine pinstripe fabric', 'Chevron-stitched placket and pocket', 'Relaxed, flowing fit']],
+    ['Navy Embroidered Kaftan', 'Navy', ['Embroidered placket and chest pocket', 'Round neck, long sleeves', 'Paired with black trousers']],
+    ['Plum Short-Sleeve Kaftan Set', 'Plum', ['Short-sleeve kaftan top', 'Cropped wide-leg trousers', 'Clean, minimal finish']],
+    ['Chocolate Brown Agbada Set', 'Chocolate brown', ['Flowing agbada outer layer', 'Gold and tan embroidered front panel', 'Worn over a matching outfit']],
+    ['Sand Gold Kaftan Set', 'Sand gold', ['Embroidered placket and chest pocket', 'Round neck, long sleeves', 'Paired with matching trousers']],
+    ['Teal Kaftan Set', 'Teal', ['Contrast black chest pocket', 'Round neck, long sleeves', 'Paired with matching trousers']],
+    ['Royal Blue Kaftan Set', 'Royal blue', ['Clean, classic round neck', 'Long sleeves, relaxed fit', 'Paired with matching trousers']],
+    ['Burgundy Embroidered Kaftan Set', 'Burgundy', ['Gold and orange embroidered chest panel', 'Round neck, long sleeves', 'Paired with matching trousers']],
+    ['Navy Agbada Set', 'Navy', ['Agbada layer with white embroidery', 'Embroidered front panel', 'Paired with matching trousers']],
+  ]],
+  monogram: ['monogram', 'Monogram Collection', [
+    ['Olive Green Stitch-Detail Kaftan', 'Olive green', ['Tonal stitched lines across the chest and front', 'Round neck, long sleeves', 'Soft-drape fabric']],
+    ['Lime Green Kaftan', 'Lime green', ['Fine stitched lines at the chest and neckline', 'Round neck, long sleeves', 'Full-length, relaxed fit']],
+    ['Mauve Stitch-Detail Kaftan', 'Mauve', ['Tonal stitching across the yoke and chest', 'Round neck, long sleeves', 'Full-length, relaxed fit']],
+    ['Cream Stitch-Detail Kaftan', 'Cream', ['Raised stitched lines down the front', 'Clean, minimal finish', 'Shown at the AWA Fashion store']],
+    ['Stitch-Detail Round-Neck Shirt', ['Cream', 'Chocolate brown', 'Sky blue'], ['Round-neck shirt with stitched-line detail', 'Comes in cream, chocolate brown and sky blue', 'AWA label at the neck']],
+    ['Fine-Stitch Round-Neck Shirt', ['Mustard', 'Forest green', 'Burgundy'], ['Round-neck shirt with fine stitched detail', 'Comes in mustard, forest green and burgundy', 'AWA label at the neck']],
+  ]],
+  trousers: ['trousers', 'Trousers Collection', [
+    ['Green Floral Print Wide-Leg Trousers', 'Green floral print', ['Wide-leg, relaxed fit', 'Elastic drawstring waist', 'Black contrast panel detail']],
+    ['Kente-Inspired Print Wide-Leg Trousers', 'Black, gold and red print', ['Wide-leg, relaxed fit', 'Bold black, gold and red print', 'Black contrast panel detail']],
+    ['Blue Adire Print Cargo Trousers', 'Blue adire print', ['Wide-leg cargo cut', 'Navy cargo pocket and contrast panel', 'Blue adire-style tie-dye print']],
+    ['Navy Tri-Stripe Cargo Shorts', 'Navy', ['Knee-length cargo shorts', 'Side pocket with white stripe detail', 'Drawstring waist']],
+    ['Navy Piped Straight-Leg Trousers', 'Navy', ['Straight, slightly tapered leg', 'White piping curving down the front', 'Elasticated waist']],
+    ['Emerald Green Cargo Trousers', 'Emerald green', ['Relaxed straight leg', 'Side cargo pocket', 'Drawstring waist']],
+    ['Heather Grey Contrast-Hem Shorts', 'Heather grey', ['Soft heather-grey knit', 'Contrast white inner hem', 'Drawstring waist']],
+    ['Sage Relaxed Drawstring Trousers', 'Sage', ['Relaxed straight leg', 'Drawstring waist', 'Easy, flowing drape']],
+  ]],
+  footwear: ['slides', 'Slides Collection', [
+    ['Tan Circle-Strap Slide', 'Tan', ['Circular overlay strap detail', 'Smooth tan-brown leather', 'Flat sole with square toe']],
+    ['Black Circle-Strap Slide', 'Black', ['Circular overlay strap detail', 'Smooth black leather', 'Flat sole with square toe']],
+    ['Chestnut Wide-Band Slide', 'Chestnut', ['Wide leather band with cut-out detail', 'Brown leather footbed', 'Slip-on, square toe']],
+    ['Brown Toe-Post Sandal', 'Brown', ['Classic toe-post style', 'Smooth brown leather straps', 'Metal logo plate detail']],
+    ['Olive Strap Slide', 'Olive', ['Soft olive-khaki leather', 'Interlocking strap detail', 'Slip-on, flat sole']],
+    ['Gold-Ring Buckle Slide', 'Dark brown and tan', ['Dark leather band with gold ring detail', 'Tan leather footbed', 'Slip-on, flat sole']],
+    ['Tan Woven-Strap Slide', 'Tan', ['Interwoven leather straps', 'Bright tan leather', 'Black sole for contrast']],
+    ['Crimson Square-Toe Slide', 'Crimson', ['Wide leather band, square toe', 'Red leather footbed', 'Stitched strap detail']],
+    ['Crimson H-Cut Slide', 'Crimson', ['H-cut leather band', 'Red leather footbed', 'Textured leather finish']],
+    ['Black Woven-Strap Slide', 'Black', ['Crossed, woven leather straps', 'Black leather footbed', 'Slip-on, flat sole']],
+    ['Black H-Cut Slide', 'Black', ['H-cut leather band', 'Textured black footbed', 'Slip-on, flat sole']],
+    ['Black Wide-Band Slide', 'Black', ['Wide leather band with cut-out', 'Black leather footbed', 'Slip-on, square toe']],
+    ['Black Knot-Strap Slide', 'Black', ['Soft knotted strap detail', 'Smooth black leather', 'Flat, square-toe sole']],
+    ['Espresso Knot-Strap Slide', 'Espresso', ['Twisted knot strap detail', 'Espresso brown leather', 'Soft grey footbed']],
+    ['Espresso Cross-Strap Slide', 'Espresso', ['Wide crossover straps', 'Espresso brown leather', 'Soft grey footbed']],
+    ['Ash Grey Toe-Ring Sandal', 'Ash grey', ['Toe-ring design', 'Grey straps with perforated detail', 'Black sole']],
+    ['Black Suede Chunky Loafer', 'Black', ['Suede-finish upper', 'Metal buckle detail', 'Chunky treaded sole']],
+  ]],
+};
+const pieces = [];
+for (const [col, [prefix, label, rows]] of Object.entries(CATALOGUE)) rows.forEach(([name, colour, details], i) => {
+  const nn = String(i + 1).padStart(2, '0');
+  pieces.push({ slug: `${col === 'footwear' ? 'slides' : col}-${nn}`, col, no: `${label} No. ${nn}`, name, price: null,
+    colours: Array.isArray(colour) ? colour : [colour], details,
+    sizes: col === 'footwear' ? SHOES : CLOTHING,
+    imgs: [[`cat/${prefix}-${nn}`, `${name}, ${Array.isArray(colour) ? colour.join(', ') : colour}`]] });
+});
+// Studio pieces photographed for Instagram (not in the catalogues)
+pieces.push(
+  { slug:'teal-kaftan', col:'kaftans', no:'Studio piece', name:'Teal Long Kaftan', price:null, colours:['Deep teal'], sizes:CLOTHING,
+    imgs:[['teal-kaftan-front','Front view of the floor-length teal kaftan'],['teal-kaftan-side','Side view of the teal kaftan showing its full length']],
+    details:['Floor-length cut','Tonal embroidery on the chest','Long sleeves'] },
+  { slug:'sky-kaftan', col:'kaftans', no:'Studio piece', name:'Sky Blue Kaftan', price:null, colours:['Sky blue'], sizes:CLOTHING,
+    imgs:[['sky-kaftan','Front view of the long sky blue kaftan with stitched lines across the chest']],
+    details:['Long cut','Stitched lines across the chest','Long sleeves'] },
+  { slug:'black-kaftan', col:'kaftans', no:'Studio piece', name:'Black Kaftan', price:null, colours:['Black'], sizes:CLOTHING,
+    imgs:[['black-kaftan','Front view of the long plain black kaftan']],
+    details:['Long cut','Stitched placket','Long sleeves'] },
+  { slug:'joggers', col:'trousers', no:'Studio piece', name:'Everyday Joggers', price:null, colours:['Grey','Black','Brown'], sizes:CLOTHING,
+    imgs:[['joggers-rack','Grey, black and brown joggers on AWA hangers']],
+    details:['Drawstring waist','Relaxed leg','Grey, black and brown'] },
+);
+// From the original store listing (no studio photos yet)
+pieces.push(
+  { slug:'grace-gown', col:'womenswear', no:'Signature Collection', tag:'Signature', name:'AWA Grace Signature Gown', price:195000, colours:['Ankara silk'], imgs:[],
+    sizes:['XS','S','M','L','XL'], unavail:[], details:['Hand-beaded','Floor-length cut','Ankara-silk blend'] },
+  { slug:'executive-blazer', col:'tailoring', no:"Men's Tailoring", tag:'New', name:'The Executive Blazer', price:85000, colours:['As shown'], imgs:[],
+    sizes:['S','M','L','XL','XXL'], unavail:[], details:['Premium wool blend','Slim lapels','Structured shoulders'] },
+  { slug:'lagos-power-suit', col:'tailoring', no:"Men's Collection", tag:'Bestseller', name:'Lagos Power Suit', price:145000, colours:['As shown'], imgs:[],
+    sizes:['S','M','L','XL','XXL'], unavail:['S'], details:['Two-piece suit','Sharp modern cut','Made by AWA tailors'] },
+  { slug:'grace-wrap-dress', col:'womenswear', no:"Women's Collection", tag:'New', name:'Grace Wrap Dress', price:62000, colours:['Ankara trim'], imgs:[],
+    sizes:['XS','S','M','L','XL'], unavail:[], details:['Wrap silhouette','Signature Ankara trim','Flowing fit'] },
+  { slug:'ankara-accent-shirt', col:'tailoring', no:"Men's Collection", name:'Ankara Accent Shirt', price:38000, colours:['White Oxford'], imgs:[],
+    sizes:['S','M','L','XL','XXL'], unavail:['XXL'], details:['White Oxford cotton','Ankara collar','Ankara cuffs'] },
+  { slug:'statement-kick-set', col:'footwear', no:'Accessories', tag:'Limited', name:'Statement Kick Set', price:55000, colours:['As shown'], imgs:[],
+    sizes:['40','41','42','43','44','45'], unavail:['40'], details:['Hand-crafted','Kente-inspired woven detail','Limited edition'] },
+  { slug:'eko-linen-trousers', col:'womenswear', no:"Women's Collection", name:'Eko Linen Trousers', price:42000, colours:['Earth tones'], imgs:[],
+    sizes:['XS','S','M','L','XL','XXL'], unavail:[], details:['Breathable linen','Wide leg','Earth tones'] },
+);
+const colById = Object.fromEntries(COLLECTIONS.map(c => [c.id, c]));
 const bySlug = Object.fromEntries(pieces.map(p => [p.slug, p]));
 const src = n => IMG + n + '.webp';
+const srcSm = n => IMG + n + (n.startsWith('cat/') ? '-sm' : '') + '.webp';
 
 // ── Shared helpers ─────────────────────────────────────────────────
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const smooth = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
 const reduceQ = matchMedia('(prefers-reduced-motion: reduce)');
 const fmt = n => '₦' + n.toLocaleString('en-NG');
 const priceOf = p => p.price ?? null;
-const tile = p => `<div class="ph-tile" aria-hidden="true"><svg><use href="#mark"/></svg><span class="ph-ini">${esc(p.name.replace(/^(The|AWA) /, '')[0])}</span><span class="ph-note">Photo coming soon</span></div>`;
-const firstMedia = (p, attrs) => p.imgs.length ? `<img src="${src(p.imgs[0][0])}" ${attrs} alt="${esc(p.imgs[0][1])}">` : tile(p);
 const priceLabel = p => priceOf(p) == null ? 'Price on request' : fmt(priceOf(p));
+const tile = p => `<div class="ph-tile" aria-hidden="true"><svg><use href="#mark"/></svg><span class="ph-ini">${esc(p.name.replace(/^(The|AWA) /, '')[0])}</span><span class="ph-note">Photo coming soon</span></div>`;
+const cardMedia = (p, lazy = true) => p.imgs.length ? `<img src="${srcSm(p.imgs[0][0])}" width="420" height="560" ${lazy ? 'loading="lazy"' : ''} decoding="async" alt="${esc(p.imgs[0][1])}">` : tile(p);
+const colourText = p => p.colours.join(', ');
+const newRef = prefix => prefix + Date.now().toString(36).toUpperCase().slice(-6) + Math.random().toString(36).slice(2, 4).toUpperCase();
+const today = () => new Date().toLocaleString('en-GB', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
 
 // Scroll lock shared by the piece page and every layer
 const locks = new Set();
@@ -903,6 +1061,10 @@ function getDb() {
   }
   return dbPromise;
 }
+// Saving an order for tracking is best effort: the customer's order never depends on it
+const saveOrder = (ref, data) => getDb().then(db => db && db.collection('orders').doc(ref).set({
+  ...data, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+})).catch(() => {});
 
 document.querySelectorAll('[data-wa]').forEach(a => a.href = waLink(a.dataset.wa));
 $('#yr').textContent = new Date().getFullYear();
@@ -918,23 +1080,48 @@ menuBtn.addEventListener('click', () => {
 });
 navLinks.addEventListener('click', e => { if (e.target.closest('a')) { navLinks.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); } });
 
-// ── Collection grid ────────────────────────────────────────────────
-const grid = $('#grid');
-grid.innerHTML = pieces.map(p => `
-  <a class="card rv" href="#/piece/${p.slug}" data-cat="${p.gender}">
+// ── Shop by collection ─────────────────────────────────────────────
+$('#colTiles').innerHTML = TILES.map(id => {
+  const c = colById[id], n = pieces.filter(p => p.col === id).length;
+  return `<a class="col-tile rv" href="#collection" data-col="${id}"><img src="${srcSm(c.cover)}" width="420" height="560" loading="lazy" decoding="async" alt=""><span><small>${n} pieces</small><b>${esc(c.name)}</b><small>${esc(c.blurb)}</small></span></a>`;
+}).join('');
+
+// ── Catalogue: grid, filters, search ───────────────────────────────
+const grid = $('#grid'), qEl = $('#q');
+const card = p => `
+  <a class="card" href="#/piece/${p.slug}" data-slug="${p.slug}">
     <div class="ph">
       ${p.tag ? `<span class="tag${p.tag === 'Signature' || p.tag === 'Limited' ? ' gold' : ''}">${esc(p.tag)}</span>` : ''}
-      ${firstMedia(p, 'width="330" height="397" loading="lazy" decoding="async"')}
-      ${p.imgs[1] ? `<img class="alt" src="${src(p.imgs[1][0])}" width="330" height="397" loading="lazy" decoding="async" alt="">` : ''}
+      ${cardMedia(p)}
     </div>
-    <div class="meta"><h3>${esc(p.name)}</h3><span class="tone">${esc(p.tone)}</span></div>
-    <p class="price">${priceLabel(p)}</p>
-  </a>`).join('');
-document.querySelectorAll('.chip[data-filter]').forEach(btn => btn.addEventListener('click', () => {
-  document.querySelectorAll('.chip[data-filter]').forEach(b => b.setAttribute('aria-pressed', b === btn));
-  const f = btn.dataset.filter;
-  grid.querySelectorAll('.card').forEach(c => { c.hidden = !(f === 'all' || c.dataset.cat === f); });
-}));
+    <div class="meta"><span class="col-l">${esc(colById[p.col].name)}</span><h3>${esc(p.name)}</h3><p class="price">${priceLabel(p)}</p></div>
+  </a>`;
+grid.innerHTML = pieces.map(card).join('');
+const cards = [...grid.children];
+const hay = Object.fromEntries(pieces.map(p => [p.slug, [p.name, p.no, colourText(p), ...p.details].join(' ').toLowerCase()]));   // collection names left out: "agbada" should not match every kaftan
+$('#filters').innerHTML = [['all', 'All'], ...COLLECTIONS.filter(c => pieces.some(p => p.col === c.id)).map(c => [c.id, c.name])]
+  .map(([id, n]) => `<button class="chip" type="button" aria-pressed="${id === 'all'}" data-filter="${id}">${esc(n)}</button>`).join('');
+let colFilter = 'all';
+function applyFilters() {
+  const words = qEl.value.toLowerCase().split(/\s+/).filter(Boolean);
+  let n = 0;
+  cards.forEach(c => {
+    const p = bySlug[c.dataset.slug];
+    const show = (colFilter === 'all' || p.col === colFilter) && words.every(w => hay[p.slug].includes(w));
+    c.hidden = !show; if (show) n++;
+  });
+  $('#count').textContent = `${n} piece${n === 1 ? '' : 's'}`;
+  $('#empty').hidden = n > 0;
+}
+function setFilter(id) {
+  colFilter = id;
+  document.querySelectorAll('#filters .chip').forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === id));
+  applyFilters();
+}
+$('#filters').addEventListener('click', e => { const b = e.target.closest('[data-filter]'); if (b) setFilter(b.dataset.filter); });
+qEl.addEventListener('input', applyFilters);
+$('#colTiles').addEventListener('click', e => { const t = e.target.closest('[data-col]'); if (t) { qEl.value = ''; setFilter(t.dataset.col); } });
+applyFilters();
 
 // ── Reveal + self-drawing lines (IntersectionObserver) ─────────────
 const io = new IntersectionObserver(entries => entries.forEach(e => {
@@ -944,11 +1131,7 @@ const io = new IntersectionObserver(entries => entries.forEach(e => {
   io.unobserve(e.target);
 }), { rootMargin:'0px 0px -10% 0px', threshold:.12 });
 document.querySelectorAll('.rv, .wave.draw').forEach(el => io.observe(el));
-
-// Living loops rest when off-screen
-const live = new IntersectionObserver(es => es.forEach(e => {
-  e.target.classList.toggle('live', e.isIntersecting);
-}));
+const live = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('live', e.isIntersecting)));
 live.observe($('#detailPh'));
 document.addEventListener('visibilitychange', () => document.body.classList.toggle('paused', document.hidden));
 
@@ -960,13 +1143,13 @@ const stack = $('#stack');
 stack.innerHTML = editPieces.map((p, i) => `
   <li class="stack-card" style="--i:${i}">
     <article class="stack-in">
-      <div class="stack-ph"><img src="${src(p.imgs[0][0])}" width="330" height="397" ${i ? 'loading="lazy"' : ''} decoding="async" alt="${esc(p.imgs[0][1])}"></div>
+      <div class="stack-ph"><img src="${src(p.imgs[0][0])}" width="904" height="1100" ${i ? 'loading="lazy"' : ''} decoding="async" alt="${esc(p.imgs[0][1])}"></div>
       <div class="stack-txt">
         <span class="stack-big" aria-hidden="true">0${i + 1}</span>
-        <span class="num">0${i + 1} / 0${editPieces.length} · ${esc(p.tone)}</span>
+        <span class="num">${esc(p.no)} · ${esc(colourText(p))}</span>
         <h3>${esc(p.name)}</h3>
-        <p>${esc(p.line)}</p>
-        <div class="row"><a class="btn btn-solid" href="#/piece/${p.slug}">View piece</a><a class="btn btn-ghost" href="#make" data-make="${p.slug}">Make it yours</a></div>
+        <p>${esc(p.details.join('. '))}.</p>
+        <div class="row"><a class="btn btn-solid" href="#/piece/${p.slug}">View piece</a><a class="btn btn-ghost" href="#make" data-make="${p.slug}">Get it tailored</a></div>
         <svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path class="w-core" d="${WAVE_D}"/></svg>
       </div>
     </article>
@@ -994,56 +1177,105 @@ addEventListener('scroll', onStackScroll, { passive:true });
 addEventListener('resize', onStackScroll);
 reduceQ.addEventListener('change', () => { stackIns.forEach((el, i) => { el.style.removeProperty('--c'); covers[i] = -1; }); onStackScroll(); });
 
-// ── Make it yours ──────────────────────────────────────────────────
-const radios = (el, name, items, def) => {
-  $(el).innerHTML = items.map(([v, label, sw]) => `<label class="opt"><input type="radio" name="${name}" value="${esc(v)}" ${v === def ? 'checked' : ''}><span>${sw ? `<i class="sw" style="background:${sw}"></i>` : ''}${esc(label)}</span></label>`).join('');
+// ── Custom tailoring ───────────────────────────────────────────────
+const radios = (el, name, items, def, type = 'radio') => {
+  $(el).innerHTML = items.map(([v, label]) => `<label class="opt"><input type="${type}" name="${name}" value="${esc(v)}" ${v === def ? 'checked' : ''}><span>${esc(label)}</span></label>`).join('');
 };
-radios('#optPiece', 'piece', [...pieces.map(p => [p.slug, p.name]), ['new', 'Something new']], '');
-radios('#optColour', 'colour', [['As shown','As shown'],['Teal','Teal','#1f6e70'],['Butter','Butter','#e9cf86'],['Black','Black','#16181c'],['Olive','Olive','#3d4a2c'],['Sky blue','Sky blue','#8cc0e8'],['Gold','Gold','#c9a95e']], '');
-radios('#optLength', 'length', [['Long kaftan','Long kaftan'],['Top and trousers','Top and trousers']], '');
+const CATS = ['Kaftan set', 'Agbada', 'Shirt', 'Trousers or shorts', 'Slides or sandals', 'Embroidery or monogram', 'Something else'];
+radios('#optCat', 'cat', CATS.map(c => [c, c]), '');
 radios('#optFit', 'fit', [['Regular fit','Regular fit'],['Slim fit','Slim fit'],['Relaxed fit','Relaxed fit']], '');
-radios('#optEmb', 'emb', [['As shown','As shown'],['Simpler','Simpler'],['Bolder','Bolder'],['No embroidery','None']], '');
-radios('#optMeasure', 'measure', [['I will send my measurements','I will send my measurements'],['I need help measuring','I need help measuring']], '');
+radios('#optEmb', 'emb', [['Embroidery as shown','Embroidery as shown'],['Simpler embroidery','Simpler'],['Bolder embroidery','Bolder'],['No embroidery','No embroidery']], '');
+radios('#optUnit', 'unit', [['cm','Centimetres'],['in','Inches']], 'in');
+const MEAS = [['chest','Chest'],['shoulder','Shoulder'],['sleeve','Sleeve'],['top','Top length'],['waist','Waist'],['hip','Hip'],['trouser','Trouser length'],['neck','Neck']];
+$('#meas').innerHTML = MEAS.map(([k, l]) => `<div class="field"><label for="m-${k}">${l}</label><input id="m-${k}" name="m-${k}" inputmode="decimal"></div>`).join('');
+$('#fStart').innerHTML = '<option value="">No, start fresh</option>' + COLLECTIONS.map(c => {
+  const ps = pieces.filter(p => p.col === c.id); if (!ps.length) return '';
+  return `<optgroup label="${esc(c.name)}">${ps.map(p => `<option value="${p.slug}">${esc(p.name)}</option>`).join('')}</optgroup>`;
+}).join('');
 
 const form = $('#makeForm'), list = $('#ticketList'), send = $('#sendBtn'), twave = $('#ticketWave');
-const ROWS = [['Piece','piece'],['Colour','colour'],['Shape','length'],['Fit','fit'],['Embroidery','emb'],['Measurements','measure'],['Needed by','date'],['Name','name']];
+let photos = [];   // { file, url }
+function renderThumbs() {
+  $('#thumbs').innerHTML = photos.map((ph, i) => `<figure><img src="${ph.url}" alt="Reference photo ${i + 1}"><button type="button" data-rmph="${i}" aria-label="Remove photo ${i + 1}">✕</button></figure>`).join('');
+  updateTicket();
+}
+$('#fPhotos').addEventListener('change', e => {
+  for (const f of e.target.files) if (f.type.startsWith('image/') && photos.length < 6) photos.push({ file: f, url: URL.createObjectURL(f) });
+  e.target.value = ''; renderThumbs();
+});
+$('#thumbs').addEventListener('click', e => {
+  const b = e.target.closest('[data-rmph]'); if (!b) return;
+  URL.revokeObjectURL(photos[+b.dataset.rmph].url); photos.splice(+b.dataset.rmph, 1); renderThumbs();
+});
 function readForm() {
   const d = Object.fromEntries(new FormData(form));
-  if (d.piece) d.piece = d.piece === 'new' ? 'Something new' : bySlug[d.piece].name;
-  if (d.colourOther && d.colourOther.trim()) d.colour = (d.colour && d.colour !== 'As shown' ? d.colour + ', ' : '') + d.colourOther.trim();
-  if (d.date) d.date = new Date(d.date + 'T12:00').toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' });
-  return d;
+  const unit = d.unit || 'in';
+  const meas = MEAS.filter(([k]) => (d['m-' + k] || '').trim()).map(([k, l]) => `${l} ${d['m-' + k].trim()}${unit}`);
+  return {
+    cat: d.cat || '', start: d.start ? bySlug[d.start].name : '', fabric: (d.fabric || '').trim(), style: (d.style || '').trim(),
+    fit: d.fit || '', emb: d.emb || '', meas: meas.join(', ') + (d.help ? (meas.length ? '. ' : '') + 'I need help measuring' : ''),
+    photos: photos.length ? `${photos.length} photo${photos.length > 1 ? 's' : ''}` : '',
+    name: (d.name || '').trim(), phone: (d.phone || '').trim(),
+    date: d.date ? new Date(d.date + 'T12:00').toLocaleDateString('en-GB', { day:'numeric', month:'long', year:'numeric' }) : '',
+    notes: (d.notes || '').trim()
+  };
 }
+const ROWS = [['Make','cat'],['Starting from','start'],['Fabric','fabric'],['Style','style'],['Fit','fit'],['Embroidery','emb'],['Measurements','meas'],['Photos','photos'],['Needed by','date'],['Name','name']];
 let lastTicket = '';
+function requestText(d) {
+  const lines = ROWS.filter(([, f]) => d[f]).map(([k, f]) => `${k}: ${d[f]}`);
+  if (d.phone) lines.push(`Phone: ${d.phone}`);
+  if (d.notes) lines.push(`Notes: ${d.notes}`);
+  return `Hello AWA Fashion, I would like a custom piece made.\n\n${lines.join('\n') || 'I would like to talk about a custom piece.'}` +
+    (photos.length ? `\n\nI am sending ${photos.length} reference photo${photos.length > 1 ? 's' : ''} with this message.` : '') + '\n\nThank you.';
+}
 function updateTicket() {
   const d = readForm();
-  const html = ROWS.map(([k, f]) => `<dt>${k}</dt><dd class="${d[f] ? '' : 'empty'}">${d[f] ? esc(String(d[f]).trim()) : 'Not chosen yet'}</dd>`).join('');
+  const html = ROWS.map(([k, f]) => `<dt>${k}</dt><dd class="${d[f] ? '' : 'empty'}">${d[f] ? esc(d[f]) : 'Not added yet'}</dd>`).join('');
   if (html !== lastTicket) { list.innerHTML = html; lastTicket = html; }
-  const core = ['piece','colour','length','fit','emb','measure'];
-  const done = core.filter(f => d[f]).length / core.length;
-  twave.style.setProperty('--fill', (1 - done).toFixed(3));    // the line lights up as the request comes together
-  const lines = ROWS.filter(([, f]) => d[f]).map(([k, f]) => `${k}: ${String(d[f]).trim()}`);
-  if (d.notes && d.notes.trim()) lines.push('Notes: ' + d.notes.trim());
-  send.href = waLink(`Hello AWA Fashion, I would like a piece made my way.\n\n${lines.join('\n') || 'I would like to talk about a custom piece.'}\n\nThank you.`);
+  const core = ['cat', 'fabric', 'fit', 'meas', 'name'];
+  twave.style.setProperty('--fill', (1 - core.filter(f => d[f]).length / core.length).toFixed(3));
+  $('#sendNote').textContent = photos.length
+    ? (canSharePhotos() ? 'Your phone will ask where to share: choose WhatsApp, then AWA Fashion. The photos go with your message.'
+                        : 'WhatsApp opens with your request written out. Attach your photos in that chat before you press send.')
+    : 'This opens WhatsApp with your request written out. Nothing is sent until you press send there.';
 }
+const canSharePhotos = () => !!(navigator.canShare && photos.length && navigator.canShare({ files: photos.map(p => p.file) }));
+send.addEventListener('click', async () => {
+  const d = readForm(), err = $('#makeErr');
+  if (!d.cat && !d.start) { err.textContent = 'Choose what we should make first.'; $('#optCat input').focus(); return; }
+  if (!d.name) { err.textContent = 'Add your name so AWA knows who the request is from.'; $('#fName').focus(); return; }
+  err.textContent = '';
+  const text = requestText(d);
+  if (canSharePhotos()) {
+    try { await navigator.share({ files: photos.map(p => p.file), text }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }      // fall through to a plain WhatsApp link
+  }
+  window.open(waLink(text), '_blank', 'noopener');
+});
 form.addEventListener('input', updateTicket);
 form.addEventListener('change', updateTicket);
 updateTicket();
-stack.addEventListener('click', e => {           // "Make it yours" on a stacked card preselects that piece
-  const a = e.target.closest('[data-make]'); if (!a) return;
-  const r = form.querySelector(`input[name="piece"][value="${a.dataset.make}"]`);
-  if (r) { r.checked = true; updateTicket(); }
-});
+const preselect = slug => {
+  const p = bySlug[slug]; if (!p) return;
+  $('#fStart').value = slug;
+  const map = { footwear:'Slides or sandals', trousers:'Trousers or shorts' };
+  const cat = map[p.col] || (/agbada/i.test(p.name) ? 'Agbada' : /shirt/i.test(p.name) ? 'Shirt' : 'Kaftan set');
+  const r = form.querySelector(`input[name="cat"][value="${cat}"]`); if (r) r.checked = true;
+  updateTicket();
+};
+stack.addEventListener('click', e => { const a = e.target.closest('[data-make]'); if (a) preselect(a.dataset.make); });
+$('#monoCta').addEventListener('click', () => { const r = form.querySelector('input[name="cat"][value="Embroidery or monogram"]'); if (r) { r.checked = true; updateTicket(); } });
 
 // ── The Signature ──────────────────────────────────────────────────
 const sig = bySlug[SIGNATURE];
 if (sig) {
   $('#sigImg').src = src(sig.imgs[0][0]); $('#sigImg').alt = sig.imgs[0][1];
   $('#sigTitle').textContent = sig.name;
-  $('#sigDesc').textContent = sig.desc;
+  $('#sigDesc').textContent = sig.details.join('. ') + '.';
   $('#sigPrice').textContent = priceLabel(sig);
   $('#sigView').href = '#/piece/' + sig.slug;
-  $('#sigWa').href = waLink(`Hello AWA Fashion, I would like to know more about the ${sig.name}.`);
+  $('#sigWa').href = waLink(`Hello AWA Fashion, I would like to know more about the ${sig.name} (${sig.no}).`);
 }
 
 // ── Layers (bag, checkout, size guide) ─────────────────────────────
@@ -1076,15 +1308,21 @@ document.addEventListener('keydown', e => {
 $('#sgOpen').addEventListener('click', () => openLayer('sgLayer'));
 
 // ── Bag ────────────────────────────────────────────────────────────
+// Items are { slug, size, colour, qty }. Price-on-request items are allowed; they are ordered on WhatsApp.
 let bag = [];
-try { bag = JSON.parse(localStorage.getItem('awa-bag') || '[]').filter(i => bySlug[i.slug] && priceOf(bySlug[i.slug]) != null); } catch (e) { bag = []; }
+try { bag = JSON.parse(localStorage.getItem('awa-bag') || '[]').filter(i => bySlug[i.slug] && i.qty > 0).map(i => ({ colour: bySlug[i.slug].colours[0], ...i })); } catch (e) { bag = []; }
 const saveBag = () => { try { localStorage.setItem('awa-bag', JSON.stringify(bag)); } catch (e) {} };
-const lineTotal = i => priceOf(bySlug[i.slug]) * i.qty;
-const itemsTotal = items => items.reduce((s, i) => s + lineTotal(i), 0);
-const itemLines = items => items.map(i => `- ${bySlug[i.slug].name}, size ${i.size}, x${i.qty}: ${fmt(lineTotal(i))}`).join('\n');
-function addToBag(slug, size, qty) {
-  const f = bag.find(i => i.slug === slug && i.size === size);
-  if (f) f.qty = Math.min(10, f.qty + qty); else bag.push({ slug, size, qty });
+const lineTotal = i => (priceOf(bySlug[i.slug]) ?? 0) * i.qty;
+const pricedTotal = items => items.reduce((s, i) => s + lineTotal(i), 0);
+const onRequest = items => items.filter(i => priceOf(bySlug[i.slug]) == null);
+const allPriced = items => items.length > 0 && onRequest(items).length === 0;
+const lineText = i => { const p = bySlug[i.slug]; return `- ${p.name} (${p.no}), ${i.colour}, size ${i.size}, x${i.qty}: ${priceOf(p) == null ? 'price on request' : fmt(lineTotal(i))}`; };
+const totalText = items => onRequest(items).length
+  ? (pricedTotal(items) ? `Subtotal for priced items: ${fmt(pricedTotal(items))}. ` : '') + 'Please confirm the prices for the other items.'
+  : `Total: ${fmt(pricedTotal(items))}`;
+function addToBag(slug, size, colour, qty) {
+  const f = bag.find(i => i.slug === slug && i.size === size && i.colour === colour);
+  if (f) f.qty = Math.min(10, f.qty + qty); else bag.push({ slug, size, colour, qty });
   saveBag(); renderBag();
 }
 function renderBag() {
@@ -1093,13 +1331,22 @@ function renderBag() {
   $('#bagBtn').setAttribute('aria-label', n ? `Open your bag, ${n} item${n > 1 ? 's' : ''}` : 'Open your bag');
   $('#bagItems').innerHTML = bag.length ? bag.map((i, k) => {
     const p = bySlug[i.slug];
-    return `<div class="bag-item"><div class="mini">${p.imgs.length ? `<img src="${src(p.imgs[0][0])}" alt="" width="72" height="87">` : tile(p)}</div><div><h3>${esc(p.name)}</h3><p class="m">Size ${esc(i.size)} · Qty ${i.qty}</p><button class="rm" type="button" data-rm="${k}">Remove</button></div><span class="p">${fmt(lineTotal(i))}</span></div>`;
-  }).join('') : '<p class="bag-empty">Your bag is empty. Open any piece to choose a size and add it here.</p>';
+    return `<div class="bag-item"><div class="mini">${p.imgs.length ? `<img src="${srcSm(p.imgs[0][0])}" alt="" width="72" height="96">` : tile(p)}</div>
+      <div><h3>${esc(p.name)}</h3><p class="m">${esc(i.colour)} · Size ${esc(i.size)}</p>
+        <div class="acts"><span class="q"><button type="button" data-dq="${k}" data-d="-1" aria-label="One less ${esc(p.name)}">−</button><output>${i.qty}</output><button type="button" data-dq="${k}" data-d="1" aria-label="One more ${esc(p.name)}">+</button></span>
+        <button class="rm" type="button" data-rm="${k}">Remove</button></div></div>
+      <span class="p">${priceOf(p) == null ? '<small class="req-note">On request</small>' : fmt(lineTotal(i))}</span></div>`;
+  }).join('') : '<p class="bag-empty">Your bag is empty. Open any piece to choose a colour and size and add it here.</p>';
   $('#bagFoot').hidden = !bag.length;
-  $('#bagTotal').textContent = fmt(itemsTotal(bag));
-  $('#bagWa').href = waLink(`Hello AWA Fashion, I would like to order:\n${itemLines(bag)}\nTotal: ${fmt(itemsTotal(bag))}\n\nPlease confirm availability and delivery.`);
+  $('#bagTotal').textContent = allPriced(bag) || pricedTotal(bag) ? fmt(pricedTotal(bag)) : 'To be confirmed';
+  const req = onRequest(bag).length;
+  $('#bagReq').hidden = !req;
+  $('#bagReq').textContent = req ? `${req} item${req > 1 ? 's are' : ' is'} priced on request. AWA confirms ${req > 1 ? 'those prices' : 'that price'} with you on WhatsApp.` : '';
+  $('#bagWa').href = waLink(`Hello AWA Fashion, I would like to order:\n${bag.map(lineText).join('\n')}\n${totalText(bag)}\n\nPlease confirm availability and delivery.`);
 }
 $('#bagItems').addEventListener('click', e => {
+  const q = e.target.closest('[data-dq]');
+  if (q) { const i = bag[+q.dataset.dq]; i.qty = clamp(i.qty + +q.dataset.d, 1, 10); saveBag(); renderBag(); $(`#bagItems [data-dq="${q.dataset.dq}"][data-d="${q.dataset.d}"]`)?.focus(); return; }
   const b = e.target.closest('[data-rm]'); if (!b) return;
   bag.splice(+b.dataset.rm, 1); saveBag(); renderBag();
   $('#bagLayer [data-close]').focus();
@@ -1108,85 +1355,127 @@ $('#bagBtn').addEventListener('click', () => openLayer('bagLayer'));
 $('#bagCheckout').addEventListener('click', () => openCheckout());
 renderBag();
 
-// ── Checkout (Paystack) ────────────────────────────────────────────
+// ── Checkout ───────────────────────────────────────────────────────
 const coForm = $('#coForm');
-const coVal = () => ({ name:$('#coName').value.trim(), phone:$('#coPhone').value.trim(), email:$('#coEmail').value.trim(), address:$('#coAddr').value.trim() });
-function coWaMessage(ref) {
+const coVal = () => {
+  const method = (coForm.querySelector('input[name="method"]:checked') || {}).value || 'Delivery';
+  const v = id => $(id).value.trim();
+  return { name:v('#coName'), phone:v('#coPhone'), email:v('#coEmail'), method,
+    state: method === 'Delivery' ? v('#coState') : '', city: method === 'Delivery' ? v('#coCity') : '', address: method === 'Delivery' ? v('#coAddr') : '' };
+};
+const deliveryText = d => d.method === 'Pickup' ? 'Pick up at the AWA Fashion store' : [d.address, d.city, d.state].filter(Boolean).join(', ');
+function coWaMessage(ref, paid) {
   const d = coVal();
-  return `Hello AWA Fashion, ${ref ? 'I have just paid for' : 'I would like to order'}:\n${itemLines(bag)}\nTotal: ${fmt(itemsTotal(bag))}` +
-    (ref ? `\nPayment reference: ${ref}` : '') +
-    `\n\nName: ${d.name}\nPhone: ${d.phone}\nAddress: ${d.address}\n\nPlease confirm my order.`;
+  return `Hello AWA Fashion, ${paid ? 'I have just paid for my order' : 'I would like to place this order'}.\nOrder reference: ${ref}\n\n${bag.map(lineText).join('\n')}\n${totalText(bag)}` +
+    `\n\nName: ${d.name}\nPhone: ${d.phone}${d.email ? `\nEmail: ${d.email}` : ''}\n${d.method === 'Pickup' ? 'Pickup at the AWA store' : `Deliver to: ${deliveryText(d)}`}\n\nPlease confirm my order${paid ? '' : ', the total and the delivery fee'}.`;
 }
+let coRef = '';
 function openCheckout() {
   if (!bag.length) return;
-  $('#coSum').innerHTML = bag.map(i => `<div class="row"><span>${esc(bySlug[i.slug].name)} · ${esc(i.size)} · x${i.qty}</span><span>${fmt(lineTotal(i))}</span></div>`).join('') +
-    `<div class="row tot"><span>Total</span><span>${fmt(itemsTotal(bag))}</span></div>`;
-  $('#coPay').hidden = !PAYSTACK_KEY;
-  $('#coNote').textContent = PAYSTACK_KEY
-    ? 'Pay by card, bank transfer or USSD through Paystack. Delivery cost is confirmed with you on WhatsApp.'
-    : 'Card payment is being set up. Send your order on WhatsApp and AWA will confirm payment and delivery with you.';
+  coRef = newRef('AWA-');
+  const req = onRequest(bag).length;
+  $('#coSum').innerHTML = bag.map(i => `<div class="row"><span>${esc(bySlug[i.slug].name)} · ${esc(i.colour)} · ${esc(i.size)} · x${i.qty}</span><span>${priceOf(bySlug[i.slug]) == null ? 'On request' : fmt(lineTotal(i))}</span></div>`).join('') +
+    `<div class="row tot"><span>${req && pricedTotal(bag) ? 'Subtotal (priced items)' : 'Total'}</span><span>${req && !pricedTotal(bag) ? 'To be confirmed' : fmt(pricedTotal(bag))}</span></div>`;
+  const payable = PAYSTACK_KEY && allPriced(bag);
+  $('#coPay').hidden = !payable;
+  $('#coNote').textContent = payable
+    ? 'Pay by card, bank transfer or USSD through Paystack. The delivery fee is confirmed with you on WhatsApp.'
+    : req ? 'Some pieces are priced on request, so this order is placed on WhatsApp. AWA confirms the total, delivery fee and payment with you there.'
+          : 'Card payment is being set up. Send your order on WhatsApp and AWA will confirm payment and delivery with you.';
   $('#coErr').textContent = '';
   coForm.hidden = false; $('#coDone').hidden = true;
-  $('#coWa').href = waLink(coWaMessage());
-  openLayer('coLayer');
+  syncShip(); openLayer('coLayer');
 }
-coForm.addEventListener('input', () => { $('#coWa').href = waLink(coWaMessage()); });
+const syncShip = () => { $('#coShip').hidden = coVal().method === 'Pickup'; };
+coForm.addEventListener('change', syncShip);
+function validCo(needEmail) {
+  const d = coVal(), err = $('#coErr');
+  const miss = [!d.name && 'your name', !d.phone && 'your phone number', d.method === 'Delivery' && !d.address && 'a delivery address'].filter(Boolean);
+  if (miss.length) { err.textContent = `Add ${miss.length > 1 ? miss.slice(0, -1).join(', ') + ' and ' + miss[miss.length - 1] : miss[0]}.`; return null; }
+  if (needEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Add a valid email so Paystack can send your receipt.'; return null; }
+  err.textContent = ''; return d;
+}
+const orderItems = () => bag.map(i => ({ name: bySlug[i.slug].name, no: bySlug[i.slug].no, colour: i.colour, size: i.size, qty: i.qty, price: priceOf(bySlug[i.slug]) == null ? null : lineTotal(i) }));
+function showReceipt({ ref, d, items, paid, paystackRef }) {
+  const req = items.filter(i => i.price == null).length, total = items.reduce((s, i) => s + (i.price || 0), 0);
+  $('#coDoneKicker').textContent = paid ? 'Payment received' : 'Order ready to send';
+  $('#coDoneName').textContent = d.name.split(' ')[0];
+  $('#coDoneNote').textContent = paid ? 'Keep this receipt. Your order reference also works in Track your order.'
+    : 'Send it to AWA on WhatsApp to place it. AWA confirms the total and delivery, then your reference works in Track your order.';
+  $('#receipt').innerHTML = `
+    <div class="r-top"><div><svg viewBox="0 0 64 40" aria-hidden="true"><use href="#mark"/></svg><b>AWA FASHION</b><small>Africa Grace. Global Style.</small></div>
+      <div style="text-align:right"><small>${paid ? 'RECEIPT' : 'ORDER SUMMARY'}</small><br><b style="font-family:var(--f-mono);letter-spacing:.04em">${esc(ref)}</b><br><small>${esc(today())}</small></div></div>
+    <dl><dt>Customer</dt><dd>${esc(d.name)} · ${esc(d.phone)}${d.email ? ' · ' + esc(d.email) : ''}</dd>
+      <dt>${d.method === 'Pickup' ? 'Pickup' : 'Deliver to'}</dt><dd>${esc(deliveryText(d))}</dd>
+      <dt>Payment</dt><dd>${paid ? `<span class="pill ok">Paid with Paystack</span>${paystackRef && paystackRef !== ref ? ` · ${esc(paystackRef)}` : ''}` : '<span class="pill wait">Not paid yet</span>'}</dd></dl>
+    <div class="lines">${items.map(i => `<div class="row"><span>${esc(i.name)} · ${esc(i.colour)} · ${esc(i.size)} · x${i.qty}</span><span>${i.price == null ? 'On request' : fmt(i.price)}</span></div>`).join('')}
+      <div class="row tot"><span>${req ? (total ? 'Subtotal (priced items)' : 'Total') : paid ? 'Total paid' : 'Total'}</span><span>${req && !total ? 'To be confirmed' : fmt(total)}</span></div></div>
+    <p class="r-foot">${paid ? 'Delivery fee, if any, is confirmed by AWA on WhatsApp.' : 'AWA confirms prices, delivery fee and payment on WhatsApp.'} WhatsApp +234 907 375 7945 · @fashion.with.awa</p>`;
+  $('#coConfirm').href = waLink(coWaMessage(ref, paid));
+  $('#coTrack').dataset.ref = ref;
+  $('#coClear').hidden = paid;
+  coForm.hidden = true; $('#coDone').hidden = false;
+  $('#coLayer [data-close]').focus();
+}
+$('#coWa').addEventListener('click', e => {
+  e.preventDefault();
+  const d = validCo(false); if (!d) return;
+  const items = orderItems();
+  window.open(waLink(coWaMessage(coRef, false)), '_blank', 'noopener');
+  saveOrder(coRef, { ...d, items, total: pricedTotal(bag), status: 'Order received', paymentStatus: 'Not paid yet', deliveryStatus: 'Not shipped yet', channel: 'WhatsApp' });
+  showReceipt({ ref: coRef, d, items, paid: false });
+});
 coForm.addEventListener('submit', e => {
   e.preventDefault();
-  if (!PAYSTACK_KEY) return;
-  const d = coVal(), err = $('#coErr');
-  if (!d.name || !d.phone || !d.address) { err.textContent = 'Add your name, phone and delivery address.'; return; }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) { err.textContent = 'Add a valid email so Paystack can send your receipt.'; return; }
-  err.textContent = '';
-  const items = bag.map(i => ({ name: bySlug[i.slug].name, size: i.size, qty: i.qty, price: lineTotal(i) }));
-  const total = itemsTotal(bag);
+  if (!PAYSTACK_KEY || !allPriced(bag)) return;
+  const d = validCo(true); if (!d) return;
+  const items = orderItems(), total = pricedTotal(bag), ref = coRef;
   loadScript('https://js.paystack.co/v1/inline.js').then(() => {
     PaystackPop.setup({
-      key: PAYSTACK_KEY, email: d.email, amount: total * 100, currency: 'NGN', ref: 'AWA_' + Date.now(),
+      key: PAYSTACK_KEY, email: d.email, amount: total * 100, currency: 'NGN', ref,
       metadata: { custom_fields: [
         { display_name:'Name', variable_name:'name', value:d.name },
         { display_name:'Phone', variable_name:'phone', value:d.phone },
-        { display_name:'Address', variable_name:'address', value:d.address }
+        { display_name:'Delivery', variable_name:'delivery', value:deliveryText(d) }
       ] },
       callback: res => {
-        const ref = res.reference;
-        $('#coConfirm').href = waLink(coWaMessage(ref));
-        getDb().then(db => db && db.collection('orders').doc(ref).set({
-          ...d, items, total, status:'Processing', createdAt: firebase.firestore.FieldValue.serverTimestamp()
-        })).catch(() => {});
+        saveOrder(ref, { ...d, items, total, status: 'Order received', paymentStatus: 'Paid', paystackRef: res.reference, deliveryStatus: 'Not shipped yet', channel: 'Website' });
+        showReceipt({ ref, d, items, paid: true, paystackRef: res.reference });
         bag = []; saveBag(); renderBag();
-        $('#coDoneName').textContent = d.name.split(' ')[0];
-        $('#coRef').textContent = ref;
-        coForm.hidden = true; $('#coDone').hidden = false;
-        $('#coLayer [data-close]').focus();
       },
       onClose: () => toast('Payment window closed. Nothing was charged.')
     }).openIframe();
-  }).catch(() => { err.textContent = 'Paystack did not load. Check your connection, or send your order on WhatsApp.'; });
+  }).catch(() => { $('#coErr').textContent = 'Paystack did not load. Check your connection, or send your order on WhatsApp.'; });
 });
-$('#coTrack').addEventListener('click', () => {
-  $('#trackRef').value = $('#coRef').textContent;
+$('#coPrint').addEventListener('click', () => window.print());
+$('#coClear').addEventListener('click', () => { bag = []; saveBag(); renderBag(); toast('Your bag is cleared.'); openLayers.slice().forEach(closeLayer); });
+$('#coTrack').addEventListener('click', e => {
+  $('#trackRef').value = e.currentTarget.dataset.ref || '';
   openLayers.slice().forEach(closeLayer);
   setTimeout(() => $('#trackForm').requestSubmit(), 50);
 });
 
 // ── Track your order (Firestore) ───────────────────────────────────
-const STAGES = ['Processing', 'Confirmed', 'In Production', 'Shipped', 'Completed'];
+const STAGES = ['Order received', 'Confirmed', 'In production', 'Shipped', 'Delivered'];
+const LEGACY = { 'Processing':0, 'In Production':2, 'Completed':4 };   // statuses used before Nov 2026
+const stageIdx = s => { const i = STAGES.findIndex(x => x.toLowerCase() === String(s || '').toLowerCase()); return i >= 0 ? i : (LEGACY[s] ?? 0); };
 const stagesHtml = idx => `<ol class="stages">${STAGES.map((st, i) => `<li class="stage${i <= idx ? ' done' : ''}"><i></i>${st}</li>`).join('')}</ol>`;
 const trackOut = $('#trackResult');
-const trackIdle = () => { trackOut.innerHTML = `<p class="kicker">How an order moves</p>${stagesHtml(-1)}<p class="track-msg">Enter your reference and your order's progress shows here.</p>`; };
-trackIdle();
+trackOut.innerHTML = `<p class="kicker">How an order moves</p>${stagesHtml(-1)}<p class="track-msg">Enter your reference and your order's progress, payment and delivery status show here.</p>`;
 $('#trackForm').addEventListener('submit', e => {
   e.preventDefault();
   const ref = $('#trackRef').value.trim();
-  if (!ref) { trackOut.innerHTML = `<p class="kicker">How an order moves</p>${stagesHtml(-1)}<p class="track-msg">Enter the reference first, for example AWA_1737000000000.</p>`; $('#trackRef').focus(); return; }
+  if (!ref) { trackOut.innerHTML = `<p class="kicker">How an order moves</p>${stagesHtml(-1)}<p class="track-msg">Enter the reference first, for example AWA-LZ81KQ4P.</p>`; $('#trackRef').focus(); return; }
   const help = `<a href="${waLink(`Hello AWA Fashion, could you update me on order ${ref}?`)}" target="_blank" rel="noopener">ask AWA on WhatsApp</a>`;
   trackOut.innerHTML = `<p class="track-msg">Looking up ${esc(ref)}…</p>`;
   getDb().then(db => db.collection('orders').doc(ref).get()).then(doc => {
     if (!doc.exists) { trackOut.innerHTML = `<p class="kicker">Not found</p><p class="track-msg" style="margin-top:10px">No order matches <b>${esc(ref)}</b>. Check the reference, or ${help}.</p>`; return; }
-    const d = doc.data(), idx = Math.max(0, STAGES.indexOf(d.status));
-    const lines = (d.items || []).map(i => `<div class="row"><span>${esc(i.name)}${i.size ? ' · ' + esc(i.size) : ''}${i.qty ? ' · x' + i.qty : ''}</span><span>${typeof i.price === 'number' ? fmt(i.price) : ''}</span></div>`).join('');
-    trackOut.innerHTML = `<div class="track-head"><span class="ref-l">Order ${esc(ref)}</span><span class="badge">${esc(STAGES[idx])}</span></div>${stagesHtml(idx)}` +
+    const d = doc.data(), idx = stageIdx(d.status);
+    const pay = d.paymentStatus || 'Confirm with AWA';
+    const ship = d.deliveryStatus || (idx >= 4 ? 'Delivered' : idx === 3 ? 'On the way' : 'Not shipped yet');
+    const lines = (d.items || []).map(i => `<div class="row"><span>${esc(i.name)}${i.colour ? ' · ' + esc(i.colour) : ''}${i.size ? ' · ' + esc(i.size) : ''}${i.qty ? ' · x' + i.qty : ''}</span><span>${typeof i.price === 'number' ? fmt(i.price) : 'On request'}</span></div>`).join('');
+    trackOut.innerHTML = `<div class="track-head"><span class="ref-l">Order ${esc(ref)}</span><span class="badge">${esc(STAGES[idx])}</span></div>${stagesHtml(idx)}
+      <div class="track-facts"><div><small>Order</small><b>${esc(STAGES[idx])}</b></div><div><small>Payment</small><b>${esc(pay)}</b></div><div><small>Delivery</small><b>${esc(ship)}</b></div></div>` +
       (lines || typeof d.total === 'number' ? `<div class="lines">${lines}${typeof d.total === 'number' ? `<div class="row tot"><span>Total</span><span>${fmt(d.total)}</span></div>` : ''}</div>` : '');
   }).catch(() => {
     trackOut.innerHTML = `<p class="kicker">Could not check right now</p><p class="track-msg" style="margin-top:10px">Order tracking did not respond. Try again in a moment, or ${help}.</p>`;
@@ -1197,31 +1486,35 @@ $('#trackForm').addEventListener('submit', e => {
 const piece = $('#piece');
 let lastFocus = null, pieceOpen = false;
 function showPiece(p) {
-  $('#pieceCat').textContent = p.catLabel + ' · ' + p.tone;
+  $('#pieceCat').textContent = `${colById[p.col].name} · ${p.no}`;
   $('#pieceName').textContent = p.name;
-  $('#pieceDesc').textContent = p.desc;
+  $('#pieceDesc').textContent = '';
   $('#pieceDetails').innerHTML = p.details.map(x => `<li>${esc(x)}</li>`).join('');
   const main = $('#pieceImg');
   main.hidden = !p.imgs.length;
   $('#pieceTile').innerHTML = p.imgs.length ? '' : tile(p);
-  $('#sgOpen').hidden = p.gender === 'accessories';
+  $('#sgOpen').hidden = p.col === 'footwear';
   const setImg = i => { main.src = src(p.imgs[i][0]); main.alt = p.imgs[i][1]; $('#pieceThumbs').querySelectorAll('button').forEach((b, j) => b.setAttribute('aria-current', i === j)); };
-  $('#pieceThumbs').innerHTML = p.imgs.length > 1 ? p.imgs.map((im, i) => `<button type="button" aria-label="View image ${i + 1}"><img src="${src(im[0])}" alt="" width="330" height="397"></button>`).join('') : '';
+  $('#pieceThumbs').innerHTML = p.imgs.length > 1 ? p.imgs.map((im, i) => `<button type="button" aria-label="View image ${i + 1}"><img src="${srcSm(im[0])}" alt="" width="72" height="96"></button>`).join('') : '';
   $('#pieceThumbs').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => setImg(i)));
   if (p.imgs.length) setImg(0);
   const priced = priceOf(p) != null;
-  let size = null, qty = 1;
+  let size = null, qty = 1, colour = p.colours[0];
   $('#piecePrice').textContent = priceLabel(p);
   $('#piecePrice').classList.toggle('req', !priced);
-  $('#pieceAdd').hidden = !priced;
+  $('#pieceAvail').textContent = priced ? (p.unavail && p.unavail.length ? `Out of stock in ${p.unavail.join(', ')}` : 'In stock in all listed sizes')
+    : 'Availability and price confirmed with you on WhatsApp';
+  const colEl = $('#pieceColours');
+  colEl.innerHTML = p.colours.map((c, i) => `<button type="button" class="size" aria-pressed="${i === 0}" data-colour="${esc(c)}">${esc(c)}</button>`).join('');
   const sizesEl = $('#pieceSizes');
   const unavail = p.unavail || [];
   sizesEl.innerHTML = (p.sizes || SIZES).map(sz => `<button type="button" class="size" aria-pressed="false" data-size="${sz}"${unavail.includes(sz) ? ` disabled title="${sz} is out of stock"` : ''}>${sz}</button>`).join('');
   const updAsk = () => {
     $('#qNum').textContent = qty;
-    $('#pieceAsk').href = waLink(`Hello AWA Fashion, I would like to order the ${p.name}.\nSize: ${size || 'not sure yet'}${size === 'Custom' ? ' (I will send my measurements)' : ''}\nQuantity: ${qty}` +
+    $('#pieceAsk').href = waLink(`Hello AWA Fashion, I would like to order the ${p.name} (${p.no}).\nColour: ${colour}\nSize: ${size || 'not sure yet'}${size === 'Custom' ? ' (I will send my measurements)' : ''}\nQuantity: ${qty}` +
       (priced ? `\nPrice: ${fmt(priceOf(p) * qty)}` : '') + `\n\nPlease confirm ${priced ? '' : 'the price, '}availability and delivery.`);
   };
+  colEl.onclick = e => { const b = e.target.closest('[data-colour]'); if (!b) return; colour = b.dataset.colour; colEl.querySelectorAll('.size').forEach(x => x.setAttribute('aria-pressed', x === b)); updAsk(); };
   sizesEl.onclick = e => {
     const b = e.target.closest('.size'); if (!b) return;
     size = b.dataset.size;
@@ -1230,19 +1523,22 @@ function showPiece(p) {
   };
   $('#qMinus').onclick = () => { qty = Math.max(1, qty - 1); updAsk(); };
   $('#qPlus').onclick = () => { qty = Math.min(10, qty + 1); updAsk(); };
+  $('#pieceAdd').hidden = false;
   $('#pieceAdd').onclick = () => {
     if (!size) { toast('Choose a size first'); sizesEl.querySelector('.size:not(:disabled)').focus(); return; }
-    addToBag(p.slug, size, qty);
+    addToBag(p.slug, size, colour, qty);
     toast(`${p.name} (${size}) added to your bag`);
     openLayer('bagLayer');
   };
   updAsk();
   $('#pieceMake').onclick = e => {
-    e.preventDefault();
-    const r = form.querySelector(`input[name="piece"][value="${p.slug}"]`); if (r) { r.checked = true; updateTicket(); }
+    e.preventDefault(); preselect(p.slug);
     history.pushState(null, '', '#make'); closePiece(false);
     $('#make').scrollIntoView({ behavior: reduceQ.matches ? 'auto' : 'smooth' });
   };
+  const rel = pieces.filter(x => x.col === p.col && x.slug !== p.slug && x.imgs.length).slice(0, 4);
+  $('#related').innerHTML = rel.map(card).join('');
+  $('#related').parentElement.hidden = !rel.length;
   if (!pieceOpen) { lastFocus = document.activeElement; pieceOpen = true; }
   piece.hidden = false; piece.scrollTop = 0;
   void piece.offsetWidth;                          // commit display so the fade-in runs

@@ -4,22 +4,22 @@ The AWA Fashion website. Plain HTML, CSS and vanilla JavaScript: one `index.html
 
 ## What is on the site
 
-- **Hero** and **The Edit**: a scroll-linked lookbook of real pieces. Phones get a swipe gallery.
-- **The Signature**: one featured piece (set `SIGNATURE` in the script).
-- **Collection**: every real piece, filterable. Each piece has its own page at `#/piece/<slug>` with sizes, quantity, a size guide, Add to bag and Order on WhatsApp.
-- **Bag and checkout**: the bag is saved in the visitor's browser. Checkout takes card, transfer or USSD through Paystack, or sends the order on WhatsApp.
-- **Make it yours**: a custom-order request that opens WhatsApp with the details written out.
-- **Track your order**: customers enter their reference and see Processing, Confirmed, In Production, Shipped or Completed, read from Firebase.
-- Floating WhatsApp button (bottom-left), Instagram and TikTok @fashionwithawa.
+- **Hero**, **Shop by collection** tiles, **Featured looks** (stacking cards) and **The Signature**.
+- **Collection**: every piece from AWA's 2026 catalogues (Kaftans & Agbada, The Monogram Collection, Trousers & Shorts, Slides & Sandals) plus the original store listing. Search, collection filters, and a page for each piece at `#/piece/<slug>` with colour, size, quantity, size guide, related pieces, Add to bag and Order on WhatsApp.
+- **Bag**: change quantities, remove items, subtotal. Price-on-request pieces can go in the bag too; they are ordered on WhatsApp.
+- **Checkout**: customer and delivery details (or pickup at the store), order summary, then Paystack (when every item has a price and `PAYSTACK_KEY` is set) or WhatsApp. Either way the customer gets an AWA receipt or order summary with an order reference, which they can save or print.
+- **Custom tailoring**: category, starting piece, fabric and style, fit, embroidery, measurements (cm or inches), up to 6 reference photos, and notes. On phones that support it, the photos are shared to WhatsApp with the message; elsewhere WhatsApp opens with the message and the customer attaches the photos there.
+- **AWA Monogram**: the in-house embroidery service.
+- **Track your order**: order status, payment status and delivery status, read from Firebase.
 
 ## Settings (top of the script in `index.html`)
 
 | Setting | What it does |
 |---|---|
 | `WHATSAPP_NUMBER` | Number every WhatsApp link goes to |
-| `pieces` | The catalogue: each piece has `price` (naira, or `null` for "Price on request"), `gender` (men, women, accessories), `sizes`, `unavail`, `tag` and `imgs` (empty shows a "Photo coming soon" tile) |
-| `SIZES` | Sizes offered on every piece |
-| `SIGNATURE` | Slug of the featured piece |
+| `CATALOGUE` | The catalogue pieces: name, colour(s) and three details, in catalogue order. Photos are `assets/img/cat/<collection>-NN.webp` |
+| `pieces` | The full list. Each piece has `price` (naira, or `null` for "Price on request"), `col`, `sizes`, `unavail`, `tag` and `imgs` |
+| `SIGNATURE`, `EDIT` | The featured piece and the five stacking-card looks |
 | `PAYSTACK_KEY` | Paystack **public** key (`pk_test_...` or `pk_live_...`). Empty turns card payment off |
 | `FIREBASE` | Firebase web config for order tracking |
 
@@ -52,7 +52,14 @@ service cloud.firestore {
 
 These let the site create an order and let a customer read only the one order whose exact reference they type. Nobody can list, edit or delete orders from the site.
 
-**Updating an order:** in the Firebase Console open Firestore Database, then `orders`, then the reference, and change `status` to `Processing`, `Confirmed`, `In Production`, `Shipped` or `Completed`.
+**Orders saved by the site:** each checkout (Paystack or WhatsApp) saves an order under its reference (`AWA-` plus 8 characters) with `status`, `paymentStatus`, `deliveryStatus`, the items and the customer's details.
+
+**Updating an order:** in the Firebase Console open Firestore Database, then `orders`, then the reference, and change:
+- `status`: `Order received`, `Confirmed`, `In production`, `Shipped` or `Delivered` (older values `Processing`, `In Production` and `Completed` still work)
+- `paymentStatus`: for example `Not paid yet` or `Paid`
+- `deliveryStatus`: for example `Not shipped yet`, `On the way` or `Delivered`
+
+A `Paid` status written by the site comes from the customer's browser. Before shipping, always confirm the payment in your Paystack dashboard.
 
 **WhatsApp orders:** add a document in `orders` yourself. Use the reference you give the customer as the document ID and add `status`, `total` (number) and `items` fields. They can then track it the same way.
 
@@ -60,7 +67,7 @@ To move tracking to another Firebase project (for example your brother's), repla
 
 ## Images
 
-The images in `assets/img/` are interim crops from Instagram. Replace them with full-size originals using the same file names. See `docs/visual-direction.md`.
+Catalogue photos in `assets/img/cat/` are cut from AWA's 2026 catalogue PDFs (a full size and a `-sm` card size). The older images in `assets/img/` are crops from Instagram.
 
 ## Preview locally
 
