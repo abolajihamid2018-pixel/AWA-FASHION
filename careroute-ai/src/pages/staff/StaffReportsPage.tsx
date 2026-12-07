@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
+import { ChevronRight, Download } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import { Alert, Spinner } from '../../components/ui'
+import { Panel, StaffPage } from '../../components/StaffPage'
+import { Alert, Button, Skeleton, StaffStatusBadge, inputClasses } from '../../components/ui'
 import { STAFF_STATUS_LABELS, formatClock, formatDate, formatDateTime } from '../../lib/format'
 import {
   listAllStatusEvents,
@@ -11,7 +13,6 @@ import {
   type StaffMember,
   type StaffRequest,
 } from '../../lib/staffApi'
-import { StaffStatusBadge } from './StaffDashboardPage'
 
 type Range = 'today' | '7' | '30' | 'all'
 const RANGES: { key: Range; label: string }[] = [
@@ -153,149 +154,147 @@ export function StaffReportsPage() {
     URL.revokeObjectURL(url)
   }
 
-  const selectCls =
-    'rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none'
+  const selectCls = `${inputClasses.replace("w-full", "w-auto")} h-9 pr-8 text-sm`
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">Reports</h1>
-          <p className="mt-1 text-sm text-slate-600">Requests received in the selected period, and what the team did with them.</p>
-        </div>
-        <div className="flex flex-wrap gap-2">
+    <StaffPage
+      title="Reports"
+      description="Requests received in the selected period, and what the team did with them."
+      actions={
+        <>
           <select aria-label="Time period" value={range} onChange={(e) => setRange(e.target.value as Range)} className={selectCls}>
             {RANGES.map((r) => (
               <option key={r.key} value={r.key}>{r.label}</option>
             ))}
           </select>
-          <select aria-label="Staff member" value={staffFilter} onChange={(e) => setStaffFilter(e.target.value)} className={selectCls}>
+          <select aria-label="Staff member" value={staffFilter} onChange={(e) => setStaffFilter(e.target.value)} className={`${selectCls} max-w-[14rem]`}>
             <option value="all">All staff</option>
             {staff.map((s) => (
               <option key={s.user_id} value={s.user_id}>{s.display_name || s.email}</option>
             ))}
           </select>
-          <button
-            type="button"
-            onClick={downloadCsv}
-            disabled={!report || report.visible.length === 0}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 disabled:opacity-50"
-          >
-            Download CSV
-          </button>
+          <Button variant="secondary" size="sm" icon={Download} onClick={downloadCsv} disabled={!report || report.visible.length === 0} className="h-9">
+            Export CSV
+          </Button>
+        </>
+      }
+    >
+      {error && <Alert title="Couldn’t load reports">{error}</Alert>}
+      {!report && !error && (
+        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-6">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="space-y-2 bg-surface p-4"><Skeleton className="h-3 w-20" /><Skeleton className="h-7 w-10" /></div>
+          ))}
         </div>
-      </div>
-
-      <div className="mt-6">
-        {error && <Alert title="Couldn't load reports">{error}</Alert>}
-        {!report && !error && <Spinner label="Building report…" />}
-      </div>
+      )}
 
       {report && (
         <>
-          <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            <Stat label="New" value={report.counts.new} tone="text-blue-700" />
-            <Stat label="In review" value={report.counts.review} tone="text-amber-700" />
-            <Stat label="Approved" value={report.counts.approved} tone="text-teal-700" />
-            <Stat label="Declined / cancelled" value={report.counts.closed} tone="text-slate-700" />
-            <Stat label="AI flagged" value={report.flagged} tone="text-amber-700" />
-            <Stat label="Avg. first response" value={report.avgWait === null ? '—' : formatDuration(report.avgWait)} tone="text-slate-900" />
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line shadow-xs sm:grid-cols-3 lg:grid-cols-6">
+            <Stat label="New" value={report.counts.new} dot="bg-info" />
+            <Stat label="In review" value={report.counts.review} dot="bg-warn" />
+            <Stat label="Approved" value={report.counts.approved} dot="bg-ok" />
+            <Stat label="Declined / cancelled" value={report.counts.closed} dot="bg-muted" />
+            <Stat label="Flagged for review" value={report.flagged} />
+            <Stat label="Avg. first response" value={report.avgWait === null ? '—' : formatDuration(report.avgWait)} />
           </div>
 
-          <div className="mt-8 space-y-3">
-            {GROUPS.map((g) => {
-              const rows = report.visible.filter((r) => g.statuses.includes(r.status))
-              return (
-                <details key={g.key} className="group rounded-2xl border border-slate-200 bg-white shadow-sm" open={g.key === 'new' && rows.length > 0}>
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-4">
-                    <span className="flex items-center gap-3">
-                      <span className="text-slate-400 transition group-open:rotate-90">▸</span>
-                      <span className="font-semibold text-slate-900">{g.label}</span>
-                    </span>
-                    <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-sm font-semibold text-slate-700 tabular-nums">{rows.length}</span>
-                  </summary>
-                  <div className="border-t border-slate-100 px-5 py-3">
-                    {rows.length === 0 ? (
-                      <p className="py-2 text-sm text-slate-500">Nothing here for this period.</p>
-                    ) : (
-                      <ul className="divide-y divide-slate-100">
-                        {rows.map((r) => (
-                          <li
-                            key={r.id}
-                            className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-sm lg:grid lg:grid-cols-[6.5rem_minmax(0,1fr)_12.5rem_12rem_minmax(0,1fr)_10.5rem] lg:gap-x-4"
-                          >
-                            <Link to={`/staff/requests/${r.id}`} className="font-semibold text-blue-700 hover:underline">{r.reference_code}</Link>
-                            <span className="font-medium text-slate-900 lg:truncate">{r.patient_name}</span>
-                            <span className="basis-full text-slate-600 lg:basis-auto lg:truncate">{r.service?.name}</span>
-                            <span className="text-slate-600">
-                              {formatDate(r.preferred_date)}
-                              {r.appointment_time && <span className="font-semibold text-teal-700"> · {formatClock(r.appointment_time.slice(0, 5))}</span>}
-                            </span>
-                            <span className="text-slate-500 lg:truncate">
-                              {r.status === 'submitted' ? `Received ${formatDateTime(r.created_at)}` : `by ${staffName(report.handledBy(r))}`}
-                            </span>
-                            <span className="flex items-center gap-2 justify-self-start lg:justify-self-end">
-                              {r.ai_needs_review && <span className="text-xs font-semibold whitespace-nowrap text-amber-700">AI flagged</span>}
-                              <StaffStatusBadge status={r.status} />
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </div>
-                </details>
-              )
-            })}
-          </div>
+          <Panel title="Requests by status" className="mt-6" flush>
+            <div className="divide-y divide-line">
+              {GROUPS.map((g) => {
+                const rows = report.visible.filter((r) => g.statuses.includes(r.status))
+                return (
+                  <details key={g.key} className="group" open={g.key === 'new' && rows.length > 0}>
+                    <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-canvas sm:px-5 [&::-webkit-details-marker]:hidden">
+                      <span className="flex items-center gap-2.5">
+                        <ChevronRight className="size-4 text-muted transition-transform group-open:rotate-90" aria-hidden />
+                        <span className="text-sm font-medium text-ink">{g.label}</span>
+                      </span>
+                      <span className="rounded-md bg-sunken px-1.5 text-xs font-medium text-ink-2 tabular-nums">{rows.length}</span>
+                    </summary>
+                    <div className="border-t border-line bg-canvas/50 px-4 sm:px-5">
+                      {rows.length === 0 ? (
+                        <p className="py-4 text-sm text-muted">Nothing here for this period.</p>
+                      ) : (
+                        <ul className="divide-y divide-line">
+                          {rows.map((r) => (
+                            <li
+                              key={r.id}
+                              className="flex flex-wrap items-center gap-x-3 gap-y-1 py-2.5 text-sm lg:grid lg:grid-cols-[6.5rem_minmax(0,1fr)_12rem_12rem_minmax(0,1fr)_9.5rem] lg:gap-x-4"
+                            >
+                              <Link to={`/staff/requests/${r.id}`} className="font-mono text-[13px] font-medium text-brand-700 hover:underline">{r.reference_code}</Link>
+                              <span className="font-medium text-ink lg:truncate">{r.patient_name}</span>
+                              <span className="basis-full text-ink-2 lg:basis-auto lg:truncate">{r.service?.name}</span>
+                              <span className="text-ink-2">
+                                {formatDate(r.preferred_date)}
+                                {r.appointment_time && <span className="font-medium text-ok"> · {formatClock(r.appointment_time.slice(0, 5))}</span>}
+                              </span>
+                              <span className="text-muted lg:truncate">
+                                {r.status === 'submitted' ? `Received ${formatDateTime(r.created_at)}` : `by ${staffName(report.handledBy(r))}`}
+                              </span>
+                              <span className="flex items-center gap-2 justify-self-start lg:justify-self-end">
+                                {r.ai_needs_review && <span className="size-1.5 rounded-full bg-warn" title="Flagged for review" />}
+                                <StaffStatusBadge status={r.status} />
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </details>
+                )
+              })}
+            </div>
+          </Panel>
 
-          <div className="mt-8 grid gap-6 lg:grid-cols-2">
-            <Panel title="By staff member">
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <Panel title="By staff member" flush>
               {report.perStaff.size === 0 ? (
-                <p className="text-sm text-slate-500">No staff actions in this period.</p>
+                <p className="px-5 py-6 text-sm text-muted">No staff actions in this period.</p>
               ) : (
-                <div className="-mx-1 overflow-x-auto px-1">
-                <table className="w-full min-w-[30rem] text-sm">
-                  <thead className="text-left text-xs font-semibold tracking-wide text-slate-500 uppercase">
-                    <tr>
-                      <th className="py-2">Staff</th>
-                      <th className="py-2 text-right">Approved</th>
-                      <th className="py-2 text-right">In review</th>
-                      <th className="py-2 text-right">Declined</th>
-                      <th className="py-2 text-right">Cancelled</th>
-                      <th className="py-2 text-right">Messages</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100 tabular-nums">
-                    {[...report.perStaff.entries()].map(([uid, s]) => (
-                      <tr key={uid}>
-                        <td className="py-2 font-medium text-slate-900">{staffName(uid)}</td>
-                        <td className="py-2 text-right">{s.approved}</td>
-                        <td className="py-2 text-right">{s.review}</td>
-                        <td className="py-2 text-right">{s.declined}</td>
-                        <td className="py-2 text-right">{s.cancelled}</td>
-                        <td className="py-2 text-right">{s.messages}</td>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[30rem] text-sm">
+                    <thead className="text-left text-xs text-muted">
+                      <tr className="border-b border-line">
+                        <th className="py-2.5 pr-3 pl-5 font-medium">Staff</th>
+                        <th className="px-3 py-2.5 text-right font-medium">Approved</th>
+                        <th className="px-3 py-2.5 text-right font-medium">In review</th>
+                        <th className="px-3 py-2.5 text-right font-medium">Declined</th>
+                        <th className="px-3 py-2.5 text-right font-medium">Cancelled</th>
+                        <th className="py-2.5 pr-5 pl-3 text-right font-medium">Messages</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody className="divide-y divide-line text-ink-2 tabular-nums">
+                      {[...report.perStaff.entries()].map(([uid, s]) => (
+                        <tr key={uid}>
+                          <td className="max-w-[12rem] truncate py-2.5 pr-3 pl-5 font-medium text-ink">{staffName(uid)}</td>
+                          <td className="px-3 py-2.5 text-right">{s.approved}</td>
+                          <td className="px-3 py-2.5 text-right">{s.review}</td>
+                          <td className="px-3 py-2.5 text-right">{s.declined}</td>
+                          <td className="px-3 py-2.5 text-right">{s.cancelled}</td>
+                          <td className="py-2.5 pr-5 pl-3 text-right">{s.messages}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
                 </div>
               )}
             </Panel>
             <Panel title="By service">
               {report.perService.size === 0 ? (
-                <p className="text-sm text-slate-500">No requests in this period.</p>
+                <p className="text-sm text-muted">No requests in this period.</p>
               ) : (
-                <ul className="space-y-2.5">
+                <ul className="space-y-3">
                   {[...report.perService.entries()].sort((a, b) => b[1] - a[1]).map(([name, n]) => {
                     const max = Math.max(...report.perService.values())
                     return (
                       <li key={name} className="text-sm">
                         <div className="flex justify-between gap-3">
-                          <span className="text-slate-700">{name}</span>
-                          <span className="font-semibold text-slate-900 tabular-nums">{n}</span>
+                          <span className="text-ink-2">{name}</span>
+                          <span className="font-medium text-ink tabular-nums">{n}</span>
                         </div>
-                        <div className="mt-1 h-2 rounded-full bg-slate-100">
-                          <div className="h-2 rounded-full bg-gradient-to-r from-blue-600 to-teal-500" style={{ width: `${(n / max) * 100}%` }} />
+                        <div className="mt-1.5 h-1.5 rounded-full bg-sunken">
+                          <div className="h-1.5 rounded-full bg-brand-600" style={{ width: `${(n / max) * 100}%` }} />
                         </div>
                       </li>
                     )
@@ -304,30 +303,24 @@ export function StaffReportsPage() {
               )}
             </Panel>
           </div>
-          <p className="mt-6 text-xs text-slate-500">
+          <p className="mt-6 text-xs text-muted">
             “Handled by” is the staff member who made the latest status change. Average first response is the time from a
             request arriving to the first status change or message.
           </p>
         </>
       )}
-    </div>
+    </StaffPage>
   )
 }
 
-function Stat({ label, value, tone }: { label: string; value: ReactNode; tone: string }) {
+function Stat({ label, value, dot }: { label: string; value: ReactNode; dot?: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-medium text-slate-500">{label}</p>
-      <p className={`mt-1 text-2xl font-bold tabular-nums ${tone}`}>{value}</p>
+    <div className="bg-surface px-4 py-4">
+      <p className="flex items-center gap-1.5 text-[13px] text-muted">
+        {dot && <span className={`size-1.5 rounded-full ${dot}`} aria-hidden />}
+        {label}
+      </p>
+      <p className="mt-1 text-2xl font-semibold tracking-[-0.02em] text-ink tabular-nums">{value}</p>
     </div>
-  )
-}
-
-function Panel({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <section className="min-w-0 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h2 className="text-sm font-semibold tracking-wide text-slate-500 uppercase">{title}</h2>
-      <div className="mt-4">{children}</div>
-    </section>
   )
 }

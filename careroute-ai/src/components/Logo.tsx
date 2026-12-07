@@ -1,22 +1,23 @@
 import { Link } from 'react-router-dom'
 
-export function Logo({ className = '' }: { className?: string }) {
+/** CareRoute mark: a route between two points, on a solid green tile. */
+export function LogoMark({ className = 'size-7' }: { className?: string }) {
   return (
-    <Link to="/" className={`flex items-center gap-2.5 ${className}`} aria-label="CareRoute AI home">
-      <svg viewBox="0 0 32 32" className="h-9 w-9" aria-hidden="true">
-        <defs>
-          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#2563eb" />
-            <stop offset="1" stopColor="#0d9488" />
-          </linearGradient>
-        </defs>
-        <rect width="32" height="32" rx="8" fill="url(#logo-g)" />
-        <path d="M9 21c3 0 4-10 7-10s4 10 7 10" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" />
-        <circle cx="9" cy="21" r="2" fill="#fff" />
-        <circle cx="23" cy="21" r="2" fill="#fff" />
-      </svg>
-      <span className="text-lg font-bold tracking-tight text-slate-900">
-        CareRoute <span className="bg-gradient-to-r from-blue-600 to-teal-600 bg-clip-text text-transparent">AI</span>
+    <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#174A3B" />
+      <path d="M9 21.5c3 0 4-11 7-11s4 11 7 11" fill="none" stroke="#F8F8F4" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="9" cy="21.5" r="2.1" fill="#F8F8F4" />
+      <circle cx="23" cy="21.5" r="2.1" fill="#9FD3B8" />
+    </svg>
+  )
+}
+
+export function Logo({ to = '/', className = '', tone = 'dark' }: { to?: string; className?: string; tone?: 'dark' | 'light' }) {
+  return (
+    <Link to={to} className={`flex items-center gap-2.5 ${className}`} aria-label="CareRoute home">
+      <LogoMark />
+      <span className={`text-[15px] font-semibold tracking-[-0.01em] ${tone === 'light' ? 'text-white' : 'text-ink'}`}>
+        CareRoute <span className={tone === 'light' ? 'text-white/60' : 'text-muted'}>AI</span>
       </span>
     </Link>
   )

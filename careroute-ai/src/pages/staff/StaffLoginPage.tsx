@@ -1,12 +1,10 @@
+import { ArrowLeft, Lock } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation } from 'react-router-dom'
 import { Logo } from '../../components/Logo'
-import { Alert, NotConfigured, Spinner } from '../../components/ui'
+import { Alert, Button, Field, NotConfigured, Spinner, inputClasses } from '../../components/ui'
 import { useAuth } from '../../lib/auth'
 import { isSupabaseConfigured } from '../../lib/supabase'
-
-const inputCls =
-  'mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-slate-900 shadow-sm focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none'
 
 export function StaffLoginPage() {
   const { loading, session, signIn } = useAuth()
@@ -18,7 +16,7 @@ export function StaffLoginPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-canvas">
         <Spinner />
       </div>
     )
@@ -39,45 +37,43 @@ export function StaffLoginPage() {
   }
 
   return (
-    <div className="relative flex min-h-screen items-center justify-center px-4 py-12">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-br from-blue-50 via-white to-teal-50" />
-      <div className="w-full max-w-md">
-        <div className="flex justify-center">
-          <Logo />
-        </div>
-        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Staff sign-in</h1>
-          <p className="mt-1 text-sm text-slate-600">For clinic staff only. Patients don't need an account.</p>
+    <div className="flex min-h-screen flex-col bg-canvas">
+      <header className="flex h-16 items-center justify-between px-5 sm:px-8">
+        <Logo />
+        <Link to="/" className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink">
+          <ArrowLeft className="size-4" /> Patient site
+        </Link>
+      </header>
 
-          {!isSupabaseConfigured ? (
-            <div className="mt-6">
+      <main className="flex flex-1 items-center justify-center px-4 pb-16">
+        <div className="w-full max-w-[400px]">
+          <div className="mb-6 flex size-10 items-center justify-center rounded-xl border border-line bg-surface text-brand-700 shadow-xs">
+            <Lock className="size-5" strokeWidth={1.75} />
+          </div>
+          <h1 className="text-[26px] font-semibold tracking-[-0.02em] text-ink">Sign in to your workspace</h1>
+          <p className="mt-1.5 text-[15px] text-ink-2">For clinic staff. Patients don’t need an account.</p>
+
+          <div className="mt-8">
+            {!isSupabaseConfigured ? (
               <NotConfigured />
-            </div>
-          ) : (
-            <form onSubmit={onSubmit} className="mt-6 space-y-5">
-              <div>
-                <label htmlFor="email" className="block text-sm font-medium text-slate-800">Email</label>
-                <input id="email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} />
-              </div>
-              <div>
-                <label htmlFor="password" className="block text-sm font-medium text-slate-800">Password</label>
-                <input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={inputCls} />
-              </div>
-              {error && <Alert title="Couldn't sign in">{error}</Alert>}
-              <button
-                type="submit"
-                disabled={busy}
-                className="w-full rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-700 disabled:opacity-70"
-              >
-                {busy ? 'Signing in…' : 'Sign in'}
-              </button>
-            </form>
-          )}
+            ) : (
+              <form onSubmit={onSubmit} className="space-y-4">
+                <Field label="Work email" htmlFor="email">
+                  <input id="email" type="email" required autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} className={`${inputClasses} h-11`} />
+                </Field>
+                <Field label="Password" htmlFor="password">
+                  <input id="password" type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className={`${inputClasses} h-11`} />
+                </Field>
+                {error && <Alert title="Couldn’t sign in">{error}</Alert>}
+                <Button type="submit" size="lg" loading={busy} className="w-full">
+                  Sign in
+                </Button>
+              </form>
+            )}
+          </div>
+          <p className="mt-8 text-[13px] text-muted">Forgotten your password? Ask your clinic administrator to reset it.</p>
         </div>
-        <p className="mt-6 text-center text-sm">
-          <Link to="/" className="font-medium text-slate-600 hover:text-slate-900">← Back to the patient site</Link>
-        </p>
-      </div>
+      </main>
     </div>
   )
 }

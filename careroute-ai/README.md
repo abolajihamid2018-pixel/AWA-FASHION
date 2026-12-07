@@ -8,7 +8,7 @@ clinic staff review and manage incoming requests.
 > CareRoute AI does **not** diagnose, assess symptoms, recommend treatments or make clinical decisions.
 > A request is never a confirmed booking until clinic staff approve it.
 
-Stack: React · TypeScript · Vite · Tailwind CSS v4 · Supabase (Postgres, Auth, RLS, Edge Functions) · OpenAI (planned) · Vercel.
+Stack: React · TypeScript · Vite · Tailwind CSS v4 · Lucide icons · Motion · Supabase (Postgres, Auth, RLS, Edge Functions) · OpenAI · Vercel.
 
 ## Status
 
@@ -49,13 +49,14 @@ Supabase Edge Function secrets.
 |---|---|
 | `/` | Landing page |
 | `/services` | Clinic service catalogue |
-| `/request/:slug` | Request form for a service |
+| `/request/:slug` | Guided 4-step request (service → details → timing → review) |
 | `/request/submitted` | Confirmation with reference code + private status link |
 | `/status/:token` | Patient status page |
 | `/staff/login` | Staff sign-in (email + password) |
-| `/staff` | Staff request dashboard (filters, search, auto-refresh) |
+| `/staff` | Overview: metrics, today's schedule + next 7 days, needs attention, recent requests |
+| `/staff/requests` | Split-view inbox (filters, search, auto-refresh, new-request markers) |
 | `/staff/reports` | Staff reports: period + staff filters, status dropdowns, per-staff and per-service breakdown, CSV export |
-| `/staff/requests/:id` | Request detail, AI panel, status changes, history |
+| `/staff/requests/:id` | Request detail in the inbox: approve dialog (time + note + confirmation), decline, message, AI-assisted summary, activity |
 
 ## Database (`supabase/migrations`)
 
@@ -115,13 +116,24 @@ Migrations are applied to the Supabase project via the Supabase connector; the S
 - **Reminder emails:** a `pg_cron` job (every 5 min) calls `send-notification` with a Vault-stored secret; approved
   appointments get a reminder the day before and 1 hour before (Africa/Lagos time), each sent once.
 
+## Design system
+
+Warm, quiet clinical palette defined as Tailwind tokens in `src/index.css` — brand `#174A3B`/`#2C7258`, canvas `#F8F8F4`,
+ink `#202824`, borders `#E7EAE5`, muted status colours (`ok`, `warn`, `danger`, `info`). Geist + Geist Mono.
+No gradients or glass; flat surfaces, hairline borders, restrained motion (`MotionConfig reducedMotion="user"`).
+AI output is labelled "AI-assisted" and always shown next to the patient's original message.
+
 ## Structure
 
 ```
 src/
   App.tsx              routes
-  components/          Layout, Navbar, Logo, Icons, ui (shared UI)
+  components/          Layout (patient), StaffLayout (sidebar + drawer), StaffPage/Panel, Logo, ui (design-system primitives)
   pages/               Landing, Services, Request, Submitted, Status, NotFound
+  pages/staff/         Login, Overview, Requests (inbox), RequestDetail, Reports — lazy-loaded
+  lib/staffData.tsx    shared staff request list (polling, new/open counts)
+  lib/serviceIcons.ts  Lucide icon per service slug
+  index.css            design tokens (Tailwind v4 @theme): colours, Geist fonts, shadows
   lib/supabase.ts      browser client (publishable key only)
   lib/api.ts           services + RPC calls, friendly error mapping
   lib/format.ts        status copy, date helpers, clinic name

@@ -1,13 +1,61 @@
 @import "tailwindcss";
 
+/* CareRoute design tokens: warm neutrals, dark ink, green used sparingly. */
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand-50: #EEF4F0;
+  --color-brand-100: #DDE9E2;
+  --color-brand-200: #BCD5C8;
+  --color-brand-600: #2C7258;
+  --color-brand-700: #215C48;
+  --color-brand-800: #174A3B;
+  --color-brand-900: #0F3529;
+
+  --color-canvas: #F8F8F4;
+  --color-surface: #FFFFFF;
+  --color-sunken: #F1F1EB;
+  --color-ink: #202824;
+  --color-ink-2: #48504B;
+  --color-muted: #6E766F;
+  --color-line: #E7EAE5;
+  --color-line-strong: #D5D9D2;
+
+  --color-ok: #2E6B4E;
+  --color-ok-bg: #E9F2EC;
+  --color-warn: #8A5A0B;
+  --color-warn-bg: #FAF1DF;
+  --color-danger: #9B3B31;
+  --color-danger-bg: #F8EAE7;
+  --color-info: #3B5772;
+  --color-info-bg: #ECF0F4;
+
+  --shadow-xs: 0 1px 2px rgba(32, 40, 36, 0.05);
+  --shadow-sm: 0 1px 2px rgba(32, 40, 36, 0.05), 0 2px 8px rgba(32, 40, 36, 0.04);
+  --shadow-pop: 0 12px 32px -8px rgba(32, 40, 36, 0.18), 0 2px 6px rgba(32, 40, 36, 0.06);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  @apply bg-white font-sans text-slate-700 antialiased;
+  @apply bg-canvas font-sans text-ink antialiased;
+  font-feature-settings: "ss01", "cv11";
 }
+
+::selection { background: var(--color-brand-100); }
+
+:focus-visible { outline: 2px solid var(--color-brand-600); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+/* Skeleton shimmer (disabled for reduced motion) */
+.skeleton {
+  background: linear-gradient(90deg, var(--color-sunken) 0%, #E9E9E2 50%, var(--color-sunken) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+@keyframes shimmer { to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .skeleton { animation: none; } }

@@ -35,42 +35,45 @@ export const TIME_LABELS: Record<PreferredTime, string> = {
  */
 export const STATUS_INFO: Record<
   RequestStatus,
-  { label: string; description: string; tone: 'blue' | 'amber' | 'teal' | 'slate' | 'red' }
+  { label: string; description: string; tone: Tone }
 > = {
   submitted: {
     label: 'Request received',
     description: 'Your request has been received and is waiting for clinic staff. It is not a confirmed appointment yet.',
-    tone: 'blue',
+    tone: 'info',
   },
   in_review: {
     label: 'Under review',
     description: 'A member of the clinic team is reviewing your request. It is not a confirmed appointment yet.',
-    tone: 'amber',
+    tone: 'warn',
   },
   approved: {
     label: 'Approved by the clinic',
     description: 'Clinic staff have approved your request. The clinic will contact you with any final details.',
-    tone: 'teal',
+    tone: 'ok',
   },
   declined: {
     label: 'Not approved',
     description: 'The clinic could not approve this request. Please contact the clinic or submit a new request.',
-    tone: 'red',
+    tone: 'danger',
   },
   cancelled: {
     label: 'Cancelled',
     description: 'This request has been cancelled.',
-    tone: 'slate',
+    tone: 'neutral',
   },
 }
 
-export const TONE_CLASSES = {
-  blue: 'bg-blue-50 text-blue-800 ring-blue-200',
-  amber: 'bg-amber-50 text-amber-800 ring-amber-200',
-  teal: 'bg-teal-50 text-teal-800 ring-teal-200',
-  slate: 'bg-slate-100 text-slate-700 ring-slate-200',
-  red: 'bg-red-50 text-red-800 ring-red-200',
-} as const
+export type Tone = 'info' | 'warn' | 'ok' | 'danger' | 'neutral'
+
+/** Quiet status colours: tinted surface, darker text, a small dot. */
+export const TONE_CLASSES: Record<Tone, { badge: string; dot: string }> = {
+  info: { badge: 'bg-info-bg text-info', dot: 'bg-info' },
+  warn: { badge: 'bg-warn-bg text-warn', dot: 'bg-warn' },
+  ok: { badge: 'bg-ok-bg text-ok', dot: 'bg-ok' },
+  danger: { badge: 'bg-danger-bg text-danger', dot: 'bg-danger' },
+  neutral: { badge: 'bg-sunken text-ink-2', dot: 'bg-muted' },
+}
 
 export function todayISO(offsetDays = 0): string {
   const d = new Date()
@@ -95,4 +98,23 @@ export const STATUS_ACTION_LABELS: Record<RequestStatus, string> = {
   approved: 'Approve',
   declined: 'Decline',
   cancelled: 'Cancel request',
+}
+
+/** "Today", "Yesterday", "3 days ago", or a date (for lists). */
+export function formatRelative(iso: string): string {
+  const then = new Date(iso)
+  const mins = Math.round((Date.now() - then.getTime()) / 60000)
+  if (mins < 1) return 'Just now'
+  if (mins < 60) return `${mins} min ago`
+  const hours = Math.round(mins / 60)
+  if (hours < 24) return `${hours} h ago`
+  const days = Math.round(hours / 24)
+  if (days < 7) return `${days} d ago`
+  return then.toLocaleDateString(LOCALE, { day: 'numeric', month: 'short' })
+}
+
+export function initials(nameOrEmail: string | null | undefined): string {
+  const s = (nameOrEmail ?? '').split('@')[0].replace(/[._-]+/g, ' ').trim()
+  const parts = s.split(/\s+/).filter(Boolean)
+  return ((parts[0]?.[0] ?? '?') + (parts[1]?.[0] ?? '')).toUpperCase()
 }

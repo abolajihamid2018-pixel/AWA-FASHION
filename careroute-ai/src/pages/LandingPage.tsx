@@ -1,352 +1,213 @@
-import type { ReactNode } from 'react'
-import { Link } from 'react-router-dom'
 import {
-  ArrowRightIcon,
-  BellIcon,
-  CalendarIcon,
-  CheckIcon,
-  ClockIcon,
-  InboxIcon,
-  ListIcon,
-  RouteIcon,
-  ShieldIcon,
-  SparkleIcon,
-  UsersIcon,
-} from '../components/Icons'
+  ArrowRight,
+  BellRing,
+  CalendarCheck,
+  ClipboardList,
+  FileBarChart,
+  Lock,
+  MailCheck,
+  ShieldCheck,
+  UserCheck,
+} from 'lucide-react'
+import { motion } from 'motion/react'
+import type { ReactNode } from 'react'
+import { ButtonLink } from '../components/ui'
 import { CLINIC_NAME } from '../lib/format'
 
-function SectionHeading({ eyebrow, title, intro }: { eyebrow: string; title: string; intro?: string }) {
-  return (
-    <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold tracking-wide text-teal-600 uppercase">{eyebrow}</p>
-      <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
-      {intro && <p className="mt-4 text-lg leading-relaxed text-slate-600">{intro}</p>}
-    </div>
-  )
+const rise = {
+  initial: { opacity: 0, y: 10 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true, margin: '-60px' },
+  transition: { duration: 0.45, ease: [0.2, 0.8, 0.2, 1] as const },
 }
 
-/* ---------------- Hero ---------------- */
+function Eyebrow({ children }: { children: ReactNode }) {
+  return <p className="text-[13px] font-medium text-brand-700">{children}</p>
+}
+
+/* ------------------------------------------------------------------ hero */
 
 function Hero() {
   return (
-    <section className="relative overflow-hidden">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -top-40 -left-32 h-[28rem] w-[28rem] rounded-full bg-blue-200/50 blur-3xl" />
-        <div className="absolute top-20 -right-32 h-[26rem] w-[26rem] rounded-full bg-teal-200/50 blur-3xl" />
-        <div className="absolute inset-0 bg-[radial-gradient(#e2e8f0_1px,transparent_1px)] [background-size:22px_22px] [mask-image:linear-gradient(to_bottom,white,transparent_85%)]" />
-      </div>
-
-      <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 pt-16 pb-20 sm:px-6 lg:grid-cols-2 lg:gap-12 lg:px-8 lg:pt-24 lg:pb-28">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">
-            <span className="h-1.5 w-1.5 rounded-full bg-teal-500" />
-            Built for Nigerian clinics
-          </span>
-
-          <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl">
-            Clinic requests,{' '}
-            <span className="bg-gradient-to-r from-blue-600 to-teal-500 bg-clip-text text-transparent">simplified</span>{' '}
-            for patients and staff.
-          </h1>
-
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-slate-600">
-            CareRoute AI helps patients find clinic services, request appointments and follow up — and helps clinic
-            staff organise incoming requests with AI-generated summaries.
-          </p>
-
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              to="/services"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700"
-            >
-              Browse clinic services
-              <ArrowRightIcon className="h-4 w-4" />
-            </Link>
-            <a
-              href="#how-it-works"
-              className="inline-flex items-center justify-center rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
-            >
-              See how it works
-            </a>
-          </div>
-
-          <ul className="mt-10 grid gap-4 text-sm text-slate-600 sm:grid-cols-3">
-            <li className="flex items-center gap-2">
-              <ClockIcon className="h-5 w-5 text-blue-600" /> Request in minutes
-            </li>
-            <li className="flex items-center gap-2">
-              <RouteIcon className="h-5 w-5 text-teal-600" /> Track your status
-            </li>
-            <li className="flex items-center gap-2">
-              <ShieldIcon className="h-5 w-5 text-blue-600" /> Private by design
-            </li>
-          </ul>
+    <section className="mx-auto grid max-w-6xl items-center gap-12 px-4 pt-14 pb-20 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:pt-20 lg:pb-28">
+      <motion.div {...rise}>
+        <p className="inline-flex items-center gap-2 text-[13px] font-medium text-brand-700">
+          <span className="size-1.5 rounded-full bg-brand-600" aria-hidden />
+          A digital front desk for clinics in Nigeria
+        </p>
+        <h1 className="mt-5 text-[40px] leading-[1.05] font-semibold tracking-[-0.035em] text-ink sm:text-[54px]">
+          The calm front desk for busy clinics.
+        </h1>
+        <p className="mt-5 max-w-xl text-[17px] leading-relaxed text-ink-2">
+          Patients request an appointment in a minute and always know where they stand. Your team gets every request in
+          one organised place, ready to review and confirm.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <ButtonLink to="/services" size="lg" icon={ArrowRight}>
+            Request an appointment
+          </ButtonLink>
+          <a
+            href="#how-it-works"
+            className="inline-flex h-12 items-center justify-center rounded-lg px-5 text-[15px] font-medium text-ink-2 transition hover:bg-sunken hover:text-ink"
+          >
+            See how it works
+          </a>
         </div>
+        <ul className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-muted">
+          <li className="flex items-center gap-1.5"><UserCheck className="size-4" /> No account needed</li>
+          <li className="flex items-center gap-1.5"><MailCheck className="size-4" /> Updates by email</li>
+          <li className="flex items-center gap-1.5"><Lock className="size-4" /> Private by default</li>
+        </ul>
+      </motion.div>
 
-        <HeroPreview />
-      </div>
+      <motion.div {...rise} transition={{ ...rise.transition, delay: 0.08 }}>
+        <ProductPreview />
+      </motion.div>
     </section>
   )
 }
 
-/** Static product illustration (not live data). */
-function HeroPreview() {
+/** A static, honest illustration of the staff workspace (example data, labelled). */
+function ProductPreview() {
+  const rows = [
+    { name: 'Amara O.', service: 'General appointment', time: '9 min ago', status: 'New', tone: 'bg-info' },
+    { name: 'Daniel M.', service: 'Vaccination', time: '1 h ago', status: 'Approved', tone: 'bg-ok' },
+    { name: 'Grace L.', service: 'Medical records', time: '3 h ago', status: 'In review', tone: 'bg-warn' },
+  ]
   return (
-    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-2xl shadow-slate-900/10 sm:p-6">
-        <div className="flex items-center justify-between gap-3">
-          <p className="text-sm font-semibold text-slate-900">Request CR-7KQ2MD</p>
-          <span className="rounded-full bg-slate-100 px-2.5 py-0.5 text-[11px] font-medium text-slate-500">
-            Example
-          </span>
+    <div className="relative">
+      <div className="overflow-hidden rounded-2xl border border-line bg-surface shadow-pop">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
+          <p className="text-sm font-semibold text-ink">Requests</p>
+          <span className="rounded-md bg-sunken px-2 py-0.5 text-[11px] text-muted">Example</span>
         </div>
-
-        <dl className="mt-5 grid grid-cols-2 gap-3 text-sm">
-          <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-xs text-slate-500">Service</dt>
-            <dd className="mt-0.5 font-semibold text-slate-800">Vaccination appointment</dd>
+        <ul className="divide-y divide-line">
+          {rows.map((r, i) => (
+            <li key={r.name} className={`flex items-center gap-3 px-5 py-3 ${i === 0 ? 'bg-brand-50' : ''}`}>
+              <div className="min-w-0 flex-1">
+                <p className="text-sm font-medium text-ink">{r.name}</p>
+                <p className="text-xs text-muted">{r.service}</p>
+              </div>
+              <span className="text-xs text-muted">{r.time}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-md bg-sunken px-2 py-0.5 text-xs text-ink-2">
+                <span className={`size-1.5 rounded-full ${r.tone}`} />
+                {r.status}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="border-t border-line bg-canvas px-5 py-4">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-ink">Administrative summary</p>
+            <p className="text-[11px] text-muted">AI-assisted</p>
           </div>
-          <div className="rounded-lg bg-slate-50 p-3">
-            <dt className="text-xs text-slate-500">Preferred date</dt>
-            <dd className="mt-0.5 font-semibold text-slate-800">Thu · Morning</dd>
-          </div>
-        </dl>
-
-        <div className="mt-4 flex items-center gap-2">
-          <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800 ring-1 ring-amber-200">
-            Under review
-          </span>
-          <span className="text-xs text-slate-500">Not yet a confirmed appointment</span>
-        </div>
-
-        <div className="mt-5 rounded-xl border border-teal-200 bg-gradient-to-br from-teal-50 to-blue-50 p-4">
-          <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wide text-teal-700 uppercase">
-            <SparkleIcon className="h-4 w-4" /> Staff view · AI summary
+          <p className="mt-1.5 text-sm leading-relaxed text-ink-2">
+            Patient requests a general appointment on a weekday afternoon, after 2 pm.
           </p>
-          <p className="mt-2 text-sm leading-relaxed text-slate-700">
-            Patient asks for a morning vaccination slot later this week and prefers email contact.
-          </p>
-          <div className="mt-3 flex flex-wrap gap-2 text-xs">
-            <span className="rounded-md bg-white px-2 py-1 font-medium text-slate-700 ring-1 ring-slate-200">
-              Suggested: Vaccination appointment
-            </span>
-            <span className="rounded-md bg-white px-2 py-1 font-medium text-slate-700 ring-1 ring-slate-200">
-              Confidence: high
-            </span>
+          <div className="mt-3 flex gap-2">
+            <span className="rounded-lg bg-brand-800 px-3 py-1.5 text-xs font-medium text-white">Approve</span>
+            <span className="rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-xs font-medium text-ink-2">Message patient</span>
           </div>
         </div>
       </div>
-
-      <div className="absolute -bottom-5 -left-4 hidden rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-lg sm:block">
-        <p className="flex items-center gap-2 text-xs font-medium text-slate-600">
-          <ShieldIcon className="h-4 w-4 text-teal-600" />
-          Administrative support only — no medical advice
+      <div className="absolute -bottom-5 -left-3 hidden items-center gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-2.5 shadow-sm sm:flex">
+        <CalendarCheck className="size-4 text-ok" />
+        <p className="text-xs text-ink-2">
+          <span className="font-medium text-ink">Confirmed</span> · Fri 13 Nov, 10:30
         </p>
       </div>
     </div>
   )
 }
 
-/* ---------------- Problem ---------------- */
-
-function Problem() {
-  const points = [
-    {
-      icon: <ListIcon className="h-6 w-6" />,
-      title: 'Unclear services',
-      body: "Patients often can't easily see which services a clinic offers or which one fits their request.",
-    },
-    {
-      icon: <CalendarIcon className="h-6 w-6" />,
-      title: 'Hard to request & follow up',
-      body: 'Phone queues and scattered forms make it hard to ask for an appointment and know what happens next.',
-    },
-    {
-      icon: <InboxIcon className="h-6 w-6" />,
-      title: 'Overloaded front desks',
-      body: 'Staff receive unstructured enquiries through many channels and spend time sorting before responding.',
-    },
-  ]
-
-  return (
-    <section className="border-y border-slate-200 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="The problem"
-          title="Getting in touch with a clinic shouldn't be this hard"
-          intro="Small administrative frictions cost patients time and keep clinic teams busy with sorting instead of helping."
-        />
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {points.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                {p.icon}
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">{p.title}</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">{p.body}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-/* ---------------- How it works ---------------- */
+/* ------------------------------------------------------------------ how it works */
 
 function HowItWorks() {
   const steps = [
-    {
-      icon: <ListIcon className="h-6 w-6" />,
-      title: 'Choose a service',
-      body: 'Browse the services the clinic offers and pick the one that matches your request.',
-    },
-    {
-      icon: <CalendarIcon className="h-6 w-6" />,
-      title: 'Send your request',
-      body: 'Share your contact details, a preferred date and an optional short administrative note.',
-    },
-    {
-      icon: <RouteIcon className="h-6 w-6" />,
-      title: 'Track the status',
-      body: 'Use your private status link to see when staff review and approve your request.',
-    },
+    { n: '01', title: 'Choose a service', body: 'See what the clinic offers and pick what you need — an appointment, records or a billing question.' },
+    { n: '02', title: 'Send a short request', body: 'Your name, email, a preferred date and an optional note. It takes about a minute.' },
+    { n: '03', title: 'Hear back, clearly', body: 'Staff review and confirm a time. You get an email and a private page to follow your request.' },
   ]
-
   return (
-    <section id="how-it-works" className="scroll-mt-20 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="How it works" title="Three steps for patients" />
-        <div className="relative mt-14">
-          <div
-            aria-hidden="true"
-            className="absolute top-7 right-[16%] left-[16%] hidden h-0.5 bg-gradient-to-r from-blue-200 via-teal-200 to-blue-200 md:block"
-          />
-          <ol className="relative grid gap-8 md:grid-cols-3">
-            {steps.map((s, i) => (
-              <li key={s.title} className="relative text-center">
-                <div className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-600 to-teal-500 text-white shadow-lg shadow-blue-600/20">
-                  {s.icon}
-                  <span className="absolute -top-2 -right-2 flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-slate-900 text-xs font-bold">
-                    {i + 1}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-lg font-semibold text-slate-900">{s.title}</h3>
-                <p className="mx-auto mt-2 max-w-xs leading-relaxed text-slate-600">{s.body}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-        <p className="mx-auto mt-12 max-w-xl text-center text-sm text-slate-500">
-          A request is not a confirmed booking. Appointments are only confirmed once clinic staff approve them.
-        </p>
+    <section id="how-it-works" className="scroll-mt-20 border-t border-line bg-surface">
+      <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-24">
+        <motion.div {...rise} className="max-w-xl">
+          <Eyebrow>How it works</Eyebrow>
+          <h2 className="mt-2 text-[30px] leading-tight font-semibold tracking-[-0.025em] text-ink sm:text-[36px]">
+            From “I need to see someone” to a confirmed time.
+          </h2>
+        </motion.div>
+        <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
+          {steps.map((s, i) => (
+            <motion.li key={s.n} {...rise} transition={{ ...rise.transition, delay: i * 0.06 }} className="border-t border-ink/80 pt-5">
+              <p className="font-mono text-[13px] text-muted">{s.n}</p>
+              <h3 className="mt-3 text-lg font-semibold text-ink">{s.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{s.body}</p>
+            </motion.li>
+          ))}
+        </ol>
+        <p className="mt-12 text-sm text-muted">A request is not a confirmed booking — appointments are confirmed by clinic staff.</p>
       </div>
     </section>
   )
 }
 
-/* ---------------- For clinics ---------------- */
-
-function Feature({ icon, title, body }: { icon: ReactNode; title: string; body: string }) {
-  return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-0.5 hover:border-blue-200 hover:shadow-xl hover:shadow-slate-900/5">
-      <div className="flex items-start justify-between gap-3">
-        <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-teal-50 text-teal-600">{icon}</div>
-      </div>
-      <h3 className="mt-5 text-lg font-semibold text-slate-900">{title}</h3>
-      <p className="mt-2 leading-relaxed text-slate-600">{body}</p>
-    </div>
-  )
-}
+/* ------------------------------------------------------------------ for clinics */
 
 function ForClinics() {
+  const items = [
+    { icon: ClipboardList, title: 'One organised queue', body: 'Every request in one place, with status, search and the patient’s own words.' },
+    { icon: FileBarChart, title: 'A short summary for each request', body: 'Long notes are condensed into a line, with a suggested service. Unclear requests are flagged for a person.' },
+    { icon: CalendarCheck, title: 'Confirm with a time', body: 'Approve, choose the time and add a note. Nothing is confirmed until your team says so.' },
+    { icon: BellRing, title: 'Patients stay informed', body: 'Automatic emails on every update, plus reminders the day before and an hour before.' },
+    { icon: ShieldCheck, title: 'Private by default', body: 'Each patient only sees their own request. Only approved staff can open the queue.' },
+  ]
   return (
-    <section id="for-clinics" className="scroll-mt-20 bg-slate-50 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          eyebrow="For clinic staff"
-          title="An organised inbox for every request"
-          intro="CareRoute AI gives clinic teams one place to review, prioritise and respond to incoming requests."
-        />
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          <Feature
-            icon={<UsersIcon className="h-6 w-6" />}
-            title="Secure staff sign-in"
-            body="Only authenticated clinic staff can view patient requests."
-
-          />
-          <Feature
-            icon={<InboxIcon className="h-6 w-6" />}
-            title="Request dashboard"
-            body="See every request with its service, preferred date and current status."
-
-          />
-          <Feature
-            icon={<SparkleIcon className="h-6 w-6" />}
-            title="AI summaries"
-            body="Concise summaries of administrative notes and a suggested service, with uncertain cases flagged for review."
-
-          />
-          <Feature
-            icon={<CheckIcon className="h-6 w-6" />}
-            title="Status management"
-            body="Move requests through review to approval. Nothing is confirmed until staff approve it."
-
-          />
-          <Feature
-            icon={<BellIcon className="h-6 w-6" />}
-            title="Patient updates"
-            body="Patients follow their request on a private status page and receive email updates when its status changes."
-
-          />
-          <Feature
-            icon={<ShieldIcon className="h-6 w-6" />}
-            title="Privacy by design"
-            body="Row-Level Security keeps each request private. Patients can't see anyone else's request."
-          />
-        </div>
-        <p className="mx-auto mt-10 max-w-2xl text-center text-sm text-slate-500">
-          AI in CareRoute is limited to administrative tasks. It does not diagnose, assess symptoms, recommend
-          treatments or make clinical decisions.
-        </p>
+    <section id="for-clinics" className="scroll-mt-20">
+      <div className="mx-auto grid max-w-6xl gap-12 px-4 py-20 sm:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20 lg:py-24">
+        <motion.div {...rise} className="lg:sticky lg:top-28 lg:self-start">
+          <Eyebrow>For clinic teams</Eyebrow>
+          <h2 className="mt-2 text-[30px] leading-tight font-semibold tracking-[-0.025em] text-ink sm:text-[36px]">
+            Built for the 8 a.m. rush.
+          </h2>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink-2">
+            CareRoute gives receptionists and nurses a calm workspace: what’s new, what needs a closer look, and what’s
+            confirmed for today — at a glance.
+          </p>
+        </motion.div>
+        <ul className="divide-y divide-line border-y border-line">
+          {items.map((it, i) => (
+            <motion.li key={it.title} {...rise} transition={{ ...rise.transition, delay: i * 0.04 }} className="flex gap-4 py-5">
+              <it.icon className="mt-0.5 size-5 shrink-0 text-brand-700" strokeWidth={1.75} />
+              <div>
+                <h3 className="text-[15px] font-semibold text-ink">{it.title}</h3>
+                <p className="mt-1 text-[15px] leading-relaxed text-ink-2">{it.body}</p>
+              </div>
+            </motion.li>
+          ))}
+        </ul>
       </div>
     </section>
   )
 }
 
-/* ---------------- Built responsibly ---------------- */
+/* ------------------------------------------------------------------ principles */
 
-function Responsible() {
-  const points = [
-    {
-      icon: <UsersIcon className="h-6 w-6" />,
-      title: 'Humans make every decision',
-      body: 'A request is never treated as a confirmed appointment until clinic staff approve it.',
-    },
-    {
-      icon: <SparkleIcon className="h-6 w-6" />,
-      title: 'AI stays administrative',
-      body: 'AI summarises requests and suggests services. It never diagnoses, assesses symptoms or recommends treatment, and flags anything uncertain for staff.',
-    },
-    {
-      icon: <ShieldIcon className="h-6 w-6" />,
-      title: 'Private by default',
-      body: 'Each patient can only see their own request through a private link, and only signed-in staff can view the request queue.',
-    },
+function Principles() {
+  const p = [
+    { title: 'People decide', body: 'A request is never treated as a confirmed appointment until a staff member approves it.' },
+    { title: 'Administrative only', body: 'The assistant summarises and organises. It never diagnoses, assesses symptoms or recommends treatment.' },
+    { title: 'Nothing gets lost', body: 'Every request is saved first. If a summary or email fails, the request is still there for staff.' },
   ]
   return (
-    <section id="safety" className="scroll-mt-20 py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading eyebrow="Built responsibly" title="Safe, private and human-led" />
-        <div className="mt-14 grid gap-6 md:grid-cols-3">
-          {points.map((p) => (
-            <div key={p.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-              <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 text-white">
-                {p.icon}
-              </div>
-              <h3 className="mt-5 text-lg font-semibold text-slate-900">{p.title}</h3>
-              <p className="mt-2 leading-relaxed text-slate-600">{p.body}</p>
-            </div>
+    <section className="border-y border-line bg-sunken/60">
+      <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+        <div className="grid gap-10 md:grid-cols-3">
+          {p.map((x) => (
+            <motion.div key={x.title} {...rise}>
+              <h3 className="text-[15px] font-semibold text-ink">{x.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-ink-2">{x.body}</p>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -354,30 +215,23 @@ function Responsible() {
   )
 }
 
-/* ---------------- CTA ---------------- */
+/* ------------------------------------------------------------------ CTA */
 
 function CallToAction() {
   return (
-    <section className="pb-20 sm:pb-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-blue-700 via-blue-600 to-teal-500 px-6 py-14 text-center shadow-xl sm:px-12 sm:py-16">
-          <div aria-hidden="true" className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
-          <h2 className="relative text-3xl font-bold tracking-tight text-white sm:text-4xl">Need something from the clinic?</h2>
-          <p className="relative mx-auto mt-4 max-w-xl text-lg text-blue-50">
-            Send a request to <span className="font-semibold">{CLINIC_NAME}</span> in a few minutes and follow it
-            online.
-          </p>
-          <div className="relative mt-8 flex justify-center">
-            <Link
-              to="/services"
-              className="inline-flex items-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50"
-            >
-              Browse clinic services
-              <ArrowRightIcon className="h-4 w-4" />
-            </Link>
-          </div>
+    <section className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+      <motion.div {...rise} className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-brand-800 px-6 py-10 sm:px-10 md:flex-row md:items-center">
+        <div>
+          <h2 className="text-[26px] leading-tight font-semibold tracking-[-0.02em] text-white">Need something from {CLINIC_NAME}?</h2>
+          <p className="mt-2 text-[15px] text-white/75">Send a request now and follow it online.</p>
         </div>
-      </div>
+        <a
+          href="/services"
+          className="inline-flex h-12 shrink-0 items-center gap-2 rounded-lg bg-canvas px-5 text-[15px] font-medium text-brand-900 transition hover:bg-white"
+        >
+          Request an appointment <ArrowRight className="size-4" />
+        </a>
+      </motion.div>
     </section>
   )
 }
@@ -386,10 +240,9 @@ export function LandingPage() {
   return (
     <>
       <Hero />
-      <Problem />
       <HowItWorks />
       <ForClinics />
-      <Responsible />
+      <Principles />
       <CallToAction />
     </>
   )
