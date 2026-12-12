@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group 9: Ibn Sina</title>
+<meta name="claude:search" content="A school group project on the scientists of the Islamic Golden Age, presented as a museum guide with real historical pictures. It covers a planned museum exhibit, a timeline of discoveries from 762 to 1259, a modern invention based on Ibn Sina's medicine, a poster on how his work shows up in daily life, and five interview questions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1a1b);
+--ink:light-dark(#1b1f1f,#eef1ef);
+--soft:light-dark(#4d5656,#b8c2c0);
+--teal:#0b5e63;
+--tealx:light-dark(#e7f1f0,#16292a);
+--red:light-dark(#b4301c,#ff8a73);
+--line:light-dark(#d8e2e0,#2a3b3c);
+--card:light-dark(#ffffff,#152324)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Lora,Georgia,serif;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,6vw,52px)}
+h2{font-size:clamp(28px,4.4vw,40px)}
+h3{font-size:21px}
+p{margin:0 0 1em;max-width:68ch}
+a{color:inherit}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.ar{font-family:Amiri,serif;font-size:1.25em}
+.small{font-size:14px;color:var(--soft)}
+
+/* top */
+.hero{background:var(--teal);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:36px;align-items:center;padding-block:44px}
+.hero p{color:#e6f1f0;font-size:18px}
+.hero figure{margin:0}
+.hero figure img{border-radius:6px;max-height:520px;object-fit:cover}
+.hero figcaption{font-size:14px;color:#cfe3e1;margin-top:8px}
+.task{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.task li{background:rgba(255,255,255,.1);border-radius:6px;padding:10px 14px}
+.task b{color:#fff}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;padding:8px 20px;max-width:1240px;margin:0 auto;white-space:nowrap}
+nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--tealx);outline:2px solid var(--teal)}
+@media(max-width:900px){nav{position:static}}
+.scroll{overflow-x:auto}
+
+section{padding:56px 0;border-bottom:1px solid var(--line)}
+section.tint{background:var(--tealx)}
+.lead{font-size:19px;color:var(--soft)}
+.num{color:var(--red);font-family:Lora,serif;font-weight:700}
+
+/* museum */
+.plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:26px 0 34px;border:4px solid var(--teal);border-radius:6px;background:var(--teal)}
+.plan div{background:var(--bg);padding:14px;min-height:110px}
+.plan b{display:block;font-family:Lora,serif;font-size:18px}
+.plan span{font-size:14px;color:var(--soft)}
+.plan .door{grid-column:1/-1;min-height:0;text-align:center;font-size:14px;background:var(--tealx)}
+@media(max-width:700px){.plan{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.room{margin-top:40px}
+.room>h3{font-size:26px;border-bottom:3px solid var(--teal);padding-bottom:6px;display:inline-block}
+.sci{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.sci:last-child{border-bottom:0}
+.sci figure{margin:0}
+.sci img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;background:var(--tealx)}
+.sci figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.sci h4{font-family:Lora,serif;font-size:22px;margin:0}
+.sci .dates{color:var(--soft);font-size:15px;margin-bottom:10px}
+.sci dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 14px;margin:10px 0 0}
+.sci dt{font-weight:700;color:var(--teal)}
+:root[data-theme=dark] .sci dt{color:#6fc6c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sci dt{color:#6fc6c2}}
+.sci dd{margin:0}
+@media(max-width:640px){.sci{grid-template-columns:minmax(0,1fr)}.sci img{aspect-ratio:16/10}.sci dl{grid-template-columns:minmax(0,1fr)}.sci dd{margin-bottom:8px}}
+
+/* timeline */
+.tl{position:relative;margin:30px 0 0;padding:0;list-style:none}
+.tl::before{content:"";position:absolute;left:94px;top:0;bottom:0;width:3px;background:var(--teal)}
+.tl li{display:grid;grid-template-columns:80px minmax(0,1fr);gap:34px;padding:0 0 26px;position:relative}
+.tl li::after{content:"";position:absolute;left:88px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--bg);border:3px solid var(--teal)}
+.tl li.big::after{background:var(--red);border-color:var(--red)}
+.tl .yr{font-family:Lora,serif;font-weight:700;font-size:20px;text-align:right;color:var(--red)}
+.tl h3{font-size:19px;margin:0 0 4px}
+.tl p{margin:0;color:var(--soft)}
+.tl .place{font-size:14px;font-weight:600;color:var(--teal)}
+:root[data-theme=dark] .tl .place{color:#6fc6c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .place{color:#6fc6c2}}
+.tlimg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.tlimg figure{margin:0}.tlimg img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.tlimg figcaption{font-size:13px;color:var(--soft);margin-top:4px}
+@media(max-width:640px){.tl::before{left:64px}.tl li{grid-template-columns:54px minmax(0,1fr);gap:28px}.tl li::after{left:58px}.tl .yr{font-size:17px}.tlimg{grid-template-columns:minmax(0,1fr)}}
+
+/* invention */
+.inv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+@media(max-width:820px){.inv{grid-template-columns:minmax(0,1fr)}}
+.draw{background:var(--card);border:2px solid var(--teal);border-radius:8px;padding:12px}
+.draw svg{width:100%;height:auto;display:block}
+.parts{counter-reset:p;list-style:none;padding:0;margin:0}
+.parts li{counter-increment:p;padding:10px 0 10px 44px;position:relative;border-bottom:1px solid var(--line)}
+.parts li::before{content:counter(p);position:absolute;left:0;top:10px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;display:grid;place-items:center;font-size:15px}
+table{border-collapse:collapse;width:100%;margin:14px 0 24px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--tealx)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.steps div{background:var(--card);border-top:4px solid var(--teal);padding:12px 14px;border-radius:4px}
+.steps b{display:block}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* poster */
+.poster{max-width:900px;margin:30px auto 0;background:#0b5e63;color:#fff;border-radius:6px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.18)}
+.poster header{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;padding:30px 30px 10px;align-items:end}
+.poster header img{border-radius:4px;border:4px solid #fff;aspect-ratio:4/5;object-fit:cover}
+.poster h2{font-size:clamp(30px,5vw,48px);color:#fff}
+.poster .sub{color:#d5ebe9;font-size:18px}
+.poster .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:#0b5e63;padding:20px 30px 30px}
+.poster .grid div{background:#fff;color:#1b1f1f;padding:18px}
+.poster .grid h3{color:#b4301c;font-size:20px}
+.poster .grid p{margin:0;font-size:16px}
+.poster .then{font-size:14px;color:#4d5656;margin-top:8px!important}
+.poster footer{background:#b4301c;padding:16px 30px;font-size:16px}
+@media(max-width:640px){.poster header{grid-template-columns:minmax(0,1fr)}.poster header img{max-width:200px}.poster .grid{grid-template-columns:minmax(0,1fr);padding:16px}.poster header{padding:22px 16px 6px}.poster footer{padding:14px 16px}}
+
+/* interview */
+.q{display:grid;grid-template-columns:60px minmax(0,1fr);gap:16px;padding:22px 0;border-bottom:1px solid var(--line)}
+.q .n{font-family:Lora,serif;font-size:44px;line-height:1;color:var(--red);font-weight:700}
+.q blockquote{margin:0 0 10px;font-family:Lora,serif;font-size:21px;line-height:1.35}
+.q .why{background:var(--tealx);border-radius:6px;padding:12px 16px}
+.q .why b{color:var(--teal)}
+:root[data-theme=dark] .q .why b{color:#6fc6c2}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .q .why b{color:#6fc6c2}}
+
+.src li{margin-bottom:6px}
+footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <div>
+   <p style="margin-bottom:6px;font-weight:700;color:#fff">Group 9 &middot; Islamic Golden Age project</p>
+   <h1>Ibn Sina and the scientists of the Golden Age</h1>
+   <p>Between about 750 and 1258, scholars working in Arabic in cities like Baghdad, Cairo, Córdoba and Bukhara translated the old Greek, Persian and Indian books, checked them, argued with them and added a lot of their own. Our group is named after one of them, Ibn Sina. Here is what we put together for the five tasks.</p>
+   <ul class="task">
+    <li><b>1.</b> A museum exhibit and the scientists we chose</li>
+    <li><b>2.</b> A timeline of the big discoveries</li>
+    <li><b>3.</b> A modern invention based on Ibn Sina's work</li>
+    <li><b>4.</b> A poster: Ibn Sina in your everyday life</li>
+    <li><b>5.</b> Five questions we would ask him</li>
+   </ul>
+  </div>
+  <figure>
+   <img src="img/avicenna.jpg" alt="Portrait of Ibn Sina">
+   <figcaption id="cap-avicenna">Ibn Sina (known in Europe as Avicenna), 980 to 1037.</figcaption>
+  </figure>
+ </div>
+</header>
+
+<nav><div class="scroll">
+ <a href="#museum">1. Museum exhibit</a>
+ <a href="#timeline">2. Timeline</a>
+ <a href="#invention">3. Invention</a>
+ <a href="#poster">4. Poster</a>
+ <a href="#interview">5. Interview</a>
+ <a href="#sources">Sources</a>
+</div></nav>
+
+<!-- ============ 1. MUSEUM ============ -->
+<section id="museum">
+ <div class="wrap">
+  <h2>1. Our museum exhibit: "The House of Wisdom"</h2>
+  <p class="lead">We named the exhibit after the House of Wisdom (<span class="ar">بيت الحكمة</span>, Bayt al-Hikma), the library and translation centre in Baghdad where many of these scholars worked or whose books passed through it. Visitors walk through four rooms. Each room has a real object or a copy you can look at, and one thing you can try with your hands.</p>
+
+  <div class="plan" aria-label="Floor plan of the exhibit">
+   <div><b>Room 1</b><span>Medicine and the body</span></div>
+   <div><b>Room 2</b><span>Light, eyes and the sky</span></div>
+   <div><b>Room 3</b><span>Numbers and maps</span></div>
+   <div><b>Room 4</b><span>Machines and clocks</span></div>
+   <div class="door">Entrance hall: a large map of the Islamic world around the year 1000, with the cities of each scientist lit up</div>
+  </div>
+
+  <p><b>How we chose the scientists.</b> There were hundreds of scholars, so we used three rules. First, they had to make something new, not just copy older work. Second, their work had to still matter today. Third, we wanted the exhibit to cover different subjects and different parts of the Muslim world, from Spain to Central Asia, so it does not look like everything happened in one city.</p>
+
+  <div class="room">
+   <h3>Room 1: Medicine and the body</h3>
+
+   <div class="sci">
+    <figure><img src="img/canon.jpg" alt="Page from The Canon of Medicine"><figcaption id="cap-canon">A page from Ibn Sina's Canon of Medicine.</figcaption></figure>
+    <div>
+     <h4>Ibn Sina (Avicenna)</h4>
+     <div class="dates">980 to 1037 &middot; born near Bukhara (now Uzbekistan), died in Hamadan (Iran)</div>
+     <p>He was treating patients by the time he was about 16 or 17. At 18 he cured the Samanid ruler of Bukhara, Nuh ibn Mansur, and was allowed to use the royal library as a reward. He wrote around 450 works, of which about 240 survive.</p>
+     <dl>
+      <dt>Main work</dt><dd><i>Al-Qanun fi al-Tibb</i>, The Canon of Medicine, finished around 1025. Five books covering anatomy, diseases, and about 800 medicines.</dd>
+      <dt>Why we chose him</dt><dd>The Canon was translated into Latin in the 1100s and was still a set textbook in some European medical schools in the 1600s. He also wrote rules for testing whether a medicine really works, and said some diseases spread from person to person.</dd>
+      <dt>On display</dt><dd>A copy of a Latin printed edition of the Canon next to an Arabic manuscript, so visitors see the same book in two languages.</dd>
+      <dt>Try it</dt><dd>A "pulse station". Ibn Sina wrote a lot about reading the pulse. Visitors feel their own pulse, then a sensor shows it on a screen.</dd>
+     </dl>
+    </div>
+   </div>
+
+   <div class="sci">
+    <figure><img src="img/razi.jpg" alt="Al-Razi"><figcaption id="cap-razi">Al-Razi.</figcaption></figure>
+    <div>
+     <h4>Al-Razi (Rhazes)</h4>
+     <div class="dates">about 865 to 925 &middot; Rayy, near modern Tehran</div>
+     <p>He ran hospitals in Rayy and Baghdad. A well-known story says that when he was asked to choose where to build a new hospital in Baghdad, he hung pieces of meat in different parts of the city and picked the place where the meat rotted slowest.</p>
+     <dl>
+      <dt>Main work</dt><dd><i>Kitab al-Judari wa al-Hasba</i>, a treatise on smallpox and measles.</dd>
+      <dt>Why we chose him</dt><dd>He was the first to clearly describe smallpox and measles as two different diseases. He also kept careful notes on real patients instead of only trusting old books.</dd>
+      <dt>Try it</dt><dd>A "spot the difference" panel with the symptoms he listed for each disease.</dd>
+     </dl>
+    </div>
+   </div>
+
+   <div class="sci">
+    <figure><img src="img/zahrawi.jpg" alt="Surgical instruments drawn by al-Zahrawi"><figcaption id="cap-zahrawi">Surgical tools drawn in al-Zahrawi's book.</figcaption></figure>
+    <div>
+     <h4>Al-Zahrawi (Abulcasis)</h4>
+     <div class="dates">936 to 1013 &middot; Córdoba, al-Andalus (Spain)</div>
+     <dl>
+      <dt>Main work</dt><dd><i>Kitab al-Tasrif</i>, a medical encyclopedia in 30 volumes. The last volume is about surgery and has drawings of around 200 instruments.</dd>
+      <dt>Why we chose him</dt><dd>Many people call him the father of modern surgery. He described using catgut for stitches inside the body, because the body can absorb it. Surgeons still use absorbable stitches today.</dd>
+      <dt>On display</dt><dd>Copies of his tools (scalpels, hooks, forceps) next to the modern tools that look almost the same.</dd>
+     </dl>
+    </div>
+   </div>
+
+   <div class="sci">
+    <figure><img src="img/nafis.jpg" alt="Ibn al-Nafis manuscript"><figcaption id="cap-nafis">Ibn al-Nafis.</figcaption></figure>
+    <div>
+     <h4>Ibn al-Nafis</h4>
+     <div class="dates">1213 to 1288 &middot; Damascus and Cairo</div>
+     <dl>
+      <dt>Main work</dt><dd><i>Commentary on Anatomy in Ibn Sina's Canon</i>, around 1242.</dd>
+      <dt>Why we chose him</dt><dd>He worked out that blood goes from the right side of the heart through the lungs to the left side, which is the pulmonary circulation. In Europe this was not described until the 1550s. We like that he corrected Ibn Sina, the person our group is named after. It shows science moves forward by questioning even famous teachers.</dd>
+     </dl>
+    </div>
+   </div>
+  </div>
+
+  <div class="room">
+   <h3>Room 2: Light, eyes and the sky</h3>
+   <div class="sci">
+    <figure><img src="img/haytham.jpg" alt="Ibn al-Haytham"><figcaption id="cap-haytham">Ibn al-Haytham.</figcaption></figure>
+    <div>
+     <h4>Ibn al-Haytham (Alhazen)</h4>
+     <div class="dates">about 965 to 1040 &middot; born in Basra (Iraq), worked in Cairo</div>
+     <p>The story goes that he claimed he could control the Nile floods. When the ruler, al-Hakim, sent him to do it, he realised it was impossible and pretended to be mad to avoid punishment. He is said to have written much of his work on light while he was confined to his house.</p>
+     <dl>
+      <dt>Main work</dt><dd><i>Kitab al-Manazir</i>, the Book of Optics, written between 1011 and 1021.</dd>
+      <dt>Why we chose him</dt><dd>Before him, many people thought the eye sends out rays to see things. He showed that we see because light comes into the eye. He proved his ideas with experiments, like using a dark room with a small hole (a camera obscura). This step of testing an idea with an experiment is a big part of the scientific method.</dd>
+      <dt>Try it</dt><dd>A walk-in dark room with a pinhole, where visitors see the street outside appear upside down on the wall.</dd>
+     </dl>
+    </div>
+   </div>
+
+   <div class="sci">
+    <figure><img src="img/biruni.jpg" alt="Al-Biruni"><figcaption id="cap-biruni">Al-Biruni.</figcaption></figure>
+    <div>
+     <h4>Al-Biruni</h4>
+     <div class="dates">973 to after 1050 &middot; Khwarazm (Central Asia), later Ghazni (Afghanistan)</div>
+     <dl>
+      <dt>Main work</dt><dd>He wrote about astronomy, geography, India, minerals and calendars. Around the 1030s he measured the size of the Earth.</dd>
+      <dt>Why we chose him</dt><dd>He climbed a mountain near Nandana (now in Pakistan), measured how far the horizon dipped below level, and used trigonometry to work out the Earth's radius. His answer was about 6,340 km. The real average is about 6,371 km, so he was off by less than 1%.</dd>
+      <dt>Try it</dt><dd>A model mountain and a protractor so visitors can do a simple version of his measurement.</dd>
+     </dl>
+    </div>
+   </div>
+  </div>
+
+  <div class="room">
+   <h3>Room 3: Numbers and maps</h3>
+   <div class="sci">
+    <figure><img src="img/khwarizmi.jpg" alt="Al-Khwarizmi"><figcaption id="cap-khwarizmi">Al-Khwarizmi.</figcaption></figure>
+    <div>
+     <h4>Al-Khwarizmi</h4>
+     <div class="dates">about 780 to 850 &middot; Khwarazm, worked at the House of Wisdom in Baghdad</div>
+     <dl>
+      <dt>Main work</dt><dd><i>Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala</i>, written around 820.</dd>
+      <dt>Why we chose him</dt><dd>The word <b>algebra</b> comes from "al-jabr" in his book title. The word <b>algorithm</b> comes from his name, through the Latin "Algoritmi". His other book helped spread the Hindu numerals (1, 2, 3 and zero) to Europe, which is why we call them Arabic numerals.</dd>
+      <dt>Try it</dt><dd>Solve one of his real problems about dividing an inheritance, using his method of "completing the square" with tiles.</dd>
+     </dl>
+    </div>
+   </div>
+   <div class="sci">
+    <figure><img src="img/idrisi.jpg" alt="Al-Idrisi's world map"><figcaption id="cap-idrisi">Al-Idrisi's world map.</figcaption></figure>
+    <div>
+     <h4>Al-Idrisi</h4>
+     <div class="dates">1100 to about 1165 &middot; born in Ceuta, worked in Palermo, Sicily</div>
+     <dl>
+      <dt>Main work</dt><dd>The <i>Tabula Rogeriana</i>, a world map and book made in 1154 for King Roger II of Sicily.</dd>
+      <dt>Why we chose him</dt><dd>He collected reports from travellers and merchants for about 15 years to make one of the most accurate world maps of his time. It was used for around 300 years. He drew south at the top, so the map looks upside down to us.</dd>
+     </dl>
+    </div>
+   </div>
+  </div>
+
+  <div class="room">
+   <h3>Room 4: Machines and clocks</h3>
+   <div class="sci">
+    <figure><img src="img/jazari.jpg" alt="Al-Jazari's elephant clock"><figcaption id="cap-jazari">Al-Jazari's elephant clock.</figcaption></figure>
+    <div>
+     <h4>Al-Jazari</h4>
+     <div class="dates">1136 to 1206 &middot; Diyarbakır (Turkey)</div>
+     <dl>
+      <dt>Main work</dt><dd><i>The Book of Knowledge of Ingenious Mechanical Devices</i>, finished in 1206. It describes about 100 machines with drawings and building instructions.</dd>
+      <dt>Why we chose him</dt><dd>He designed water pumps, clocks and even programmable musical robots. He used a crank and connecting rod to turn spinning motion into back-and-forth motion, the same idea used in car engines.</dd>
+      <dt>On display</dt><dd>A working model of the elephant clock. A bowl slowly sinks in water inside the elephant, and every half hour a ball drops, a bird whistles and the figure on top strikes a cymbal. A full-size one has been rebuilt at the Ibn Battuta Mall in Dubai.</dd>
+     </dl>
+    </div>
+   </div>
+  </div>
+
+  <p class="small" style="margin-top:20px">We also wanted to include Mariam al-Ijliya (al-Asturlabi), a woman in 10th-century Aleppo who was known for making astrolabes. Very little is written about her life, so in our exhibit she would get a small panel next to a real astrolabe, with an honest note that we only know a few facts about her.</p>
+ </div>
+</section>
+
+<!-- ============ 2. TIMELINE ============ -->
+<section id="timeline" class="tint">
+ <div class="wrap">
+  <h2>2. Timeline of the Islamic Golden Age</h2>
+  <p class="lead">Most historians date the Golden Age from the founding of Baghdad in 762 to the Mongol attack on Baghdad in 1258. Some dates for early scholars are only roughly known, so we wrote "about" where that is the case. Red dots are the discoveries we think matter most.</p>
+  <ol class="tl" id="tl"></ol>
+  <div class="tlimg">
+   <figure><img src="img/wisdom.jpg" alt="Scholars at a library"><figcaption id="cap-wisdom">Scholars in a library, from a 13th-century manuscript.</figcaption></figure>
+   <figure><img src="img/canon2.jpg" alt="Canon of Medicine"><figcaption id="cap-canon2">The Canon of Medicine.</figcaption></figure>
+   <figure><img src="img/jazari2.jpg" alt="Al-Jazari machine drawing"><figcaption id="cap-jazari2">One of al-Jazari's machines.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 3. INVENTION ============ -->
+<section id="invention">
+ <div class="wrap">
+  <h2>3. Our invention: the NabdBand</h2>
+  <p class="lead"><i>Nabd</i> (<span class="ar">نبض</span>) is the Arabic word for pulse. The NabdBand is a wristband plus phone app that helps a patient and their doctor find out whether a new medicine is actually working. It is based on two things from Ibn Sina's Canon: his close study of the pulse, and his rules for testing a medicine.</p>
+
+  <div class="inv">
+   <div class="draw">
+    <svg viewBox="0 0 520 360" role="img" aria-label="Labelled drawing of the NabdBand wristband and app">
+     <rect x="0" y="0" width="520" height="360" fill="none"/>
+     <!-- band -->
+     <path d="M40 150 Q40 110 80 110 L250 110 Q290 110 290 150 L290 210 Q290 250 250 250 L80 250 Q40 250 40 210 Z" fill="#0b5e63"/>
+     <rect x="110" y="128" width="110" height="104" rx="18" fill="#132022" stroke="#e7f1f0" stroke-width="3"/>
+     <polyline points="122,182 140,182 148,160 158,204 168,170 176,182 208,182" fill="none" stroke="#ff8a73" stroke-width="4" stroke-linejoin="round"/>
+     <text x="165" y="150" fill="#e7f1f0" font-size="15" text-anchor="middle" font-family="sans-serif">72 bpm</text>
+     <circle cx="252" cy="180" r="9" fill="#e7f1f0"/>
+     <circle cx="66" cy="180" r="6" fill="#e7f1f0"/>
+     <!-- phone -->
+     <rect x="360" y="60" width="130" height="250" rx="18" fill="#ffffff" stroke="#0b5e63" stroke-width="4"/>
+     <rect x="374" y="88" width="102" height="16" rx="4" fill="#0b5e63"/>
+     <text x="425" y="100" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">Medicine diary</text>
+     <rect x="378" y="120" width="12" height="40" fill="#b4301c"/><rect x="396" y="132" width="12" height="28" fill="#b4301c"/><rect x="414" y="140" width="12" height="20" fill="#0b5e63"/><rect x="432" y="146" width="12" height="14" fill="#0b5e63"/><rect x="450" y="148" width="12" height="12" fill="#0b5e63"/>
+     <text x="425" y="178" font-size="10" fill="#333" text-anchor="middle" font-family="sans-serif">before | after</text>
+     <rect x="378" y="192" width="94" height="10" rx="5" fill="#d8e2e0"/><rect x="378" y="210" width="70" height="10" rx="5" fill="#d8e2e0"/>
+     <rect x="378" y="232" width="94" height="30" rx="8" fill="#b4301c"/>
+     <text x="425" y="252" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">Send to doctor</text>
+     <path d="M296 180 C 320 180 330 160 356 160" stroke="#0b5e63" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+     <!-- labels -->
+     <g font-family="sans-serif" font-size="14" fill="currentColor">
+      <circle cx="165" cy="40" r="13" fill="#b4301c"/><text x="165" y="45" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+      <line x1="165" y1="53" x2="165" y2="126" stroke="#b4301c" stroke-width="2"/>
+      <circle cx="252" cy="300" r="13" fill="#b4301c"/><text x="252" y="305" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+      <line x1="252" y1="287" x2="252" y2="192" stroke="#b4301c" stroke-width="2"/>
+      <circle cx="66" cy="300" r="13" fill="#b4301c"/><text x="66" y="305" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+      <line x1="66" y1="287" x2="66" y2="188" stroke="#b4301c" stroke-width="2"/>
+      <circle cx="326" cy="128" r="13" fill="#b4301c"/><text x="326" y="133" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+      <circle cx="425" cy="336" r="13" fill="#b4301c"/><text x="425" y="341" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+     </g>
+    </svg>
+    <p class="small" style="margin:8px 4px 0">Our design sketch. Numbers match the parts list.</p>
+   </div>
+   <div>
+    <h3>The parts</h3>
+    <ol class="parts">
+     <li><b>Pulse screen.</b> A small light sensor under the screen reads the pulse all day, the way a fitness watch does. It records the speed, and also how regular or irregular the beat is, which is what Ibn Sina paid attention to.</li>
+     <li><b>"I took it" button.</b> Press once when you take your medicine. The band logs the exact time.</li>
+     <li><b>"I feel bad" button.</b> Press if you feel dizzy, sick or have a reaction. The app then asks you one simple question about what happened.</li>
+     <li><b>Bluetooth link</b> to the phone app.</li>
+     <li><b>Medicine diary app.</b> It compares your pulse, sleep and symptoms in the week before the new medicine with the weeks after, and makes a one-page report for the doctor.</li>
+    </ol>
+   </div>
+  </div>
+
+  <h3 style="margin-top:40px">How it follows Ibn Sina's rules</h3>
+  <p>In Book 2 of the Canon, Ibn Sina listed seven conditions for testing a medicine. We picked the ones that a wristband can actually help with.</p>
+  <table class="stack">
+   <thead><tr><th>What Ibn Sina said (simplified)</th><th>What the NabdBand does</th></tr></thead>
+   <tbody>
+    <tr><td>Watch the timing. Note when the effect happens after the medicine is taken.</td><td>Logs the exact time of each dose and shows what happened to the pulse in the hours after.</td></tr>
+    <tr><td>The effect should be the same every time. If it only works once, it may be chance.</td><td>Tracks every dose over several weeks so one good or bad day does not decide everything.</td></tr>
+    <tr><td>Test the medicine on a person with one clear illness, not a mix of illnesses.</td><td>Lets the doctor tag which illness the medicine is for, so changes are not confused with other problems.</td></tr>
+    <tr><td>The strength of the medicine should match the strength of the illness.</td><td>If side effects keep showing up, the report suggests the doctor review the dose. The band never changes the dose itself.</td></tr>
+    <tr><td>Test on humans, because a medicine can act differently in a horse or a lion.</td><td>It is made for real patients in real life, not a lab.</td></tr>
+   </tbody>
+  </table>
+
+  <h3>Who it helps</h3>
+  <div class="steps">
+   <div><b>Older patients</b>who take many medicines and forget which one started when they began feeling unwell.</div>
+   <div><b>Doctors</b>who only see a patient for ten minutes and need real data from the weeks in between.</div>
+   <div><b>People with heart problems</b>where some medicines can change the heartbeat.</div>
+   <div><b>Clinics in rural areas</b>where patients live far away and cannot come in often.</div>
+  </div>
+  <p><b>Limits we thought about:</b> it is not a medical device that diagnoses anything. It only collects information for a doctor to look at. Pulse sensors on the wrist can also be less accurate on some skin tones and when the person is moving, so the app would need to be tested on lots of different people first. That is actually Ibn Sina's point too: test it properly before you trust it.</p>
+  <p class="small">Rough cost if built today: similar to a basic fitness band, roughly 30 to 50 US dollars, since it uses the same sort of sensor.</p>
+ </div>
+</section>
+
+<!-- ============ 4. POSTER ============ -->
+<section id="poster" class="tint">
+ <div class="wrap">
+  <h2>4. Poster: You have met Ibn Sina today</h2>
+  <p class="lead">We made the poster to hang in a school corridor, so it has to be readable from a few steps away. Each box links something normal from our day to something he wrote about a thousand years ago.</p>
+
+  <div class="poster">
+   <header>
+    <div>
+     <h2>You have met Ibn Sina today.</h2>
+     <p class="sub">He lived 1,000 years ago in Persia. His medical book, the Canon, was used to train doctors in Asia and Europe for about 600 years. Here is where his ideas still show up.</p>
+    </div>
+    <img src="img/avicenna2.jpg" alt="Ibn Sina">
+   </header>
+   <div class="grid">
+    <div><h3>Staying home when you're ill</h3><p>He wrote that some illnesses pass from person to person, and described keeping sick people apart. Isolating when you have the flu or COVID follows the same idea.</p><p class="then">He wrote this about 850 years before germs were proved to cause disease.</p></div>
+    <div><h3>Medicine you can trust</h3><p>Every pill at the pharmacy was tested in trials first. His rules for testing a medicine (same result every time, watch the timing, test on humans) are an early version of how trials work.</p></div>
+    <div><h3>The nurse checking your pulse</h3><p>He described many types of pulse and what they could mean. Taking the pulse is still one of the first checks at any clinic or hospital.</p></div>
+    <div><h3>Mind and body together</h3><p>He wrote that worry, sadness and fear can make the body ill. Today doctors and school counsellors know that stress affects health too.</p></div>
+    <div><h3>Your exercise and sleep advice</h3><p>The Canon talks about exercise, sleep, diet and fresh air as ways to stay healthy, not just to cure illness. That is basically what we learn in health class.</p></div>
+    <div><h3>Doctors' training</h3><p>He split medicine into clear subjects: anatomy, diseases, treatments, medicines. Medical schools still teach in a similar order.</p></div>
+   </div>
+   <footer>"The knowledge of anything, since all things have causes, is not acquired or complete unless it is known by its causes." Ibn Sina, The Canon of Medicine</footer>
+  </div>
+ </div>
+</section>
+
+<!-- ============ 5. INTERVIEW ============ -->
+<section id="interview">
+ <div class="wrap">
+  <h2>5. If we could interview Ibn Sina</h2>
+  <p class="lead">We decided to interview Ibn Sina because we know the most about him, and because he wrote an autobiography, so some of these questions build on things he said about himself.</p>
+  <div id="qs"></div>
+ </div>
+</section>
+
+<section id="sources">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ul class="src">
+   <li>Ibn Sina, <i>The Canon of Medicine</i> (al-Qanun fi al-Tibb), around 1025. Rules for testing medicines are in Book 2.</li>
+   <li>W. E. Gohlman (ed. and trans.), <i>The Life of Ibn Sina</i>, State University of New York Press, 1974. His autobiography, finished by his student al-Juzjani.</li>
+   <li>Jim Al-Khalili, <i>The House of Wisdom: How Arabic Science Saved Ancient Knowledge</i>, Penguin, 2011.</li>
+   <li>Encyclopaedia Britannica articles on Avicenna, al-Razi, Ibn al-Haytham, al-Khwarizmi, al-Biruni and al-Jazari.</li>
+   <li>1001 Inventions (1001inventions.com), the touring exhibition on science in Muslim civilisation, which gave us ideas for the museum rooms.</li>
+  </ul>
+  <h3 style="margin-top:24px">Picture credits</h3>
+  <ul class="src small" id="credits"></ul>
+ </div>
+</section>
+
+<footer class="end"><div class="wrap">Group 9: Ibn Sina &middot; Islamic Golden Age project</div></footer>
+
+<script>
+{
+const T=[
+ [762,'Baghdad is founded','Baghdad','Caliph al-Mansur builds a new round city. It becomes the centre of learning for the next 500 years.',0],
+ ['about 800','The House of Wisdom grows','Baghdad','Under the caliphs Harun al-Rashid and al-Ma\'mun, scholars translate Greek, Persian and Indian books on maths, medicine and astronomy into Arabic. Paper, learned from China, makes books cheaper to copy.',1],
+ ['about 820','Al-Khwarizmi writes the first algebra book','Baghdad','His book gives us the word "algebra". His name gives us "algorithm".',1],
+ ['about 850','The Banu Musa brothers\' Book of Ingenious Devices','Baghdad','Three brothers describe about 100 machines, including automatic fountains and an early programmable music player.',0],
+ [859,'Fatima al-Fihri founds al-Qarawiyyin','Fez, Morocco','It began as a mosque with a place of learning, and it is often called the oldest university in the world still running.',0],
+ ['about 875','Abbas ibn Firnas tries to fly','Córdoba','He jumps from a hill with a wing frame covered in feathers and glides for some distance before a hard landing.',0],
+ ['about 910','Al-Razi separates smallpox and measles','Baghdad and Rayy','His treatise is the first clear description of the two as different diseases.',1],
+ [964,'Al-Sufi\'s Book of Fixed Stars','Isfahan','Includes the first written record of what we now call the Andromeda galaxy, described as a "small cloud".',0],
+ ['about 1000','Al-Zahrawi\'s surgery book','Córdoba','Volume 30 of his encyclopedia shows around 200 surgical tools, many still used in similar forms.',1],
+ ['1011 to 1021','Ibn al-Haytham\'s Book of Optics','Cairo','Shows that we see because light enters the eye, and tests ideas with experiments.',1],
+ ['about 1025','Ibn Sina finishes the Canon of Medicine','Hamadan and Isfahan','A five-book medical encyclopedia used in Europe and the Middle East for centuries.',1],
+ ['about 1030s','Al-Biruni measures the Earth','Nandana, now Pakistan','Uses a mountain and trigonometry to get the Earth\'s radius within about 1%.',0],
+ [1154,'Al-Idrisi\'s world map','Palermo, Sicily','The Tabula Rogeriana, one of the most accurate maps of the medieval world.',0],
+ [1206,'Al-Jazari\'s book of machines','Diyarbakır','Detailed plans for clocks, pumps and robots, including the elephant clock.',1],
+ [1242,'Ibn al-Nafis explains blood flow through the lungs','Cairo','He describes the pulmonary circulation about 300 years before European scientists.',1],
+ [1258,'The Mongols sack Baghdad','Baghdad','The city is destroyed and many libraries are lost. This is usually taken as the end of the Golden Age, though science carried on in other cities.',0],
+ [1259,'The Maragheh observatory opens','Maragheh, Iran','Nasir al-Din al-Tusi leads it. His "Tusi couple" model was later used in astronomy in Europe.',0]
+];
+document.getElementById('tl').innerHTML=T.map(t=>`<li class="${t[4]?'big':''}"><div class="yr">${t[0]}</div><div><h3>${t[1]}</h3><div class="place">${t[2]}</div><p>${t[3]}</p></div></li>`).join('');
+
+const Q=[
+ ['You say in your autobiography that you read Aristotle\'s Metaphysics forty times and still did not understand it, until you bought a cheap book by al-Farabi at a market stall. What do you do when you are completely stuck on something?','We picked this because it surprised us. Someone this famous still struggled, and we wanted to know what kept him going. It is also useful advice for us when we study.'],
+ ['You were treating patients as a teenager and mostly taught yourself medicine. How did you know you were ready, and how did you learn from your mistakes?','Today doctors train for many years before they are trusted with patients. We want to know how he judged his own skill when there were no exams or licences.'],
+ ['In the Canon you wrote rules for testing a medicine. How did you work out the difference between a medicine that really works and a patient who just got better by luck?','This is the idea behind modern clinical trials. We want to hear how he came up with it without the tools and statistics we have now.'],
+ ['You wrote huge books while moving from city to city, working for different rulers, and even while you were locked up in the castle of Fardajan. How did you keep working in those conditions?','His life was full of danger and travel, not a quiet office. We were curious how anyone could finish a five-book encyclopedia like that.'],
+ ['Which of your ideas do you think might be wrong, and what would you most want to see in a modern hospital?','Some of his medicine was based on the old theory of the four humours, which we now know is wrong. We want to see if he was open to being corrected, and what he would think of things like X-rays and vaccines.']
+];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="n">${i+1}</div><div><blockquote>${q[0]}</blockquote><div class="why"><b>Why we would ask:</b> ${q[1]}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
