@@ -68,6 +68,7 @@ section.tint{background:var(--tealx)}
 .room>h3{font-size:26px;border-bottom:3px solid var(--teal);padding-bottom:6px;display:inline-block}
 .sci{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px dashed var(--line)}
 .sci:last-child{border-bottom:0}
+.sci.solo{grid-template-columns:minmax(0,1fr)}
 .sci figure{margin:0}
 .sci img{border-radius:4px;max-height:420px;object-fit:contain;object-position:left top}
 .sci figcaption{font-size:13px;color:var(--soft);margin-top:6px}
@@ -92,8 +93,8 @@ section.tint{background:var(--tealx)}
 .tl .place{font-size:14px;font-weight:600;color:var(--teal)}
 :root[data-theme=dark] .tl .place{color:#6fc6c2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .place{color:#6fc6c2}}
-.tlimg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
-.tlimg figure{margin:0}.tlimg img{aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.tlimg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px}
+.tlimg figure{margin:0}.tlimg img{aspect-ratio:4/3;object-position:top;object-fit:cover;border-radius:4px}
 .tlimg figcaption{font-size:13px;color:var(--soft);margin-top:4px}
 @media(max-width:640px){.tl::before{left:64px}.tl li{grid-template-columns:54px minmax(0,1fr);gap:28px}.tl li::after{left:58px}.tl .yr{font-size:17px}.tlimg{grid-template-columns:minmax(0,1fr)}}
 
@@ -159,8 +160,8 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    </ul>
   </div>
   <figure>
-   <img src="img/avicenna.jpg" alt="Portrait of Ibn Sina">
-   <figcaption id="cap-avicenna">An imagined portrait of Ibn Sina (980 to 1037). No portrait was made while he was alive, so every picture of him is an artist's idea.</figcaption>
+   <img src="img/avicenna2.jpg" alt="Bust of Ibn Sina in profile, wearing a turban">
+   <figcaption id="cap-avicenna">A picture of a bust of Ibn Sina (980 to 1037), from the US National Library of Medicine. No portrait was made while he was alive, so every image of him is an artist\'s idea.</figcaption>
   </figure>
  </div>
 </header>
@@ -222,8 +223,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
     </div>
    </div>
 
-   <div class="sci">
-    <figure><img src="img/zahrawi.jpg" alt="Surgical instruments drawn by al-Zahrawi"><figcaption id="cap-zahrawi">Pages from al-Zahrawi's Treatise on Surgery with drawings of his instruments. 13th-century copy, Chester Beatty Library, Dublin.</figcaption></figure>
+   <div class="sci solo">
     <div>
      <h4>Al-Zahrawi (Abulcasis)</h4>
      <div class="dates">936 to 1013 &middot; Córdoba, al-Andalus (Spain)</div>
@@ -235,8 +235,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
     </div>
    </div>
 
-   <div class="sci">
-    <figure><img src="img/nafis.jpg" alt="Ibn al-Nafis manuscript"><figcaption id="cap-nafis">A copy of Ibn al-Nafis's Commentary on Avicenna's Canon. Wellcome Collection, London.</figcaption></figure>
+   <div class="sci solo">
     <div>
      <h4>Ibn al-Nafis</h4>
      <div class="dates">1213 to 1288 &middot; Damascus and Cairo</div>
@@ -307,8 +306,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
 
   <div class="room">
    <h3>Room 4: Machines and clocks</h3>
-   <div class="sci">
-    <figure><img src="img/jazari.jpg" alt="Al-Jazari's elephant clock"><figcaption id="cap-jazari">The elephant clock, from a 1315 copy of al-Jazari's Book of Knowledge of Ingenious Mechanical Devices.</figcaption></figure>
+   <div class="sci solo">
     <div>
      <h4>Al-Jazari</h4>
      <div class="dates">1136 to 1206 &middot; Diyarbakır (Turkey)</div>
@@ -334,7 +332,6 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   <div class="tlimg">
    <figure><img src="img/wisdom.jpg" alt="Scholars at a library"><figcaption id="cap-wisdom">Students and scholars in a library in Basra. Painted by Yahya al-Wasiti in 1237 for a copy of al-Hariri's Maqamat. Bibliothèque nationale de France.</figcaption></figure>
    <figure><img src="img/canon2.jpg" alt="Canon of Medicine"><figcaption id="cap-canon2">The decorated opening page of a copy of the Canon made in 1597 to 1598.</figcaption></figure>
-   <figure><img src="img/jazari2.jpg" alt="Al-Jazari machine drawing"><figcaption id="cap-jazari2">A water-raising machine from a 1315 copy of al-Jazari's book. Süleymaniye Library, Istanbul.</figcaption></figure>
   </div>
  </div>
 </section>
@@ -429,7 +426,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
      <h2>You have met Ibn Sina today.</h2>
      <p class="sub">He lived 1,000 years ago in Persia. His medical book, the Canon, was used to train doctors in Asia and Europe for about 600 years. Here is where his ideas still show up.</p>
     </div>
-    <img src="img/avicenna2.jpg" alt="Ibn Sina">
+    <img src="img/canon.jpg" alt="Manuscript of the Canon of Medicine">
    </header>
    <div class="grid">
     <div><h3>Staying home when you're ill</h3><p>He wrote that some illnesses pass from person to person, and described keeping sick people apart. Isolating when you have the flu or COVID follows the same idea.</p><p class="then">He wrote this about 850 years before germs were proved to cause disease.</p></div>
@@ -502,19 +499,14 @@ const Q=[
 ];
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="n">${i+1}</div><div><blockquote>${q[0]}</blockquote><div class="why"><b>Why we would ask:</b> ${q[1]}</div></div></div>`).join('');
 const CR=[
- ['Portrait of Ibn Sina','BIU Santé, Paris','Licence Ouverte','Avicenne_-_Avicenna_-_Ibn_Sina_(980-1037)_CIPB2067.jpg'],
  ['Bust of Ibn Sina','US National Library of Medicine','no restrictions','Avicenna_Bust,_left_profile_(cropped).jpg'],
  ['Canon of Medicine manuscript, Hamadan','photo by Coffeetalkh','CC BY-SA 3.0','The_Canon_of_Medicine.jpg'],
  ['Canon of Medicine, 1597 copy','','public domain','Avicenna_canon_1597.jpg'],
  ['Al-Razi, Gerard of Cremona','','public domain','Al-RaziInGerardusCremonensis1250.JPG'],
- ['Al-Zahrawi, Treatise on Surgery','Chester Beatty Library','public domain','Treatise_on_Surgery_of_al-Zahrawi_(CBL_Ar_3172,_ff._49b-50a).jpg'],
- ['Ibn al-Nafis, Commentary','Wellcome Collection','CC BY 4.0','Ibn_an-Nafis,_Commentary_on_Avicenna%27s_Wellcome_L0011502.jpg'],
  ['Book of Optics, 1572','','public domain','Book_of_Optics_Cover_Page.jpg'],
  ['Al-Biruni, lunar phases','','public domain','Lunar_phases_al-Biruni.jpg'],
  ['Al-Khwarizmi, algebra page','','public domain','Image-Al-Kitāb_al-muḫtaṣar_fī_ḥisāb_al-ğabr_wa-l-muqābala.jpg'],
  ['Al-Idrisi world map','','public domain','Al-Idrisi%27s_world_map.JPG'],
- ['Al-Jazari elephant clock','','public domain','Al-jazari_elephant_clock.png'],
- ['Al-Jazari water device','Süleymaniye Library','public domain','Al-jazari_water_device.jpg'],
  ['Library scene, al-Wasiti','Bibliothèque nationale de France','public domain','Maqamat_hariri.jpg']
 ];
 document.getElementById('credits').innerHTML=CR.map(c=>`<li>${c[0]}${c[1]?', '+c[1]:''} (${c[2]}). <a href="https://commons.wikimedia.org/wiki/File:${c[3]}">Wikimedia Commons</a></li>`).join('');
