@@ -1,0 +1,15 @@
+I have attached a PDF of 19 textbook pages (pages 67–76, 83, 86, 87, 89 and 92–96) from Chapter Four, "Phrase Structure Grammar", of M.T. Lamidi's "Aspects of Chomskyan Grammar". Some pages in between (77–82, 84–85, 88, 90–91) are missing; do not invent content for them.
+
+You are an expert lecturer in English syntax and Chomskyan grammar. Read every page carefully, then write a 10-page study summary for a university student, in simple and clear English.
+
+Requirements:
+1. Follow the textbook's own order and section numbers (4.2 The Phrase Structure Component, 4.2.1 NP, 4.2.2 PP, 4.2.3 AdjP, 4.2.4 INFL, the VP, the worked example that collapses rules into one set, word subclasses and context-sensitive rules, 4.3 Limitations). Put the textbook page number beside each heading.
+2. For each concept: a short plain explanation, the textbook's own example sentences, and the rule written exactly as in the book, using the book's rule numbers, e.g. (12), (28), (49), (70).
+3. Explain the notation clearly: → (is rewritten as), ( ) optional, { } choose one, * ungrammatical, / __ (environment).
+4. Explain the method of collapsing rules step by step (obligatory = in every rule, optional = in brackets, alternatives = in braces, keep the order).
+5. Use tables where they make comparison easier, and at least one tree diagram.
+6. Keep my lecturer's wording and terms (e.g. INFL, AGR, Tns, ASP, Auxiliary Expansion Rule, subcategorize, substitution test, N1–N4, V1–V2).
+7. Point out any misprint you notice in the book instead of copying it silently.
+8. End with a one-page revision sheet: all final rules in one table, plus 8 likely exam questions with short model answers.
+
+Output it as a downloadable PDF (or a Word document if you cannot make a PDF). After that, I will ask you to turn it into presentation slides.
