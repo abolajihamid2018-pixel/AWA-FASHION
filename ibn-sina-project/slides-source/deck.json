@@ -1,0 +1,16 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-12T21:34:50Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},
+"title":"Group 9: Ibn Sina slides",
+"order":["cover","agenda","golden","made","plan","sina1","sina2","razi","surgeons","haytham","biruni","khwarizmi","idrisi","jazari","tl1","tl2","tl3","tl4","nabd","rules","helps","poster","q1","q2","q3","q4","q5","refs","thanks"],
+"cover":"cover",
+"sections":{
+"s0":{"description":"Who we are and what the Islamic Golden Age was","start":"cover"},
+"s1":{"description":"Task 1: a museum exhibit and the scientists we chose","start":"plan"},
+"s2":{"description":"Task 2: a timeline of major discoveries, 762 to 1259","start":"tl1"},
+"s3":{"description":"Task 3: the NabdBand, an invention based on Ibn Sina's rules for testing medicine","start":"nabd"},
+"s4":{"description":"Task 4: a poster on how Ibn Sina affects daily life","start":"poster"},
+"s5":{"description":"Task 5: five questions for Ibn Sina","start":"q1"},
+"s6":{"description":"References and thanks","start":"refs"}},
+"faces":{
+"lora":{"family":"Lora","href":"https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap"},
+"source-sans-3":{"family":"Source Sans 3","href":"https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap"}},
+"designSystems":[]}
