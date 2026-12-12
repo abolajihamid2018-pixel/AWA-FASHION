@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group 9: Ibn Sina</title>
-<meta name="claude:search" content="A school group project on the scientists of the Islamic Golden Age, presented as a museum guide with real historical pictures. It covers a planned museum exhibit, a timeline of discoveries from 762 to 1259, a modern invention based on Ibn Sina's medicine, a poster on how his work shows up in daily life, and five interview questions.">
+<meta name="claude:search" content="A detailed school group project on the scientists of the Islamic Golden Age, laid out as a museum guide with real historical pictures and numbered Wikipedia references. It covers a planned museum exhibit with nine scientists, a timeline of discoveries from 762 to 1259, a modern invention based on Ibn Sina's seven rules for testing medicines, a poster on his influence today, and five interview questions.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -141,6 +141,30 @@ th{background:var(--tealx)}
 footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
 </style>
+
+<style>
+sup.r{font-size:12px;line-height:0;margin-left:1px}
+sup.r a{text-decoration:none;color:var(--red);font-weight:700}
+sup.r a:hover,sup.r a:focus-visible{text-decoration:underline}
+.sci ul,.body ul{margin:6px 0 12px;padding-left:20px}
+.sci li{margin-bottom:4px}
+.sci .story{background:var(--tealx);border-left:4px solid var(--teal);padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0}
+.sci .story b{display:block;margin-bottom:2px}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}
+.facts div{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px}
+.facts b{display:block;font-family:Lora,serif;font-size:30px;color:var(--red);line-height:1.1}
+.facts span{font-size:15px;color:var(--soft)}
+@media(max-width:700px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.note{border:2px dashed var(--line);border-radius:6px;padding:14px 18px;margin:18px 0;font-size:16px}
+.refs{columns:2 340px;column-gap:40px;padding-left:24px;font-size:15px}
+.refs li{margin-bottom:8px;break-inside:avoid}
+.refs li:target{background:var(--tealx);outline:2px solid var(--teal)}
+.q .ans{margin:10px 0 0;color:var(--soft);font-size:16px}
+.q .ans b{color:var(--ink)}
+.tl .more{margin-top:4px;font-size:15px}
+</style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
@@ -150,75 +174,115 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   <div>
    <p style="margin-bottom:6px;font-weight:700;color:#fff">Group 9 &middot; Islamic Golden Age project</p>
    <h1>Ibn Sina and the scientists of the Golden Age</h1>
-   <p>Between about 750 and 1258, scholars working in Arabic in cities like Baghdad, Cairo, Córdoba and Bukhara translated the old Greek, Persian and Indian books, checked them, argued with them and added a lot of their own. Our group is named after one of them, Ibn Sina. Here is what we put together for the five tasks.</p>
+   <p>From the 8th century to the 13th century, scholars across the Muslim world translated the old Greek, Persian and Indian books into Arabic, tested what those books said, corrected their mistakes and added a great deal of their own.<sup class="r"><a href="#r22">[22]</a></sup> They worked in many cities, including Baghdad, Cairo, Córdoba, Damascus, Bukhara and Fez. Our group is named after one of the most famous of them, Ibn Sina, so he gets extra space in our project.</p>
+   <p>On this page we answer the five questions we were given. Small red numbers like this<sup class="r"><a href="#refs">[1]</a></sup> link to the Wikipedia article or book where we found each fact. The full list is at the bottom.</p>
    <ul class="task">
-    <li><b>1.</b> A museum exhibit and the scientists we chose</li>
-    <li><b>2.</b> A timeline of the big discoveries</li>
+    <li><b>1.</b> A museum exhibit, and which scientists we chose and why</li>
+    <li><b>2.</b> A timeline of the major discoveries</li>
     <li><b>3.</b> A modern invention based on Ibn Sina's work</li>
-    <li><b>4.</b> A poster: Ibn Sina in your everyday life</li>
-    <li><b>5.</b> Five questions we would ask him</li>
+    <li><b>4.</b> A poster on how his discoveries affect our lives today</li>
+    <li><b>5.</b> Five questions we would ask him in an interview, and why</li>
    </ul>
   </div>
   <figure>
    <img src="img/avicenna2.jpg" alt="Bust of Ibn Sina in profile, wearing a turban">
-   <figcaption id="cap-avicenna">A picture of a bust of Ibn Sina (980 to 1037), from the US National Library of Medicine. No portrait was made while he was alive, so every image of him is an artist\'s idea.</figcaption>
+   <figcaption id="cap-avicenna">A picture of a bust of Ibn Sina (about 980 to 1037), from the US National Library of Medicine. No portrait was made while he was alive, so every image of him is an artist's idea.</figcaption>
   </figure>
  </div>
 </header>
 
 <nav><div class="scroll">
+ <a href="#background">Background</a>
  <a href="#museum">1. Museum exhibit</a>
  <a href="#timeline">2. Timeline</a>
  <a href="#invention">3. Invention</a>
  <a href="#poster">4. Poster</a>
  <a href="#interview">5. Interview</a>
- <a href="#sources">Sources</a>
+ <a href="#refs">References</a>
 </div></nav>
 
+<!-- ============ BACKGROUND ============ -->
+<section id="background">
+ <div class="wrap">
+  <h2>Background: what was the Islamic Golden Age?</h2>
+  <div class="two">
+   <div>
+    <p>The Islamic Golden Age is the name historians give to a long period of growth in science, medicine, maths and culture in the Muslim world. Wikipedia dates it from the 8th century to around the 13th or 14th century. It usually begins with the caliph Harun al-Rashid (ruled 786 to 809) and the House of Wisdom in Baghdad, and ends with the Mongol attack on Baghdad in 1258.<sup class="r"><a href="#r22">[22]</a></sup></p>
+    <p>Baghdad itself was built in 762 by the caliph al-Mansur as the new capital of the Abbasid dynasty.<sup class="r"><a href="#r29">[29]</a></sup> Under the caliph al-Ma'mun (ruled 813 to 833) the House of Wisdom became a public library and academy. Scholars there translated books from Greek, Syriac, Persian and Sanskrit into Arabic. Al-Ma'mun was so keen on science that, according to one story, he preferred scientific books as the spoils of war.<sup class="r"><a href="#r21">[21]</a></sup></p>
+    <p class="note"><b>Something we learned:</b> some modern historians think the House of Wisdom was smaller than its popular image, and that the idea of it as a huge "university" was partly invented by 19th-century European writers. Translation work also went on in other cities like Damascus and Cairo.<sup class="r"><a href="#r21">[21]</a></sup> We still use the name for our exhibit, because it is the best-known symbol of this period.</p>
+   </div>
+   <div>
+    <h3>Three things that made it possible</h3>
+    <p><b>Paper.</b> Paper-making came from China and was mass-produced in Samarkand and Khorasan in the 8th century. Books became cheaper, and for probably the first time in history people could earn a living just by writing and selling books.<sup class="r"><a href="#r22">[22]</a></sup></p>
+    <p><b>One shared language.</b> Arabic was the language of science across a huge area, from Spain to Central Asia. A scholar in Córdoba could read a book written in Baghdad.</p>
+    <p><b>Hospitals and paid scholars.</b> The first known Islamic hospital was built in Baghdad in 805, on the order of Harun al-Rashid. Hospitals had separate departments, outpatient clinics and even mobile units for remote areas. They were not allowed to turn away patients who could not pay, and doctors had to pass a licensing test.<sup class="r"><a href="#r22">[22]</a></sup></p>
+   </div>
+  </div>
+ </div>
+</section>
+
 <!-- ============ 1. MUSEUM ============ -->
-<section id="museum">
+<section id="museum" class="tint">
  <div class="wrap">
   <h2>1. Our museum exhibit: "The House of Wisdom"</h2>
-  <p class="lead">We named the exhibit after the House of Wisdom (<span class="ar">بيت الحكمة</span>, Bayt al-Hikma), the library and translation centre in Baghdad where many of these scholars worked or whose books passed through it. Visitors walk through four rooms. Each room has a real object or a copy you can look at, and one thing you can try with your hands.</p>
+  <p class="lead">Visitors walk through an entrance hall and four rooms. Every room has real objects (or museum copies) to look at, a short story about each scientist, and one hands-on activity, because we think people remember what they do more than what they read.</p>
 
   <div class="plan" aria-label="Floor plan of the exhibit">
-   <div><b>Room 1</b><span>Medicine and the body</span></div>
-   <div><b>Room 2</b><span>Light, eyes and the sky</span></div>
-   <div><b>Room 3</b><span>Numbers and maps</span></div>
-   <div><b>Room 4</b><span>Machines and clocks</span></div>
-   <div class="door">Entrance hall: a large map of the Islamic world around the year 1000, with the cities of each scientist lit up</div>
+   <div><b>Room 1</b><span>Medicine and the body: Ibn Sina, al-Razi, al-Zahrawi, Ibn al-Nafis</span></div>
+   <div><b>Room 2</b><span>Light, eyes and the sky: Ibn al-Haytham, al-Biruni, al-ʻIjliyyah</span></div>
+   <div><b>Room 3</b><span>Numbers and maps: al-Khwarizmi, al-Idrisi</span></div>
+   <div><b>Room 4</b><span>Machines and clocks: al-Jazari, the Banu Musa</span></div>
+   <div class="door">Entrance hall: a big wall map of the Muslim world around the year 1000, with each scientist's city lit up, and a copy of al-Wasiti's 1237 painting of a library</div>
   </div>
 
-  <p><b>How we chose the scientists.</b> There were hundreds of scholars, so we used three rules. First, they had to make something new, not just copy older work. Second, their work had to still matter today. Third, we wanted the exhibit to cover different subjects and different parts of the Muslim world, from Spain to Central Asia, so it does not look like everything happened in one city.</p>
+  <h3>How we chose the scientists</h3>
+  <p>There were hundreds of scholars in this period, so our group agreed on three rules before we picked anyone:</p>
+  <ol>
+   <li><b>They made something new.</b> They did not only copy or translate older books. They corrected them or added discoveries of their own.</li>
+   <li><b>Their work still matters today.</b> A visitor should be able to connect it to something in their own life, like algebra at school, stitches after surgery, or a camera.</li>
+   <li><b>A spread of subjects and places.</b> We wanted medicine, physics, astronomy, maths, geography and engineering, and people from Spain, North Africa, Egypt, Syria, Iraq, Iran and Central Asia. We also included a woman, the astrolabe-maker al-ʻIjliyyah, so the exhibit shows that women took part too.</li>
+  </ol>
 
+  <!-- ROOM 1 -->
   <div class="room">
    <h3>Room 1: Medicine and the body</h3>
 
    <div class="sci">
-    <figure><img src="img/canon.jpg" alt="Page from The Canon of Medicine"><figcaption id="cap-canon">A Persian manuscript copy of the Canon of Medicine, kept at the Avicenna Museum and Mausoleum in Hamadan, Iran.</figcaption></figure>
+    <figure><img src="img/canon.jpg" alt="Manuscript of the Canon of Medicine open on a stand"><figcaption id="cap-canon">A Persian manuscript copy of the Canon of Medicine, kept at the Avicenna Museum and Mausoleum in Hamadan, Iran.</figcaption></figure>
     <div>
      <h4>Ibn Sina (Avicenna)</h4>
-     <div class="dates">980 to 1037 &middot; born near Bukhara (now Uzbekistan), died in Hamadan (Iran)</div>
-     <p>He was treating patients by the time he was about 16 or 17. At 18 he cured the Samanid ruler of Bukhara, Nuh ibn Mansur, and was allowed to use the royal library as a reward. He wrote around 450 works, of which about 240 survive.</p>
+     <div class="dates">about 980 to 1037 &middot; born in Afshana near Bukhara (now Uzbekistan), died in Hamadan (Iran)</div>
+     <p>His full name was Abu Ali al-Husayn ibn Abdallah ibn Sina. "Avicenna" is the Latin version of "Ibn Sina".<sup class="r"><a href="#r1">[1]</a></sup> He had memorised the whole Quran by the age of 10. An Indian greengrocer taught him arithmetic, and a teacher called al-Natili taught him logic, until Ibn Sina got so far ahead that al-Natili told him to carry on alone.<sup class="r"><a href="#r1">[1]</a></sup> At 17 he became a physician to the Samanid ruler Nuh II, which gave him access to the royal library in Bukhara.<sup class="r"><a href="#r1">[1]</a></sup><sup class="r"><a href="#r4">[4]</a></sup></p>
+     <p>His adult life was anything but calm. After the Samanid state fell, he moved from court to court across Iran: Gurganj, Gorgan, Ray, Hamadan and finally Isfahan. In Hamadan he was made a vizier (a top government minister). He was later locked up for four months in the castle of Fardajan, because he was suspected of writing secretly to a rival ruler.<sup class="r"><a href="#r1">[1]</a></sup> He kept writing through all of this. While hiding in a friend's house he finished <i>The Book of Healing</i> at a rate of about 50 pages a day.<sup class="r"><a href="#r1">[1]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>Al-Qanun fi al-Tibb</i>, The Canon of Medicine, finished around 1025. Five books covering anatomy, diseases, and about 800 medicines.</dd>
-      <dt>Why we chose him</dt><dd>The Canon was translated into Latin in the 1100s and was still a set textbook in some European medical schools in the 1600s. He also wrote rules for testing whether a medicine really works, and said some diseases spread from person to person.</dd>
-      <dt>On display</dt><dd>A copy of a Latin printed edition of the Canon next to an Arabic manuscript, so visitors see the same book in two languages.</dd>
-      <dt>Try it</dt><dd>A "pulse station". Ibn Sina wrote a lot about reading the pulse. Visitors feel their own pulse, then a sensor shows it on a screen.</dd>
+      <dt>Main works</dt><dd><i>Al-Qanun fi al-Tibb</i>, the Canon of Medicine, finished in Hamadan in 1025. <i>Kitab al-Shifa</i>, the Book of Healing, an encyclopedia of logic, natural science, maths and philosophy, finished around 1020.<sup class="r"><a href="#r2">[2]</a></sup><sup class="r"><a href="#r3">[3]</a></sup> He wrote about 450 works, and about 240 survive, including 40 on medicine.<sup class="r"><a href="#r1">[1]</a></sup></dd>
+      <dt>What the Canon contains</dt><dd>Five books: general principles and anatomy; about 800 simple medicines in alphabetical order; diseases of each part of the body, from head to toe; diseases that affect the whole body; and 650 compound medicines.<sup class="r"><a href="#r2">[2]</a></sup> Book 3 describes 15 kinds of headache, stroke, meningitis, epilepsy and dementia.<sup class="r"><a href="#r2">[2]</a></sup></dd>
+      <dt>Key discoveries</dt><dd><ul>
+       <li>He suggested that invisible tainted organisms were linked with disease, and recommended keeping sick people apart to stop the spread, especially for tuberculosis.<sup class="r"><a href="#r1">[1]</a></sup><sup class="r"><a href="#r31">[31]</a></sup></li>
+       <li>He described how disease can spread through water and soil.<sup class="r"><a href="#r2">[2]</a></sup></li>
+       <li>He wrote seven rules for testing a new medicine, which are similar to the ideas behind modern clinical trials.<sup class="r"><a href="#r2">[2]</a></sup></li>
+       <li>He was called a "pioneer of pulsology" for his work on reading the pulse, and he noticed that emotions can change the pulse rate.<sup class="r"><a href="#r1">[1]</a></sup></li>
+       <li>He used steam distillation to make essential oils such as rose oil.<sup class="r"><a href="#r1">[1]</a></sup></li>
+      </ul></dd>
+      <dt>Why we chose him</dt><dd>The Canon was translated into Latin by Gerard of Cremona and was used in European universities from the 14th century. The first printed edition came out in 1472, and it was still being taught in Padua as late as 1715.<sup class="r"><a href="#r2">[2]</a></sup> The Canadian doctor William Osler called it "the most famous medical textbook ever written."<sup class="r"><a href="#r2">[2]</a></sup> He is also our group's namesake.</dd>
+      <dt>On display</dt><dd>A Latin printed Canon next to an Arabic manuscript, so visitors see the same book in two languages. Also a small glass still showing how rose oil is distilled.</dd>
+      <dt>Try it</dt><dd>A "pulse station". Visitors find their own pulse on their wrist, then put a finger on a sensor to see it as a line on a screen, the same thing Ibn Sina did with his fingers.</dd>
      </dl>
+     <div class="story"><b>A story from his life</b>According to one story told about him, a prince believed he was a cow and refused to eat. Ibn Sina came in with a knife, pretending to be the butcher, then said the "cow" was too thin to slaughter and must be fattened up first. The prince started eating and slowly recovered.<sup class="r"><a href="#r1">[1]</a></sup> Whether or not it happened exactly like this, it shows that he thought about the mind as part of healing.</div>
     </div>
    </div>
 
    <div class="sci">
-    <figure><img src="img/razi.jpg" alt="Al-Razi"><figcaption id="cap-razi">Al-Razi as drawn in a European medical book by Gerard of Cremona, about 1250 to 1260. This shows how famous he was in Europe.</figcaption></figure>
+    <figure><img src="img/razi.jpg" alt="Medieval European drawing of al-Razi"><figcaption id="cap-razi">Al-Razi as drawn in a European medical book by Gerard of Cremona, about 1250 to 1260. It shows how well known he was in Europe.</figcaption></figure>
     <div>
      <h4>Al-Razi (Rhazes)</h4>
-     <div class="dates">about 865 to 925 &middot; Rayy, near modern Tehran</div>
-     <p>He ran hospitals in Rayy and Baghdad. A well-known story says that when he was asked to choose where to build a new hospital in Baghdad, he hung pieces of meat in different parts of the city and picked the place where the meat rotted slowest.</p>
+     <div class="dates">864 or 865 to 925 or 935 &middot; Rayy, near modern Tehran, and Baghdad</div>
+     <p>Al-Razi studied medicine in Baghdad and became chief physician of the hospitals in both Rayy and Baghdad. He was known for treating rich and poor patients with the same care. He wrote more than 200 works. Near the end of his life he went blind, possibly from cataracts and glaucoma.<sup class="r"><a href="#r5">[5]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>Kitab al-Judari wa al-Hasba</i>, a treatise on smallpox and measles.</dd>
-      <dt>Why we chose him</dt><dd>He was the first to clearly describe smallpox and measles as two different diseases. He also kept careful notes on real patients instead of only trusting old books.</dd>
-      <dt>Try it</dt><dd>A "spot the difference" panel with the symptoms he listed for each disease.</dd>
+      <dt>Main works</dt><dd><i>Kitab al-Judari wa al-Hasba</i> (On Smallpox and Measles). <i>Al-Hawi</i> (The Comprehensive Book), a collection of his own case notes that his students put together after he died. It was translated into Latin in 1279 and printed five times between 1488 and 1542. <i>The Diseases of Children</i>, the first book to treat children's medicine as a separate subject.<sup class="r"><a href="#r5">[5]</a></sup></dd>
+      <dt>Key discoveries</dt><dd>Together with Thabit ibn Qurra, he was among the first doctors to describe smallpox and measles as two different diseases. He told them apart by where and when the rash appeared.<sup class="r"><a href="#r5">[5]</a></sup><sup class="r"><a href="#r22">[22]</a></sup> In his book <i>Doubts about Galen</i> he disagreed with the famous Greek doctor Galen. He pointed out that Galen had seen only three cases of a certain urinary illness, while al-Razi had studied hundreds in the hospitals of Baghdad and Rayy.<sup class="r"><a href="#r5">[5]</a></sup></dd>
+      <dt>Why we chose him</dt><dd>He trusted his own observations of real patients over famous old books. That is a big step towards modern evidence-based medicine. He is also called the father of paediatrics (children's medicine).<sup class="r"><a href="#r5">[5]</a></sup></dd>
+      <dt>Try it</dt><dd>A "symptom detective" board. Visitors read short patient descriptions and decide whether each patient has smallpox or measles, using the clues al-Razi wrote down.</dd>
      </dl>
     </div>
    </div>
@@ -226,11 +290,18 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    <div class="sci solo">
     <div>
      <h4>Al-Zahrawi (Abulcasis)</h4>
-     <div class="dates">936 to 1013 &middot; Córdoba, al-Andalus (Spain)</div>
+     <div class="dates">about 936 to 1013 &middot; Madinat al-Zahra and Córdoba, al-Andalus (Spain)</div>
+     <p>Al-Zahrawi was court physician to the caliph al-Hakam II in Córdoba. He spent almost his whole life there, studying, teaching and operating.<sup class="r"><a href="#r6">[6]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>Kitab al-Tasrif</i>, a medical encyclopedia in 30 volumes. The last volume is about surgery and has drawings of around 200 instruments.</dd>
-      <dt>Why we chose him</dt><dd>Many people call him the father of modern surgery. He described using catgut for stitches inside the body, because the body can absorb it. Surgeons still use absorbable stitches today.</dd>
-      <dt>On display</dt><dd>Copies of his tools (scalpels, hooks, forceps) next to the modern tools that look almost the same.</dd>
+      <dt>Main work</dt><dd><i>Kitab al-Tasrif</i>, a 30-volume medical encyclopedia finished around the year 1000. It covers surgery, medicine, orthopaedics, eye care, medicines, nutrition, dentistry and childbirth. The 30th volume, <i>On Surgery and Instruments</i>, is the first illustrated surgical guide ever written.<sup class="r"><a href="#r6">[6]</a></sup><sup class="r"><a href="#r7">[7]</a></sup></dd>
+      <dt>Key discoveries</dt><dd><ul>
+       <li>He introduced over 200 surgical instruments, including scalpels, retractors, hooks with a double tip and forceps.<sup class="r"><a href="#r6">[6]</a></sup></li>
+       <li>He used catgut for stitches inside the body. The body can dissolve it, and absorbable stitches are still used in surgery today. The story goes that he noticed this after his monkey ate the strings of his oud (a musical instrument).<sup class="r"><a href="#r6">[6]</a></sup></li>
+       <li>He was the first to describe haemophilia as running in families, and he described an abdominal pregnancy.<sup class="r"><a href="#r6">[6]</a></sup></li>
+       <li>He described tying off blood vessels to stop bleeding about 600 years before this was credited to a European surgeon.<sup class="r"><a href="#r6">[6]</a></sup></li>
+      </ul></dd>
+      <dt>Why we chose him</dt><dd>Gerard of Cremona translated his surgery book into Latin in the 12th century. It became a standard text at medical schools like Salerno and Montpellier and was the main surgery book in Europe for about 500 years.<sup class="r"><a href="#r6">[6]</a></sup></dd>
+      <dt>On display</dt><dd>Copies of his tools next to modern surgical tools, so visitors can see how little some designs have changed.</dd>
      </dl>
     </div>
    </div>
@@ -238,122 +309,172 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    <div class="sci solo">
     <div>
      <h4>Ibn al-Nafis</h4>
-     <div class="dates">1213 to 1288 &middot; Damascus and Cairo</div>
+     <div class="dates">about 1210 to 1288 &middot; born in Damascus, worked in Cairo</div>
+     <p>Ibn al-Nafis moved to Egypt in 1236 and became chief physician at the al-Naseri hospital in Cairo, which Saladin had founded. Later he was personal physician to the sultan Baibars. Before he died, he gave his house and library to the Qalawun hospital.<sup class="r"><a href="#r8">[8]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>Commentary on Anatomy in Ibn Sina's Canon</i>, around 1242.</dd>
-      <dt>Why we chose him</dt><dd>He worked out that blood goes from the right side of the heart through the lungs to the left side, which is the pulmonary circulation. In Europe this was not described until the 1550s. We like that he corrected Ibn Sina, the person our group is named after. It shows science moves forward by questioning even famous teachers.</dd>
+      <dt>Main works</dt><dd><i>Sharh Tashrih al-Qanun</i>, a commentary on the anatomy in Ibn Sina's Canon, written when he was only 29. Also <i>Al-Shamil fi al-Tibb</i>, a medical encyclopedia planned to have 300 volumes, of which he finished 80.<sup class="r"><a href="#r8">[8]</a></sup></dd>
+      <dt>Key discovery</dt><dd>He was the first to describe the pulmonary circulation. Galen had said blood passes through tiny invisible holes in the wall in the middle of the heart. Ibn al-Nafis said the wall is solid with no holes, and that blood must travel from the right side of the heart, through the lungs, and back to the left side.<sup class="r"><a href="#r8">[8]</a></sup><sup class="r"><a href="#r9">[9]</a></sup> This was about 400 years before William Harvey's famous work on circulation in 1628.<sup class="r"><a href="#r8">[8]</a></sup></dd>
+      <dt>Why we chose him</dt><dd>His discovery was forgotten until 1924, when an Egyptian doctor found the manuscript in a library in Berlin.<sup class="r"><a href="#r8">[8]</a></sup> We also like that he corrected Ibn Sina and Galen, the two biggest names in medicine at the time. It shows that good science means checking even your most famous teachers.</dd>
+      <dt>Try it</dt><dd>A see-through model heart with red and blue water pumped through it, so visitors can follow the route Ibn al-Nafis described.</dd>
      </dl>
     </div>
    </div>
   </div>
 
+  <!-- ROOM 2 -->
   <div class="room">
    <h3>Room 2: Light, eyes and the sky</h3>
    <div class="sci">
-    <figure><img src="img/haytham.jpg" alt="Ibn al-Haytham"><figcaption id="cap-haytham">Title page of the 1572 Latin printing of Ibn al-Haytham's Book of Optics, edited by Friedrich Risner.</figcaption></figure>
+    <figure><img src="img/haytham.jpg" alt="Title page of the 1572 Latin Book of Optics"><figcaption id="cap-haytham">Title page of the 1572 Latin printing of Ibn al-Haytham's Book of Optics, edited by Friedrich Risner.</figcaption></figure>
     <div>
      <h4>Ibn al-Haytham (Alhazen)</h4>
-     <div class="dates">about 965 to 1040 &middot; born in Basra (Iraq), worked in Cairo</div>
-     <p>The story goes that he claimed he could control the Nile floods. When the ruler, al-Hakim, sent him to do it, he realised it was impossible and pretended to be mad to avoid punishment. He is said to have written much of his work on light while he was confined to his house.</p>
+     <div class="dates">about 965 to about 1040 &middot; born in Basra (Iraq), worked in Cairo (Egypt)</div>
+     <p>He was invited to Egypt by the Fatimid caliph al-Hakim to control the yearly floods of the Nile. He studied the river and planned a dam near the place where the Aswan Dam stands today. Once he saw the site, he realised the plan was impossible. One account says he then pretended to be mad to avoid the caliph's punishment, and was kept under house arrest until al-Hakim died in 1021. The legend says he wrote much of his Book of Optics during that time.<sup class="r"><a href="#r10">[10]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>Kitab al-Manazir</i>, the Book of Optics, written between 1011 and 1021.</dd>
-      <dt>Why we chose him</dt><dd>Before him, many people thought the eye sends out rays to see things. He showed that we see because light comes into the eye. He proved his ideas with experiments, like using a dark room with a small hole (a camera obscura). This step of testing an idea with an experiment is a big part of the scientific method.</dd>
-      <dt>Try it</dt><dd>A walk-in dark room with a pinhole, where visitors see the street outside appear upside down on the wall.</dd>
+      <dt>Main work</dt><dd><i>Kitab al-Manazir</i>, the Book of Optics, seven volumes written between 1011 and 1021. It was translated into Latin around 1200 and printed by Friedrich Risner in 1572.<sup class="r"><a href="#r10">[10]</a></sup><sup class="r"><a href="#r11">[11]</a></sup></dd>
+      <dt>Key discoveries</dt><dd><ul>
+       <li>He was the first to correctly prove that we see because light travels from objects into our eyes, not because our eyes send out rays (which Euclid and Ptolemy believed).<sup class="r"><a href="#r10">[10]</a></sup></li>
+       <li>He argued that seeing actually happens in the brain, and can be affected by our experience.<sup class="r"><a href="#r10">[10]</a></sup></li>
+       <li>He showed by experiment that light travels in straight lines, and studied mirrors, lenses and refraction.<sup class="r"><a href="#r10">[10]</a></sup></li>
+       <li>He gave the first clear description of the camera obscura (a dark room with a pinhole), which he used to watch a partial solar eclipse.<sup class="r"><a href="#r10">[10]</a></sup></li>
+      </ul></dd>
+      <dt>Why we chose him</dt><dd>He insisted that an idea must be tested by experiments or proved with maths, which makes him an early pioneer of the scientific method. Galileo, Kepler, Descartes and Huygens all cited his work.<sup class="r"><a href="#r10">[10]</a></sup> He wrote that the real seeker of truth is not the one who simply trusts old books, but "the one who suspects his faith in them and questions what he gathers from them."<sup class="r"><a href="#r10">[10]</a></sup></dd>
+      <dt>Try it</dt><dd>A walk-in camera obscura. Visitors step into a dark room and see the street outside appear upside down on the wall through a tiny hole.</dd>
      </dl>
     </div>
    </div>
 
    <div class="sci">
-    <figure><img src="img/biruni.jpg" alt="Al-Biruni"><figcaption id="cap-biruni">Al-Biruni's drawing of the phases of the moon, from a later copy of his astronomy book, Kitab al-Tafhim.</figcaption></figure>
+    <figure><img src="img/biruni.jpg" alt="Al-Biruni's diagram of the phases of the moon"><figcaption id="cap-biruni">Al-Biruni's drawing of the phases of the moon, from a later copy of his astronomy book, Kitab al-Tafhim.</figcaption></figure>
     <div>
      <h4>Al-Biruni</h4>
-     <div class="dates">973 to after 1050 &middot; Khwarazm (Central Asia), later Ghazni (Afghanistan)</div>
+     <div class="dates">973 to about 1050 &middot; born in Kath, Khwarazm (Central Asia), later lived in Ghazni (Afghanistan)</div>
+     <p>In 1017 Mahmud of Ghazni conquered al-Biruni's homeland and took him and other scholars back to Ghazni, possibly as prisoners. Al-Biruni then travelled with Mahmud's army to India, learned Sanskrit and wrote a huge book about Indian science, religion and customs.<sup class="r"><a href="#r12">[12]</a></sup> He wrote 146 books, 95 of them on astronomy, maths and related subjects. He also exchanged letters with Ibn Sina. Al-Biruni sent him 18 questions, ten of them criticising Aristotle's book <i>On the Heavens</i>, and the two argued about the answers.<sup class="r"><a href="#r1">[1]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd>He wrote about astronomy, geography, India, minerals and calendars. Around the 1030s he measured the size of the Earth.</dd>
-      <dt>Why we chose him</dt><dd>He climbed a mountain near Nandana (now in Pakistan), measured how far the horizon dipped below level, and used trigonometry to work out the Earth's radius. His answer was about 6,340 km. The real average is about 6,371 km, so he was off by less than 1%.</dd>
-      <dt>Try it</dt><dd>A model mountain and a protractor so visitors can do a simple version of his measurement.</dd>
+      <dt>Key discoveries</dt><dd><ul>
+       <li><b>Measuring the Earth.</b> At Nandana (now in Pakistan) he measured the height of a hill and how far the horizon dipped below level when seen from the top. Using trigonometry he calculated the Earth's radius as 3,928.77 miles (about 6,323 km), which is about 2% more than the real average.<sup class="r"><a href="#r12">[12]</a></sup></li>
+       <li><b>Density.</b> He invented a precise way of measuring the density of metals and gems with a water balance, and sorted gems by hardness and density instead of colour.<sup class="r"><a href="#r12">[12]</a></sup></li>
+       <li><b>Studying other cultures.</b> His book on India is so careful and fair that some writers call him the first anthropologist.<sup class="r"><a href="#r12">[12]</a></sup></li>
+      </ul></dd>
+      <dt>Why we chose him</dt><dd>He used maths and careful measurement to answer a huge question, "how big is the Earth?", with very simple tools.</dd>
+      <dt>Try it</dt><dd>A model hill with a little sighting tube and a protractor, so visitors can do a simple version of his measurement.</dd>
      </dl>
+    </div>
+   </div>
+
+   <div class="sci solo">
+    <div>
+     <h4>Al-ʻIjliyyah (sometimes called Mariam al-Asturlabi)</h4>
+     <div class="dates">10th century &middot; Aleppo (Syria)</div>
+     <p>Al-ʻIjliyyah made astrolabes. An astrolabe is a hand-held instrument used to tell the time, find the positions of stars and work out directions. She and her father learned the craft from an astrolabe-maker in Baghdad, and she worked for Sayf al-Dawla, the first emir of Aleppo, who ruled from 944 to 967. An asteroid, 7060 Al-ʻIjliya, was named after her in 2016.<sup class="r"><a href="#r20">[20]</a></sup></p>
+     <p class="note"><b>Being honest about sources:</b> almost everything we know about her comes from one line in a 10th-century book by Ibn al-Nadim. The name "Mariam" that appears on many websites is not in that source.<sup class="r"><a href="#r20">[20]</a></sup> In our exhibit she gets a small panel next to a real astrolabe, and the panel says clearly how little we know. We think this is an important lesson too: history can lose people, especially women.</p>
     </div>
    </div>
   </div>
 
+  <!-- ROOM 3 -->
   <div class="room">
    <h3>Room 3: Numbers and maps</h3>
    <div class="sci">
-    <figure><img src="img/khwarizmi.jpg" alt="Al-Khwarizmi"><figcaption id="cap-khwarizmi">A page from al-Khwarizmi's algebra book, al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala.</figcaption></figure>
+    <figure><img src="img/khwarizmi.jpg" alt="A page from al-Khwarizmi's algebra book"><figcaption id="cap-khwarizmi">A page from al-Khwarizmi's algebra book, al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala.</figcaption></figure>
     <div>
      <h4>Al-Khwarizmi</h4>
-     <div class="dates">about 780 to 850 &middot; Khwarazm, worked at the House of Wisdom in Baghdad</div>
+     <div class="dates">about 780 to about 850 &middot; from Khwarazm, worked at the House of Wisdom in Baghdad</div>
+     <p>Very little is known about his life. Around 820 he was made astronomer and head of the library at the House of Wisdom. He also helped the caliph al-Ma'mun with a project to measure the Earth and make a world map, working with 70 geographers.<sup class="r"><a href="#r13">[13]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>Al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala</i>, written around 820.</dd>
-      <dt>Why we chose him</dt><dd>The word <b>algebra</b> comes from "al-jabr" in his book title. The word <b>algorithm</b> comes from his name, through the Latin "Algoritmi". His other book helped spread the Hindu numerals (1, 2, 3 and zero) to Europe, which is why we call them Arabic numerals.</dd>
-      <dt>Try it</dt><dd>Solve one of his real problems about dividing an inheritance, using his method of "completing the square" with tiles.</dd>
+      <dt>Main works</dt><dd><i>Al-Jabr</i> (The Compendious Book on Calculation by Completion and Balancing), written around 820 at the caliph's request as a practical book of examples. <i>On the Calculation with Hindu Numerals</i>, written around 825. A book of astronomical tables (a <i>zij</i>), and <i>The Image of the Earth</i>, a geography that corrected Ptolemy's map data.<sup class="r"><a href="#r13">[13]</a></sup><sup class="r"><a href="#r14">[14]</a></sup></dd>
+      <dt>Key discoveries</dt><dd><ul>
+       <li>He was the first to treat algebra as a subject of its own, and showed how to solve linear and quadratic equations, including "completing the square", with drawings to prove it.<sup class="r"><a href="#r13">[13]</a></sup></li>
+       <li>"Al-jabr" means "restoring": moving a subtracted amount to the other side of an equation. "Al-muqabala" means "balancing". These are the same steps students use today.<sup class="r"><a href="#r14">[14]</a></sup></li>
+       <li>His book on Hindu numerals spread the decimal place-value system (with zero) to the Middle East and Europe.<sup class="r"><a href="#r13">[13]</a></sup></li>
+      </ul></dd>
+      <dt>Why we chose him</dt><dd>Two everyday words come from him. <b>Algebra</b> comes from "al-jabr" in his book title. <b>Algorithm</b> comes from "Algoritmi", the Latin spelling of his name.<sup class="r"><a href="#r13">[13]</a></sup> Robert of Chester translated <i>Al-Jabr</i> into Latin in 1145, and it was used as a main maths textbook in European universities until the 16th century.<sup class="r"><a href="#r13">[13]</a></sup></dd>
+      <dt>Try it</dt><dd>Algebra tiles. Visitors solve a quadratic equation by "completing the square" with real tiles, the same method he explained with drawings in his book.<sup class="r"><a href="#r13">[13]</a></sup></dd>
      </dl>
     </div>
    </div>
+
    <div class="sci">
-    <figure><img src="img/idrisi.jpg" alt="Al-Idrisi's world map"><figcaption id="cap-idrisi">A copy of al-Idrisi's world map. South is at the top, so Arabia is in the middle and Europe is at the bottom right.</figcaption></figure>
+    <figure><img src="img/idrisi.jpg" alt="Al-Idrisi's world map with south at the top"><figcaption id="cap-idrisi">A copy of al-Idrisi's world map. South is at the top, so Arabia is in the middle and Europe is at the bottom right.</figcaption></figure>
     <div>
      <h4>Al-Idrisi</h4>
-     <div class="dates">1100 to about 1165 &middot; born in Ceuta, worked in Palermo, Sicily</div>
+     <div class="dates">1100 to 1165 &middot; born in Ceuta (North Africa), worked in Palermo, Sicily</div>
+     <p>Al-Idrisi travelled widely in North Africa and Spain as a young man. He then spent 18 years at the court of the Christian Norman king Roger II of Sicily, a good example of scholars working across religions.<sup class="r"><a href="#r15">[15]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd>The <i>Tabula Rogeriana</i>, a world map and book made in 1154 for King Roger II of Sicily.</dd>
-      <dt>Why we chose him</dt><dd>He collected reports from travellers and merchants for about 15 years to make one of the most accurate world maps of his time. It was used for around 300 years. He drew south at the top, so the map looks upside down to us.</dd>
+      <dt>Main work</dt><dd>The <i>Tabula Rogeriana</i> ("The Book of Roger"), finished in 1154, a few weeks before the king died. It has 70 sectional maps, made by dividing the world into seven climate zones of ten sections each. The full world map was also engraved on a silver disc weighing about 140 kg.<sup class="r"><a href="#r15">[15]</a></sup><sup class="r"><a href="#r16">[16]</a></sup></dd>
+      <dt>Why we chose him</dt><dd>His atlas was one of the most advanced medieval world maps, and geographers copied it without changes for about three centuries.<sup class="r"><a href="#r15">[15]</a></sup> Like other Arabic maps of the time, it has south at the top, which makes visitors look twice.<sup class="r"><a href="#r16">[16]</a></sup></dd>
+      <dt>Try it</dt><dd>A floor map turned with south at the top. Visitors try to find their own country.</dd>
      </dl>
     </div>
    </div>
   </div>
 
+  <!-- ROOM 4 -->
   <div class="room">
    <h3>Room 4: Machines and clocks</h3>
    <div class="sci solo">
     <div>
      <h4>Al-Jazari</h4>
-     <div class="dates">1136 to 1206 &middot; Diyarbakır (Turkey)</div>
+     <div class="dates">1136 to 1206 &middot; Upper Mesopotamia; chief engineer at the Artuqid palace (in today's south-east Turkey)</div>
+     <p>Like his father, al-Jazari was chief engineer to the Artuqid rulers. Almost everything we know about him comes from his own book.<sup class="r"><a href="#r17">[17]</a></sup></p>
      <dl>
-      <dt>Main work</dt><dd><i>The Book of Knowledge of Ingenious Mechanical Devices</i>, finished in 1206. It describes about 100 machines with drawings and building instructions.</dd>
-      <dt>Why we chose him</dt><dd>He designed water pumps, clocks and even programmable musical robots. He used a crank and connecting rod to turn spinning motion into back-and-forth motion, the same idea used in car engines.</dd>
-      <dt>On display</dt><dd>A working model of the elephant clock. A bowl slowly sinks in water inside the elephant, and every half hour a ball drops, a bird whistles and the figure on top strikes a cymbal. A full-size one has been rebuilt at the Ibn Battuta Mall in Dubai.</dd>
+      <dt>Main work</dt><dd><i>The Book of Knowledge of Ingenious Mechanical Devices</i>, finished in 1206. It describes 50 machines with drawings and instructions for building them. The original 1206 copy is in the Topkapı Palace Library in Istanbul.<sup class="r"><a href="#r17">[17]</a></sup></dd>
+      <dt>Key inventions</dt><dd><ul>
+       <li>A camshaft, used in his automata, water clocks and water pumps.<sup class="r"><a href="#r17">[17]</a></sup></li>
+       <li>An early crankshaft with a connecting rod in a twin-cylinder water pump, turning spinning motion into back-and-forth motion, the same basic idea used in car engines.<sup class="r"><a href="#r17">[17]</a></sup></li>
+       <li>Five water-raising machines, a combination lock, and automata (moving figures, an early kind of robot).<sup class="r"><a href="#r17">[17]</a></sup></li>
+      </ul></dd>
+      <dt>The elephant clock</dt><dd>Inside the elephant is a tank of water with a floating bowl. The bowl has a small hole and takes half an hour to fill and sink. As it sinks it pulls a string that drops a ball into a snake's mouth. The snake tips forward, lifts the bowl back up, a figure raises its hand and the elephant driver hits a drum to mark the half hour. Then the whole cycle starts again.<sup class="r"><a href="#r18">[18]</a></sup></dd>
+      <dt>Why we chose him</dt><dd>He is often called the "father of robotics".<sup class="r"><a href="#r17">[17]</a></sup> Working copies of his elephant clock stand today in the Ibn Battuta Mall in Dubai and outside a clock museum in Le Locle, Switzerland. A 5-metre version was shown at the Science Museum in London in 2010.<sup class="r"><a href="#r18">[18]</a></sup></dd>
+      <dt>Try it</dt><dd>A working half-size elephant clock, plus a table where visitors build a simple cam from card and see how it lifts a stick up and down.</dd>
      </dl>
     </div>
    </div>
+   <div class="sci solo">
+    <div>
+     <h4>The Banu Musa brothers</h4>
+     <div class="dates">9th century &middot; Baghdad, House of Wisdom</div>
+     <p>Muhammad, Ahmad and al-Hasan were the three sons of Musa ibn Shakir, an astronomer of the caliph al-Ma'mun. Their <i>Book of Ingenious Devices</i> (around 850) describes 100 inventions, such as self-trimming lamps, trick fountains and a kind of gas mask. Their automatic flute player may have been the first programmable machine.<sup class="r"><a href="#r19">[19]</a></sup> They get a small display case in Room 4, as the "grandparents" of al-Jazari's machines.</p>
+    </div>
+   </div>
   </div>
-
-  <p class="small" style="margin-top:20px">We also wanted to include Mariam al-Ijliya (al-Asturlabi), a woman in 10th-century Aleppo who was known for making astrolabes. Very little is written about her life, so in our exhibit she would get a small panel next to a real astrolabe, with an honest note that we only know a few facts about her.</p>
  </div>
 </section>
 
 <!-- ============ 2. TIMELINE ============ -->
-<section id="timeline" class="tint">
+<section id="timeline">
  <div class="wrap">
-  <h2>2. Timeline of the Islamic Golden Age</h2>
-  <p class="lead">Most historians date the Golden Age from the founding of Baghdad in 762 to the Mongol attack on Baghdad in 1258. Some dates for early scholars are only roughly known, so we wrote "about" where that is the case. Red dots are the discoveries we think matter most.</p>
-  <ol class="tl" id="tl"></ol>
+  <h2>2. Timeline of major discoveries</h2>
+  <p class="lead">This timeline runs from the founding of Baghdad in 762 to the Maragheh observatory in 1259. Where historians are not sure of an exact year, we wrote "about". Red dots are the discoveries our group thinks matter most. Each entry has a reference number, so you can check it.</p>
+  <ol class="tl" id="tl"><li class=""><div class="yr">762</div><div><h3>Baghdad is founded<sup class="r"><a href="#r29">[29]</a></sup></h3><div class="place">Baghdad, Iraq</div><p>The caliph al-Mansur builds Baghdad as the new capital of the Abbasid dynasty. Its position on trade routes makes it rich and full of people from many places.</p></div></li><li class=""><div class="yr">8th century</div><div><h3>Paper-making spreads into the Muslim world<sup class="r"><a href="#r22">[22]</a></sup></h3><div class="place">Samarkand and Khorasan</div><p>Paper from China starts to be mass-produced. Books become much cheaper to copy, which helps knowledge spread.</p></div></li><li class=""><div class="yr">about 800</div><div><h3>Works of Jabir ibn Hayyan<sup class="r"><a href="#r30">[30]</a></sup></h3><div class="place">Kufa, Iraq</div><p>A large set of writings on alchemy and chemistry is credited to Jabir. They contain the oldest known system for classifying chemical substances, although historians think many were written later, between about 850 and 950.</p></div></li><li class="big"><div class="yr">805</div><div><h3>First known hospital in the Islamic world<sup class="r"><a href="#r22">[22]</a></sup></h3><div class="place">Baghdad</div><p>Built on the order of Harun al-Rashid. Later hospitals had departments, outpatient clinics, licensing exams for doctors and free care for the poor.</p></div></li><li class="big"><div class="yr">813 to 833</div><div><h3>The House of Wisdom grows under al-Ma'mun<sup class="r"><a href="#r21">[21]</a></sup></h3><div class="place">Baghdad</div><p>The caliph turns it into a public academy and library. Scholars translate Greek, Syriac, Persian and Sanskrit books into Arabic.</p></div></li><li class="big"><div class="yr">about 820</div><div><h3>Al-Khwarizmi writes Al-Jabr<sup class="r"><a href="#r13">[13]</a></sup></h3><div class="place">Baghdad</div><p>The first book to treat algebra as its own subject. His name later gives us the word "algorithm".</p></div></li><li class="big"><div class="yr">about 825</div><div><h3>Al-Khwarizmi on Hindu numerals<sup class="r"><a href="#r13">[13]</a></sup></h3><div class="place">Baghdad</div><p>His book spreads the decimal number system with zero to the Middle East and, through Latin translations, to Europe.</p></div></li><li class=""><div class="yr">about 850</div><div><h3>The Banu Musa brothers' Book of Ingenious Devices<sup class="r"><a href="#r19">[19]</a></sup></h3><div class="place">Baghdad</div><p>100 inventions, including trick fountains, self-trimming lamps and an automatic flute player that may be the first programmable machine.</p></div></li><li class=""><div class="yr">857 to 859</div><div><h3>Al-Qarawiyyin founded in Fez<sup class="r"><a href="#r23">[23]</a></sup></h3><div class="place">Fez, Morocco</div><p>Fatima al-Fihri is credited with founding the al-Qarawiyyin mosque, which later became a place of learning and today is the University of al-Qarawiyyin. Her story was first written down centuries later, so some historians doubt the details.</p></div></li><li class=""><div class="yr">9th century</div><div><h3>Abbas ibn Firnas tries to fly<sup class="r"><a href="#r25">[25]</a></sup></h3><div class="place">Córdoba, al-Andalus</div><p>He is reported to have covered himself in feathers, fitted wings and glided from a height before a rough landing. The main account was written about 700 years later, so the details are uncertain. He also made colourless glass and reading lenses.</p></div></li><li class="big"><div class="yr">about 900</div><div><h3>Al-Razi separates smallpox and measles<sup class="r"><a href="#r5">[5]</a></sup></h3><div class="place">Rayy and Baghdad</div><p>One of the earliest books to describe the two as different diseases, using where and when the rash appears.</p></div></li><li class=""><div class="yr">944 to 967</div><div><h3>Al-ʻIjliyyah makes astrolabes in Aleppo<sup class="r"><a href="#r20">[20]</a></sup></h3><div class="place">Aleppo, Syria</div><p>She works for the emir Sayf al-Dawla, one of the few women scientists of the period whose name we know.</p></div></li><li class=""><div class="yr">964</div><div><h3>Al-Sufi's Book of Fixed Stars<sup class="r"><a href="#r26">[26]</a></sup></h3><div class="place">Isfahan, Iran</div><p>Describes 48 constellations, and contains the first written record of the Andromeda Galaxy, which he called a "small cloud".</p></div></li><li class="big"><div class="yr">about 1000</div><div><h3>Al-Zahrawi finishes Kitab al-Tasrif<sup class="r"><a href="#r6">[6]</a></sup></h3><div class="place">Córdoba, al-Andalus</div><p>A 30-volume medical encyclopedia. Its last volume is the first illustrated guide to surgery, with over 200 instruments.</p></div></li><li class="big"><div class="yr">1011 to 1021</div><div><h3>Ibn al-Haytham's Book of Optics<sup class="r"><a href="#r10">[10]</a></sup></h3><div class="place">Cairo, Egypt</div><p>Proves that we see because light enters the eye, and tests ideas through experiments.</p></div></li><li class=""><div class="yr">about 1020</div><div><h3>Ibn Sina finishes the Book of Healing<sup class="r"><a href="#r3">[3]</a></sup></h3><div class="place">Hamadan, Iran</div><p>A huge encyclopedia of logic, natural science, maths and philosophy, written at about 50 pages a day while he was in hiding.</p></div></li><li class="big"><div class="yr">1025</div><div><h3>Ibn Sina completes the Canon of Medicine<sup class="r"><a href="#r2">[2]</a></sup></h3><div class="place">Hamadan, Iran</div><p>Five books covering anatomy, about 800 medicines, diseases and treatments. It is used in European universities until the 1600s.</p></div></li><li class="big"><div class="yr">about 1030</div><div><h3>Al-Biruni measures the Earth and writes on India<sup class="r"><a href="#r12">[12]</a></sup></h3><div class="place">Nandana (now Pakistan) and Ghazni</div><p>Calculates the Earth's radius to within about 2%, and finishes his detailed study of India.</p></div></li><li class=""><div class="yr">1154</div><div><h3>Al-Idrisi's Tabula Rogeriana<sup class="r"><a href="#r16">[16]</a></sup></h3><div class="place">Palermo, Sicily</div><p>An atlas of 70 maps for King Roger II, with the world map also engraved on a silver disc. Copied by geographers for about 300 years.</p></div></li><li class="big"><div class="yr">1206</div><div><h3>Al-Jazari's Book of Ingenious Mechanical Devices<sup class="r"><a href="#r17">[17]</a></sup></h3><div class="place">Artuqid court, Upper Mesopotamia</div><p>50 machines, including the elephant clock, water pumps with a crankshaft, a camshaft and automata.</p></div></li><li class="big"><div class="yr">about 1242</div><div><h3>Ibn al-Nafis describes the pulmonary circulation<sup class="r"><a href="#r8">[8]</a></sup></h3><div class="place">Cairo, Egypt</div><p>He shows that blood travels from the heart through the lungs and back, correcting Galen and Ibn Sina.</p></div></li><li class=""><div class="yr">1258</div><div><h3>The Mongols sack Baghdad<sup class="r"><a href="#r29">[29]</a></sup></h3><div class="place">Baghdad</div><p>Hulegu's army takes the city within a few weeks and destroys the House of Wisdom. This is usually seen as the end of the Golden Age, although science continued in other cities.</p></div></li><li class=""><div class="yr">1259</div><div><h3>The Maragheh observatory is founded<sup class="r"><a href="#r27">[27]</a></sup></h3><div class="place">Maragheh, Iran</div><p>Led by Nasir al-Din al-Tusi. His "Tusi couple" was later used by Copernicus in his model of the solar system.</p></div></li></ol>
   <div class="tlimg">
-   <figure><img src="img/wisdom.jpg" alt="Scholars at a library"><figcaption id="cap-wisdom">Students and scholars in a library in Basra. Painted by Yahya al-Wasiti in 1237 for a copy of al-Hariri's Maqamat. Bibliothèque nationale de France.</figcaption></figure>
-   <figure><img src="img/canon2.jpg" alt="Canon of Medicine"><figcaption id="cap-canon2">The decorated opening page of a copy of the Canon made in 1597 to 1598.</figcaption></figure>
+   <figure><img src="img/wisdom.jpg" alt="Painting of scholars in a library"><figcaption id="cap-wisdom">Students and scholars in a library in Basra. Painted by Yahya al-Wasiti in 1237 for a copy of al-Hariri's Maqamat. Bibliothèque nationale de France.</figcaption></figure>
+   <figure><img src="img/canon2.jpg" alt="Decorated opening page of the Canon of Medicine"><figcaption id="cap-canon2">The decorated opening page of a copy of the Canon made in 1597 to 1598, more than 550 years after Ibn Sina wrote it.</figcaption></figure>
   </div>
  </div>
 </section>
 
 <!-- ============ 3. INVENTION ============ -->
-<section id="invention">
+<section id="invention" class="tint">
  <div class="wrap">
   <h2>3. Our invention: the NabdBand</h2>
-  <p class="lead"><i>Nabd</i> (<span class="ar">نبض</span>) is the Arabic word for pulse. The NabdBand is a wristband plus phone app that helps a patient and their doctor find out whether a new medicine is actually working. It is based on two things from Ibn Sina's Canon: his close study of the pulse, and his rules for testing a medicine.</p>
+  <p class="lead"><i>Nabd</i> (<span class="ar">نبض</span>) is the Arabic word for pulse. The NabdBand is a wristband plus a phone app that helps a patient and their doctor find out whether a new medicine is really working, or is causing side effects.</p>
 
-  <div class="inv">
+  <h3>Where the idea came from</h3>
+  <div class="two">
+   <p>We started from two parts of Ibn Sina's work. The first is the pulse. Wikipedia says he corrected earlier ideas about the pulse, was called a "pioneer of pulsology", and noticed that feelings can change the pulse rate.<sup class="r"><a href="#r1">[1]</a></sup> He even dedicated a whole treatise on the pulse to his patron in Isfahan.<sup class="r"><a href="#r1">[1]</a></sup></p>
+   <p>The second is his seven rules for testing medicines in Book 2 of the Canon.<sup class="r"><a href="#r2">[2]</a></sup> They describe the same problem doctors still have today: how do you know if a patient got better <i>because</i> of a medicine, and not just by chance? Today this is answered with clinical trials and with careful records of each patient. Our band collects that kind of record automatically.</p>
+  </div>
+
+  <div class="inv" style="margin-top:20px">
    <div class="draw">
     <svg viewBox="0 0 520 360" role="img" aria-label="Labelled drawing of the NabdBand wristband and app">
-     <rect x="0" y="0" width="520" height="360" fill="none"/>
-     <!-- band -->
      <path d="M40 150 Q40 110 80 110 L250 110 Q290 110 290 150 L290 210 Q290 250 250 250 L80 250 Q40 250 40 210 Z" fill="#0b5e63"/>
      <rect x="110" y="128" width="110" height="104" rx="18" fill="#132022" stroke="#e7f1f0" stroke-width="3"/>
      <polyline points="122,182 140,182 148,160 158,204 168,170 176,182 208,182" fill="none" stroke="#ff8a73" stroke-width="4" stroke-linejoin="round"/>
      <text x="165" y="150" fill="#e7f1f0" font-size="15" text-anchor="middle" font-family="sans-serif">72 bpm</text>
      <circle cx="252" cy="180" r="9" fill="#e7f1f0"/>
      <circle cx="66" cy="180" r="6" fill="#e7f1f0"/>
-     <!-- phone -->
      <rect x="360" y="60" width="130" height="250" rx="18" fill="#ffffff" stroke="#0b5e63" stroke-width="4"/>
      <rect x="374" y="88" width="102" height="16" rx="4" fill="#0b5e63"/>
      <text x="425" y="100" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">Medicine diary</text>
@@ -363,8 +484,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
      <rect x="378" y="232" width="94" height="30" rx="8" fill="#b4301c"/>
      <text x="425" y="252" font-size="11" fill="#fff" text-anchor="middle" font-family="sans-serif">Send to doctor</text>
      <path d="M296 180 C 320 180 330 160 356 160" stroke="#0b5e63" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
-     <!-- labels -->
-     <g font-family="sans-serif" font-size="14" fill="currentColor">
+     <g font-family="sans-serif" font-size="14">
       <circle cx="165" cy="40" r="13" fill="#b4301c"/><text x="165" y="45" fill="#fff" text-anchor="middle" font-weight="700">1</text>
       <line x1="165" y1="53" x2="165" y2="126" stroke="#b4301c" stroke-width="2"/>
       <circle cx="252" cy="300" r="13" fill="#b4301c"/><text x="252" y="305" fill="#fff" text-anchor="middle" font-weight="700">2</text>
@@ -375,142 +495,110 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
       <circle cx="425" cy="336" r="13" fill="#b4301c"/><text x="425" y="341" fill="#fff" text-anchor="middle" font-weight="700">5</text>
      </g>
     </svg>
-    <p class="small" style="margin:8px 4px 0">Our design sketch. Numbers match the parts list.</p>
+    <p class="small" style="margin:8px 4px 0">Our design sketch. The numbers match the parts list.</p>
    </div>
    <div>
     <h3>The parts</h3>
     <ol class="parts">
-     <li><b>Pulse screen.</b> A small light sensor under the screen reads the pulse all day, the way a fitness watch does. It records the speed, and also how regular or irregular the beat is, which is what Ibn Sina paid attention to.</li>
-     <li><b>"I took it" button.</b> Press once when you take your medicine. The band logs the exact time.</li>
-     <li><b>"I feel bad" button.</b> Press if you feel dizzy, sick or have a reaction. The app then asks you one simple question about what happened.</li>
+     <li><b>Pulse screen.</b> A small light sensor under the screen reads the pulse all day, the way a fitness watch does. It records the speed, and also whether the beat is regular or irregular, which is what Ibn Sina paid attention to.</li>
+     <li><b>"I took it" button.</b> Press it once when you take your medicine. The band logs the exact time.</li>
+     <li><b>"I feel bad" button.</b> Press it if you feel dizzy, sick or have a reaction. The app then asks you one simple question about what happened.</li>
      <li><b>Bluetooth link</b> to the phone app.</li>
-     <li><b>Medicine diary app.</b> It compares your pulse, sleep and symptoms in the week before the new medicine with the weeks after, and makes a one-page report for the doctor.</li>
+     <li><b>Medicine diary app.</b> It compares your pulse, sleep and symptoms in the week before a new medicine with the weeks after, and makes a one-page report for the doctor.</li>
     </ol>
    </div>
   </div>
 
-  <h3 style="margin-top:40px">How it follows Ibn Sina's rules</h3>
-  <p>In Book 2 of the Canon, Ibn Sina listed seven conditions for testing a medicine. We picked the ones that a wristband can actually help with.</p>
+  <h3 style="margin-top:36px">How it works, step by step</h3>
+  <div class="steps">
+   <div><b>Week 0: baseline</b>The patient wears the band for a week before starting the new medicine, so we know what "normal" looks like for them.</div>
+   <div><b>Weeks 1 to 4: logging</b>They press "I took it" with every dose. The band records pulse and sleep, and the "I feel bad" button records any reactions.</div>
+   <div><b>Report</b>The app compares before and after, and lines up every reaction with the time of the dose.</div>
+   <div><b>Doctor decides</b>The doctor reads the report and decides whether to keep, change or stop the medicine. The band never decides on its own.</div>
+  </div>
+
+  <h3 style="margin-top:30px">How it follows Ibn Sina's seven rules</h3>
+  <p>These are his seven rules as quoted on Wikipedia,<sup class="r"><a href="#r2">[2]</a></sup> shortened a little, with what the NabdBand does for each one. We were honest that a wristband can't help with every rule.</p>
   <table class="stack">
-   <thead><tr><th>What Ibn Sina said (simplified)</th><th>What the NabdBand does</th></tr></thead>
+   <thead><tr><th>Ibn Sina's rule</th><th>What it means</th><th>What the NabdBand does</th></tr></thead>
    <tbody>
-    <tr><td>Watch the timing. Note when the effect happens after the medicine is taken.</td><td>Logs the exact time of each dose and shows what happened to the pulse in the hours after.</td></tr>
-    <tr><td>The effect should be the same every time. If it only works once, it may be chance.</td><td>Tracks every dose over several weeks so one good or bad day does not decide everything.</td></tr>
-    <tr><td>Test the medicine on a person with one clear illness, not a mix of illnesses.</td><td>Lets the doctor tag which illness the medicine is for, so changes are not confused with other problems.</td></tr>
-    <tr><td>The strength of the medicine should match the strength of the illness.</td><td>If side effects keep showing up, the report suggests the doctor review the dose. The band never changes the dose itself.</td></tr>
-    <tr><td>Test on humans, because a medicine can act differently in a horse or a lion.</td><td>It is made for real patients in real life, not a lab.</td></tr>
+    <tr><td>1. "The drug must be free from any acquired quality"</td><td>The medicine must be pure and stored properly, not spoiled by heat, cold or other substances.</td><td>The app can scan the pharmacy label and remind the patient how to store the medicine.</td></tr>
+    <tr><td>2. "The experiment must be done on a single, not a composite condition"</td><td>Test it on a patient with one clear illness, so you know what it is acting on.</td><td>The doctor tags which illness the medicine is for, and the report flags other illnesses that could confuse the results.</td></tr>
+    <tr><td>3. "The drug must be tested on two contrary conditions"</td><td>Check whether it cures the illness itself or only eases the symptoms.</td><td>Not something a wristband can do. This needs a proper medical trial.</td></tr>
+    <tr><td>4. "The quality of the drug must correspond to the strength of the disease"</td><td>Start with the weakest dose and slowly increase it.</td><td>The report shows how the pulse and symptoms changed each time the dose went up, so the doctor can find the right dose.</td></tr>
+    <tr><td>5. "Consider the time needed for the drug to take effect"</td><td>Watch how long after a dose the effect appears.</td><td>Every dose is time-stamped, and the app shows what happened in the hours after it.</td></tr>
+    <tr><td>6. "The effect of the drug should be the same in all cases or, at least, in most"</td><td>If it only works once, it might be luck.</td><td>Tracks every dose over weeks, so one good or bad day does not decide everything.</td></tr>
+    <tr><td>7. "Experiments should be carried out on the human body"</td><td>A medicine may act differently in animals than in people.</td><td>It is made for real patients in real daily life.</td></tr>
    </tbody>
   </table>
 
   <h3>Who it helps</h3>
   <div class="steps">
-   <div><b>Older patients</b>who take many medicines and forget which one started when they began feeling unwell.</div>
-   <div><b>Doctors</b>who only see a patient for ten minutes and need real data from the weeks in between.</div>
-   <div><b>People with heart problems</b>where some medicines can change the heartbeat.</div>
-   <div><b>Clinics in rural areas</b>where patients live far away and cannot come in often.</div>
+   <div><b>Older patients</b>who take many medicines and can't remember which one they started just before they felt unwell.</div>
+   <div><b>Doctors</b>who see a patient for ten minutes and need real information from the weeks in between.</div>
+   <div><b>People with heart conditions</b>because some medicines can change the heart rate or rhythm.</div>
+   <div><b>Rural clinics</b>where patients live far away and can't come in often.</div>
   </div>
-  <p><b>Limits we thought about:</b> it is not a medical device that diagnoses anything. It only collects information for a doctor to look at. Pulse sensors on the wrist can also be less accurate on some skin tones and when the person is moving, so the app would need to be tested on lots of different people first. That is actually Ibn Sina's point too: test it properly before you trust it.</p>
-  <p class="small">Rough cost if built today: similar to a basic fitness band, roughly 30 to 50 US dollars, since it uses the same sort of sensor.</p>
+  <h3>Limits we thought about</h3>
+  <ul>
+   <li>It is not a medical device that diagnoses illness. It only collects information for a doctor.</li>
+   <li>Wrist pulse sensors can be less accurate when the person is moving, and on some skin tones. The band would need to be tested on many different people first, which is Ibn Sina's own point: test properly before you trust it.</li>
+   <li>Health data is private, so the report would be encrypted and only shared when the patient taps "Send to doctor".</li>
+  </ul>
+  <p class="small">Rough cost if built today: about the same as a basic fitness band, roughly 30 to 50 US dollars, because it uses the same kind of sensor.</p>
  </div>
 </section>
 
 <!-- ============ 4. POSTER ============ -->
-<section id="poster" class="tint">
+<section id="poster">
  <div class="wrap">
-  <h2>4. Poster: You have met Ibn Sina today</h2>
-  <p class="lead">We made the poster to hang in a school corridor, so it has to be readable from a few steps away. Each box links something normal from our day to something he wrote about a thousand years ago.</p>
+  <h2>4. Poster: How Ibn Sina affects your daily life</h2>
+  <p class="lead">We designed the poster to hang in a school corridor, so it needs to be readable from a few steps away. Each box links something ordinary from our day to something Ibn Sina wrote about a thousand years ago. The sources for every box are listed under the poster.</p>
 
   <div class="poster">
    <header>
     <div>
      <h2>You have met Ibn Sina today.</h2>
-     <p class="sub">He lived 1,000 years ago in Persia. His medical book, the Canon, was used to train doctors in Asia and Europe for about 600 years. Here is where his ideas still show up.</p>
+     <p class="sub">He was born around 980 near Bukhara. His medical encyclopedia, the Canon, was used to train doctors in the Muslim world and Europe for about 600 years. Here is where his ideas still show up.</p>
     </div>
     <img src="img/canon.jpg" alt="Manuscript of the Canon of Medicine">
    </header>
    <div class="grid">
-    <div><h3>Staying home when you're ill</h3><p>He wrote that some illnesses pass from person to person, and described keeping sick people apart. Isolating when you have the flu or COVID follows the same idea.</p><p class="then">He wrote this about 850 years before germs were proved to cause disease.</p></div>
-    <div><h3>Medicine you can trust</h3><p>Every pill at the pharmacy was tested in trials first. His rules for testing a medicine (same result every time, watch the timing, test on humans) are an early version of how trials work.</p></div>
-    <div><h3>The nurse checking your pulse</h3><p>He described many types of pulse and what they could mean. Taking the pulse is still one of the first checks at any clinic or hospital.</p></div>
-    <div><h3>Mind and body together</h3><p>He wrote that worry, sadness and fear can make the body ill. Today doctors and school counsellors know that stress affects health too.</p></div>
-    <div><h3>Your exercise and sleep advice</h3><p>The Canon talks about exercise, sleep, diet and fresh air as ways to stay healthy, not just to cure illness. That is basically what we learn in health class.</p></div>
-    <div><h3>Doctors' training</h3><p>He split medicine into clear subjects: anatomy, diseases, treatments, medicines. Medical schools still teach in a similar order.</p></div>
+    <div><h3>Staying home when you're ill</h3><p>He wrote that diseases can be passed on by tiny invisible things, and that sick people should be kept apart, especially with tuberculosis. Isolating with flu or COVID follows the same idea.</p><p class="then">The word "quarantine" came later, from the Venetian for "forty days" in the 1300s.</p></div>
+    <div><h3>Medicine you can trust</h3><p>Every medicine at the pharmacy was tested in trials first. His seven rules (one illness at a time, start with a small dose, watch the timing, check it works every time, test on humans) are an early version of how trials work.</p></div>
+    <div><h3>The nurse checking your pulse</h3><p>He wrote a whole treatise on the pulse and noticed that feelings can change it. Checking the pulse is still one of the first things done at any clinic.</p></div>
+    <div><h3>Mind and body together</h3><p>He treated a prince who believed he was a cow by playing along with him. He saw that the mind affects the body. Today doctors know stress and worry affect health too.</p></div>
+    <div><h3>Clean water</h3><p>The Canon describes how diseases spread through water and soil, about 800 years before scientists proved germs cause disease. Clean drinking water is still one of the most important health rules in the world.</p></div>
+    <div><h3>Your doctor's training</h3><p>The Canon splits medicine into clear parts: anatomy, medicines, diseases of each body part, whole-body diseases and recipes. Medical students still learn in a similar order.</p></div>
    </div>
-   <footer>"The knowledge of anything, since all things have causes, is not acquired or complete unless it is known by its causes." Ibn Sina, The Canon of Medicine</footer>
+   <footer>"The most famous medical textbook ever written." William Osler, Canadian physician, about the Canon of Medicine</footer>
   </div>
+  <p class="small" style="max-width:900px;margin:12px auto 0">Poster sources: isolation and invisible organisms<sup class="r"><a href="#r1">[1]</a></sup><sup class="r"><a href="#r31">[31]</a></sup>; the seven rules<sup class="r"><a href="#r2">[2]</a></sup>; pulse and feelings<sup class="r"><a href="#r1">[1]</a></sup>; the cow story<sup class="r"><a href="#r1">[1]</a></sup>; water and soil<sup class="r"><a href="#r2">[2]</a></sup>; the five books<sup class="r"><a href="#r2">[2]</a></sup>; Osler quote<sup class="r"><a href="#r2">[2]</a></sup>.</p>
  </div>
 </section>
 
 <!-- ============ 5. INTERVIEW ============ -->
-<section id="interview">
+<section id="interview" class="tint">
  <div class="wrap">
   <h2>5. If we could interview Ibn Sina</h2>
-  <p class="lead">We decided to interview Ibn Sina because we know the most about him, and because he wrote an autobiography, so some of these questions build on things he said about himself.</p>
-  <div id="qs"></div>
+  <p class="lead">We chose to interview Ibn Sina because we know the most about him, and because he wrote a short autobiography that his student al-Juzjani finished after his death.<sup class="r"><a href="#r4">[4]</a></sup> Each question below says why we would ask it. Under each one we also wrote what we think he might answer, based on what we read.</p>
+  <div id="qs"><div class="q"><div class="n">1</div><div><blockquote>In your autobiography you say you read Aristotle's <i>Metaphysics</i> forty times and still did not understand it, until you bought a cheap little book by al-Farabi at a market stall. What do you do when you are completely stuck on something?</blockquote><div class="why"><b>Why we would ask:</b> This surprised us. Someone this famous still struggled with a book, and nearly gave up. We wanted to know what kept him going, because it is good advice for us when we revise for exams.</div><p class="ans"><b>What we think he might say:</b> He would probably say that he prayed, went back to the problem with a fresh mind, and kept reading until it made sense. In his autobiography he says that when he was stuck he would go to the mosque to pray, and that he sometimes solved problems in his dreams.<sup class="r"><a href="#r4">[4]</a></sup></p></div></div><div class="q"><div class="n">2</div><div><blockquote>You became a doctor to the ruler of Bukhara when you were only 17, and you mostly taught yourself medicine. How did you know you were ready to treat patients, and how did you learn from mistakes?</blockquote><div class="why"><b>Why we would ask:</b> Today doctors study for six years or more and must pass exams before they treat anyone. We wanted to know how he judged his own skill when he was younger than us and there was no medical school to go to.</div><p class="ans"><b>What we think he might say:</b> He might say that he learned from treating real patients, not only from books. Wikipedia says his teacher al-Natili told him to continue studying on his own because he had already gone beyond him.<sup class="r"><a href="#r1">[1]</a></sup></p></div></div><div class="q"><div class="n">3</div><div><blockquote>In the Canon you wrote seven rules for testing a new medicine. How did you come up with them, and how did you tell the difference between a medicine that really works and a patient who just got better by luck?</blockquote><div class="why"><b>Why we would ask:</b> These rules are close to how clinical trials work today. We wanted to hear how he thought of them without microscopes, laboratories or statistics. Wikipedia says the rules were taken partly from Galen, so we would also ask which parts were his own idea.</div><p class="ans"><b>What we think he might say:</b> His sixth rule shows what he would say: "The effect of the drug should be the same in all cases or, at least, in most. If that is not the case, the effect is then accidental."<sup class="r"><a href="#r2">[2]</a></sup></p></div></div><div class="q"><div class="n">4</div><div><blockquote>You moved from city to city, served rulers who were at war with each other, were made a vizier and were even locked in the castle of Fardajan. How did you keep writing huge books through all that?</blockquote><div class="why"><b>Why we would ask:</b> His life was full of danger and travel, not a quiet office. We wanted to know how anyone could finish a five-book encyclopedia like that, and whether the hard times made his work better or worse.</div><p class="ans"><b>What we think he might say:</b> We know he wrote the Book of Healing at about 50 pages a day while hiding in a friend's house, and that his time in Isfahan under Ala al-Dawla was the most stable period of his life.<sup class="r"><a href="#r1">[1]</a></sup> He might say he worked best when he finally had peace.</p></div></div><div class="q"><div class="n">5</div><div><blockquote>Your medicine was based on the old idea of four "humours" in the body, which we now know is wrong. Which of your ideas do you think might be wrong, and what would you most want to see in a modern hospital?</blockquote><div class="why"><b>Why we would ask:</b> We wanted to see if he was open to being corrected. Ibn al-Nafis, a later doctor, proved that some of the anatomy in the Canon was wrong. We are curious how Ibn Sina would feel about that, and what he would think of X-rays, vaccines and antibiotics.</div><p class="ans"><b>What we think he might say:</b> Since he wrote that every event in medicine has a natural cause,<sup class="r"><a href="#r1">[1]</a></sup> we think he would be very excited by germ theory and microscopes, because they explain the "invisible" causes of disease he wrote about.</p></div></div></div>
  </div>
 </section>
 
-<section id="sources">
+<!-- ============ REFERENCES ============ -->
+<section id="refs">
  <div class="wrap">
-  <h2>Sources</h2>
-  <ul class="src">
-   <li>Ibn Sina, <i>The Canon of Medicine</i> (al-Qanun fi al-Tibb), around 1025. Rules for testing medicines are in Book 2.</li>
-   <li>W. E. Gohlman (ed. and trans.), <i>The Life of Ibn Sina</i>, State University of New York Press, 1974. His autobiography, finished by his student al-Juzjani.</li>
-   <li>Jim Al-Khalili, <i>The House of Wisdom: How Arabic Science Saved Ancient Knowledge</i>, Penguin, 2011.</li>
-   <li>Encyclopaedia Britannica articles on Avicenna, al-Razi, Ibn al-Haytham, al-Khwarizmi, al-Biruni and al-Jazari.</li>
-   <li>1001 Inventions (1001inventions.com), the touring exhibition on science in Muslim civilisation, which gave us ideas for the museum rooms.</li>
-  </ul>
-  <h3 style="margin-top:24px">Picture credits</h3>
-  <ul class="src small" id="credits"></ul>
+  <h2>References</h2>
+  <p>We used Wikipedia to look up and check facts, following its articles for each person and topic. We also used two books. All Wikipedia articles were read in December 2026.</p>
+  <ol class="refs" id="reflist"><li id="r1"><a href="https://en.wikipedia.org/wiki/Avicenna">Wikipedia, &quot;Avicenna&quot;</a></li><li id="r2"><a href="https://en.wikipedia.org/wiki/The_Canon_of_Medicine">Wikipedia, &quot;The Canon of Medicine&quot;</a></li><li id="r3"><a href="https://en.wikipedia.org/wiki/The_Book_of_Healing">Wikipedia, &quot;The Book of Healing&quot;</a></li><li id="r4">W. E. Gohlman (ed. and trans.), The Life of Ibn Sina: A Critical Edition and Annotated Translation, State University of New York Press, 1974. (Ibn Sina&#x27;s autobiography, completed by his student al-Juzjani.)</li><li id="r5"><a href="https://en.wikipedia.org/wiki/Abu_Bakr_al-Razi">Wikipedia, &quot;Abu Bakr al-Razi&quot;</a></li><li id="r6"><a href="https://en.wikipedia.org/wiki/Al-Zahrawi">Wikipedia, &quot;Al-Zahrawi&quot;</a></li><li id="r7"><a href="https://en.wikipedia.org/wiki/Al-Tasrif">Wikipedia, &quot;Al-Tasrif&quot;</a></li><li id="r8"><a href="https://en.wikipedia.org/wiki/Ibn_al-Nafis">Wikipedia, &quot;Ibn al-Nafis&quot;</a></li><li id="r9"><a href="https://en.wikipedia.org/wiki/Pulmonary_circulation">Wikipedia, &quot;Pulmonary circulation&quot;</a></li><li id="r10"><a href="https://en.wikipedia.org/wiki/Ibn_al-Haytham">Wikipedia, &quot;Ibn al-Haytham&quot;</a></li><li id="r11"><a href="https://en.wikipedia.org/wiki/Book_of_Optics">Wikipedia, &quot;Book of Optics&quot;</a></li><li id="r12"><a href="https://en.wikipedia.org/wiki/Al-Biruni">Wikipedia, &quot;Al-Biruni&quot;</a></li><li id="r13"><a href="https://en.wikipedia.org/wiki/Al-Khwarizmi">Wikipedia, &quot;Al-Khwarizmi&quot;</a></li><li id="r14"><a href="https://en.wikipedia.org/wiki/Al-Jabr">Wikipedia, &quot;Al-Jabr&quot;</a></li><li id="r15"><a href="https://en.wikipedia.org/wiki/Muhammad_al-Idrisi">Wikipedia, &quot;Muhammad al-Idrisi&quot;</a></li><li id="r16"><a href="https://en.wikipedia.org/wiki/Tabula_Rogeriana">Wikipedia, &quot;Tabula Rogeriana&quot;</a></li><li id="r17"><a href="https://en.wikipedia.org/wiki/Ismail_al-Jazari">Wikipedia, &quot;Ismail al-Jazari&quot;</a></li><li id="r18"><a href="https://en.wikipedia.org/wiki/Elephant_clock">Wikipedia, &quot;Elephant clock&quot;</a></li><li id="r19"><a href="https://en.wikipedia.org/wiki/Ban%C5%AB_M%C5%ABs%C4%81_brothers">Wikipedia, &quot;Banū Mūsā brothers&quot;</a></li><li id="r20"><a href="https://en.wikipedia.org/wiki/Al-%CA%BBIjliyyah">Wikipedia, &quot;Al-ʻIjliyyah&quot;</a></li><li id="r21"><a href="https://en.wikipedia.org/wiki/House_of_Wisdom">Wikipedia, &quot;House of Wisdom&quot;</a></li><li id="r22"><a href="https://en.wikipedia.org/wiki/Islamic_Golden_Age">Wikipedia, &quot;Islamic Golden Age&quot;</a></li><li id="r23"><a href="https://en.wikipedia.org/wiki/Fatima_al-Fihriya">Wikipedia, &quot;Fatima al-Fihriya&quot;</a></li><li id="r24"><a href="https://en.wikipedia.org/wiki/University_of_al-Qarawiyyin">Wikipedia, &quot;University of al-Qarawiyyin&quot;</a></li><li id="r25"><a href="https://en.wikipedia.org/wiki/Abbas_ibn_Firnas">Wikipedia, &quot;Abbas ibn Firnas&quot;</a></li><li id="r26"><a href="https://en.wikipedia.org/wiki/Abd_al-Rahman_al-Sufi">Wikipedia, &quot;Abd al-Rahman al-Sufi&quot;</a></li><li id="r27"><a href="https://en.wikipedia.org/wiki/Nasir_al-Din_al-Tusi">Wikipedia, &quot;Nasir al-Din al-Tusi&quot;</a></li><li id="r28"><a href="https://en.wikipedia.org/wiki/Maragheh_observatory">Wikipedia, &quot;Maragheh observatory&quot;</a></li><li id="r29"><a href="https://en.wikipedia.org/wiki/Siege_of_Baghdad">Wikipedia, &quot;Siege of Baghdad&quot;</a></li><li id="r30"><a href="https://en.wikipedia.org/wiki/Jabir_ibn_Hayyan">Wikipedia, &quot;Jabir ibn Hayyan&quot;</a></li><li id="r31"><a href="https://en.wikipedia.org/wiki/Quarantine">Wikipedia, &quot;Quarantine&quot;</a></li><li id="r32">Jim Al-Khalili, The House of Wisdom: How Arabic Science Saved Ancient Knowledge and Gave Us the Renaissance, Penguin, 2011. (General background.)</li></ol>
+  <h3 style="margin-top:28px">Picture credits</h3>
+  <p class="small">All pictures come from Wikimedia Commons, the free picture library used by Wikipedia.</p>
+  <ul class="src small" id="credits"><li>Bust of Ibn Sina, US National Library of Medicine (no known restrictions). <a href="https://commons.wikimedia.org/wiki/File:Avicenna_Bust,_left_profile_(cropped).jpg">Wikimedia Commons</a></li><li>Canon of Medicine manuscript, Avicenna Museum, Hamadan, photo by Coffeetalkh (CC BY-SA 3.0). <a href="https://commons.wikimedia.org/wiki/File:The_Canon_of_Medicine.jpg">Wikimedia Commons</a></li><li>Canon of Medicine, copy of 1597 to 1598 (public domain). <a href="https://commons.wikimedia.org/wiki/File:Avicenna_canon_1597.jpg">Wikimedia Commons</a></li><li>Al-Razi, from Gerard of Cremona&#x27;s Recueil (public domain). <a href="https://commons.wikimedia.org/wiki/File:Al-RaziInGerardusCremonensis1250.JPG">Wikimedia Commons</a></li><li>Book of Optics, title page, 1572 (public domain). <a href="https://commons.wikimedia.org/wiki/File:Book_of_Optics_Cover_Page.jpg">Wikimedia Commons</a></li><li>Al-Biruni, phases of the moon (public domain). <a href="https://commons.wikimedia.org/wiki/File:Lunar_phases_al-Biruni.jpg">Wikimedia Commons</a></li><li>Al-Khwarizmi, page of Al-Jabr (public domain). <a href="https://commons.wikimedia.org/wiki/File:Image-Al-Kit%C4%81b_al-mu%E1%B8%ABta%E1%B9%A3ar_f%C4%AB_%E1%B8%A5is%C4%81b_al-%C4%9Fabr_wa-l-muq%C4%81bala.jpg">Wikimedia Commons</a></li><li>Al-Idrisi&#x27;s world map (public domain). <a href="https://commons.wikimedia.org/wiki/File:Al-Idrisi%27s_world_map.JPG">Wikimedia Commons</a></li><li>Library scene by Yahya al-Wasiti, 1237, Bibliothèque nationale de France (public domain). <a href="https://commons.wikimedia.org/wiki/File:Maqamat_hariri.jpg">Wikimedia Commons</a></li></ul>
  </div>
 </section>
 
 <footer class="end"><div class="wrap">Group 9: Ibn Sina &middot; Islamic Golden Age project</div></footer>
 
-<script>
-{
-const T=[
- [762,'Baghdad is founded','Baghdad','Caliph al-Mansur builds a new round city. It becomes the centre of learning for the next 500 years.',0],
- ['about 800','The House of Wisdom grows','Baghdad','Under the caliphs Harun al-Rashid and al-Ma\'mun, scholars translate Greek, Persian and Indian books on maths, medicine and astronomy into Arabic. Paper, learned from China, makes books cheaper to copy.',1],
- ['about 820','Al-Khwarizmi writes the first algebra book','Baghdad','His book gives us the word "algebra". His name gives us "algorithm".',1],
- ['about 850','The Banu Musa brothers\' Book of Ingenious Devices','Baghdad','Three brothers describe about 100 machines, including automatic fountains and an early programmable music player.',0],
- [859,'Fatima al-Fihri founds al-Qarawiyyin','Fez, Morocco','It began as a mosque with a place of learning, and it is often called the oldest university in the world still running.',0],
- ['about 875','Abbas ibn Firnas tries to fly','Córdoba','He jumps from a hill with a wing frame covered in feathers and glides for some distance before a hard landing.',0],
- ['about 910','Al-Razi separates smallpox and measles','Baghdad and Rayy','His treatise is the first clear description of the two as different diseases.',1],
- [964,'Al-Sufi\'s Book of Fixed Stars','Isfahan','Includes the first written record of what we now call the Andromeda galaxy, described as a "small cloud".',0],
- ['about 1000','Al-Zahrawi\'s surgery book','Córdoba','Volume 30 of his encyclopedia shows around 200 surgical tools, many still used in similar forms.',1],
- ['1011 to 1021','Ibn al-Haytham\'s Book of Optics','Cairo','Shows that we see because light enters the eye, and tests ideas with experiments.',1],
- ['about 1025','Ibn Sina finishes the Canon of Medicine','Hamadan and Isfahan','A five-book medical encyclopedia used in Europe and the Middle East for centuries.',1],
- ['about 1030s','Al-Biruni measures the Earth','Nandana, now Pakistan','Uses a mountain and trigonometry to get the Earth\'s radius within about 1%.',0],
- [1154,'Al-Idrisi\'s world map','Palermo, Sicily','The Tabula Rogeriana, one of the most accurate maps of the medieval world.',0],
- [1206,'Al-Jazari\'s book of machines','Diyarbakır','Detailed plans for clocks, pumps and robots, including the elephant clock.',1],
- [1242,'Ibn al-Nafis explains blood flow through the lungs','Cairo','He describes the pulmonary circulation about 300 years before European scientists.',1],
- [1258,'The Mongols sack Baghdad','Baghdad','The city is destroyed and many libraries are lost. This is usually taken as the end of the Golden Age, though science carried on in other cities.',0],
- [1259,'The Maragheh observatory opens','Maragheh, Iran','Nasir al-Din al-Tusi leads it. His "Tusi couple" model was later used in astronomy in Europe.',0]
-];
-document.getElementById('tl').innerHTML=T.map(t=>`<li class="${t[4]?'big':''}"><div class="yr">${t[0]}</div><div><h3>${t[1]}</h3><div class="place">${t[2]}</div><p>${t[3]}</p></div></li>`).join('');
-
-const Q=[
- ['You say in your autobiography that you read Aristotle\'s Metaphysics forty times and still did not understand it, until you bought a cheap book by al-Farabi at a market stall. What do you do when you are completely stuck on something?','We picked this because it surprised us. Someone this famous still struggled, and we wanted to know what kept him going. It is also useful advice for us when we study.'],
- ['You were treating patients as a teenager and mostly taught yourself medicine. How did you know you were ready, and how did you learn from your mistakes?','Today doctors train for many years before they are trusted with patients. We want to know how he judged his own skill when there were no exams or licences.'],
- ['In the Canon you wrote rules for testing a medicine. How did you work out the difference between a medicine that really works and a patient who just got better by luck?','This is the idea behind modern clinical trials. We want to hear how he came up with it without the tools and statistics we have now.'],
- ['You wrote huge books while moving from city to city, working for different rulers, and even while you were locked up in the castle of Fardajan. How did you keep working in those conditions?','His life was full of danger and travel, not a quiet office. We were curious how anyone could finish a five-book encyclopedia like that.'],
- ['Which of your ideas do you think might be wrong, and what would you most want to see in a modern hospital?','Some of his medicine was based on the old theory of the four humours, which we now know is wrong. We want to see if he was open to being corrected, and what he would think of things like X-rays and vaccines.']
-];
-document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="n">${i+1}</div><div><blockquote>${q[0]}</blockquote><div class="why"><b>Why we would ask:</b> ${q[1]}</div></div></div>`).join('');
-const CR=[
- ['Bust of Ibn Sina','US National Library of Medicine','no restrictions','Avicenna_Bust,_left_profile_(cropped).jpg'],
- ['Canon of Medicine manuscript, Hamadan','photo by Coffeetalkh','CC BY-SA 3.0','The_Canon_of_Medicine.jpg'],
- ['Canon of Medicine, 1597 copy','','public domain','Avicenna_canon_1597.jpg'],
- ['Al-Razi, Gerard of Cremona','','public domain','Al-RaziInGerardusCremonensis1250.JPG'],
- ['Book of Optics, 1572','','public domain','Book_of_Optics_Cover_Page.jpg'],
- ['Al-Biruni, lunar phases','','public domain','Lunar_phases_al-Biruni.jpg'],
- ['Al-Khwarizmi, algebra page','','public domain','Image-Al-Kitāb_al-muḫtaṣar_fī_ḥisāb_al-ğabr_wa-l-muqābala.jpg'],
- ['Al-Idrisi world map','','public domain','Al-Idrisi%27s_world_map.JPG'],
- ['Library scene, al-Wasiti','Bibliothèque nationale de France','public domain','Maqamat_hariri.jpg']
-];
-document.getElementById('credits').innerHTML=CR.map(c=>`<li>${c[0]}${c[1]?', '+c[1]:''} (${c[2]}). <a href="https://commons.wikimedia.org/wiki/File:${c[3]}">Wikimedia Commons</a></li>`).join('');
-}
-</script>
 </body>
 </html>
