@@ -69,7 +69,7 @@ section.tint{background:var(--tealx)}
 .sci{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px dashed var(--line)}
 .sci:last-child{border-bottom:0}
 .sci figure{margin:0}
-.sci img{border-radius:4px;aspect-ratio:4/5;object-fit:cover;background:var(--tealx)}
+.sci img{border-radius:4px;max-height:420px;object-fit:contain;object-position:left top}
 .sci figcaption{font-size:13px;color:var(--soft);margin-top:6px}
 .sci h4{font-family:Lora,serif;font-size:22px;margin:0}
 .sci .dates{color:var(--soft);font-size:15px;margin-bottom:10px}
@@ -78,7 +78,7 @@ section.tint{background:var(--tealx)}
 :root[data-theme=dark] .sci dt{color:#6fc6c2}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sci dt{color:#6fc6c2}}
 .sci dd{margin:0}
-@media(max-width:640px){.sci{grid-template-columns:minmax(0,1fr)}.sci img{aspect-ratio:16/10}.sci dl{grid-template-columns:minmax(0,1fr)}.sci dd{margin-bottom:8px}}
+@media(max-width:640px){.sci{grid-template-columns:minmax(0,1fr)}.sci img{max-height:320px}.sci dl{grid-template-columns:minmax(0,1fr)}.sci dd{margin-bottom:8px}}
 
 /* timeline */
 .tl{position:relative;margin:30px 0 0;padding:0;list-style:none}
@@ -160,7 +160,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   </div>
   <figure>
    <img src="img/avicenna.jpg" alt="Portrait of Ibn Sina">
-   <figcaption id="cap-avicenna">Ibn Sina (known in Europe as Avicenna), 980 to 1037.</figcaption>
+   <figcaption id="cap-avicenna">An imagined portrait of Ibn Sina (980 to 1037). No portrait was made while he was alive, so every picture of him is an artist's idea.</figcaption>
   </figure>
  </div>
 </header>
@@ -194,7 +194,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    <h3>Room 1: Medicine and the body</h3>
 
    <div class="sci">
-    <figure><img src="img/canon.jpg" alt="Page from The Canon of Medicine"><figcaption id="cap-canon">A page from Ibn Sina's Canon of Medicine.</figcaption></figure>
+    <figure><img src="img/canon.jpg" alt="Page from The Canon of Medicine"><figcaption id="cap-canon">A Persian manuscript copy of the Canon of Medicine, kept at the Avicenna Museum and Mausoleum in Hamadan, Iran.</figcaption></figure>
     <div>
      <h4>Ibn Sina (Avicenna)</h4>
      <div class="dates">980 to 1037 &middot; born near Bukhara (now Uzbekistan), died in Hamadan (Iran)</div>
@@ -209,7 +209,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    </div>
 
    <div class="sci">
-    <figure><img src="img/razi.jpg" alt="Al-Razi"><figcaption id="cap-razi">Al-Razi.</figcaption></figure>
+    <figure><img src="img/razi.jpg" alt="Al-Razi"><figcaption id="cap-razi">Al-Razi as drawn in a European medical book by Gerard of Cremona, about 1250 to 1260. This shows how famous he was in Europe.</figcaption></figure>
     <div>
      <h4>Al-Razi (Rhazes)</h4>
      <div class="dates">about 865 to 925 &middot; Rayy, near modern Tehran</div>
@@ -223,7 +223,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    </div>
 
    <div class="sci">
-    <figure><img src="img/zahrawi.jpg" alt="Surgical instruments drawn by al-Zahrawi"><figcaption id="cap-zahrawi">Surgical tools drawn in al-Zahrawi's book.</figcaption></figure>
+    <figure><img src="img/zahrawi.jpg" alt="Surgical instruments drawn by al-Zahrawi"><figcaption id="cap-zahrawi">Pages from al-Zahrawi's Treatise on Surgery with drawings of his instruments. 13th-century copy, Chester Beatty Library, Dublin.</figcaption></figure>
     <div>
      <h4>Al-Zahrawi (Abulcasis)</h4>
      <div class="dates">936 to 1013 &middot; Córdoba, al-Andalus (Spain)</div>
@@ -236,7 +236,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    </div>
 
    <div class="sci">
-    <figure><img src="img/nafis.jpg" alt="Ibn al-Nafis manuscript"><figcaption id="cap-nafis">Ibn al-Nafis.</figcaption></figure>
+    <figure><img src="img/nafis.jpg" alt="Ibn al-Nafis manuscript"><figcaption id="cap-nafis">A copy of Ibn al-Nafis's Commentary on Avicenna's Canon. Wellcome Collection, London.</figcaption></figure>
     <div>
      <h4>Ibn al-Nafis</h4>
      <div class="dates">1213 to 1288 &middot; Damascus and Cairo</div>
@@ -251,7 +251,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   <div class="room">
    <h3>Room 2: Light, eyes and the sky</h3>
    <div class="sci">
-    <figure><img src="img/haytham.jpg" alt="Ibn al-Haytham"><figcaption id="cap-haytham">Ibn al-Haytham.</figcaption></figure>
+    <figure><img src="img/haytham.jpg" alt="Ibn al-Haytham"><figcaption id="cap-haytham">Title page of the 1572 Latin printing of Ibn al-Haytham's Book of Optics, edited by Friedrich Risner.</figcaption></figure>
     <div>
      <h4>Ibn al-Haytham (Alhazen)</h4>
      <div class="dates">about 965 to 1040 &middot; born in Basra (Iraq), worked in Cairo</div>
@@ -265,7 +265,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
    </div>
 
    <div class="sci">
-    <figure><img src="img/biruni.jpg" alt="Al-Biruni"><figcaption id="cap-biruni">Al-Biruni.</figcaption></figure>
+    <figure><img src="img/biruni.jpg" alt="Al-Biruni"><figcaption id="cap-biruni">Al-Biruni's drawing of the phases of the moon, from a later copy of his astronomy book, Kitab al-Tafhim.</figcaption></figure>
     <div>
      <h4>Al-Biruni</h4>
      <div class="dates">973 to after 1050 &middot; Khwarazm (Central Asia), later Ghazni (Afghanistan)</div>
@@ -281,7 +281,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   <div class="room">
    <h3>Room 3: Numbers and maps</h3>
    <div class="sci">
-    <figure><img src="img/khwarizmi.jpg" alt="Al-Khwarizmi"><figcaption id="cap-khwarizmi">Al-Khwarizmi.</figcaption></figure>
+    <figure><img src="img/khwarizmi.jpg" alt="Al-Khwarizmi"><figcaption id="cap-khwarizmi">A page from al-Khwarizmi's algebra book, al-Kitab al-Mukhtasar fi Hisab al-Jabr wal-Muqabala.</figcaption></figure>
     <div>
      <h4>Al-Khwarizmi</h4>
      <div class="dates">about 780 to 850 &middot; Khwarazm, worked at the House of Wisdom in Baghdad</div>
@@ -293,7 +293,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
     </div>
    </div>
    <div class="sci">
-    <figure><img src="img/idrisi.jpg" alt="Al-Idrisi's world map"><figcaption id="cap-idrisi">Al-Idrisi's world map.</figcaption></figure>
+    <figure><img src="img/idrisi.jpg" alt="Al-Idrisi's world map"><figcaption id="cap-idrisi">A copy of al-Idrisi's world map. South is at the top, so Arabia is in the middle and Europe is at the bottom right.</figcaption></figure>
     <div>
      <h4>Al-Idrisi</h4>
      <div class="dates">1100 to about 1165 &middot; born in Ceuta, worked in Palermo, Sicily</div>
@@ -308,7 +308,7 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   <div class="room">
    <h3>Room 4: Machines and clocks</h3>
    <div class="sci">
-    <figure><img src="img/jazari.jpg" alt="Al-Jazari's elephant clock"><figcaption id="cap-jazari">Al-Jazari's elephant clock.</figcaption></figure>
+    <figure><img src="img/jazari.jpg" alt="Al-Jazari's elephant clock"><figcaption id="cap-jazari">The elephant clock, from a 1315 copy of al-Jazari's Book of Knowledge of Ingenious Mechanical Devices.</figcaption></figure>
     <div>
      <h4>Al-Jazari</h4>
      <div class="dates">1136 to 1206 &middot; Diyarbakır (Turkey)</div>
@@ -332,9 +332,9 @@ footer.end{padding:30px 0 50px;color:var(--soft);font-size:14px}
   <p class="lead">Most historians date the Golden Age from the founding of Baghdad in 762 to the Mongol attack on Baghdad in 1258. Some dates for early scholars are only roughly known, so we wrote "about" where that is the case. Red dots are the discoveries we think matter most.</p>
   <ol class="tl" id="tl"></ol>
   <div class="tlimg">
-   <figure><img src="img/wisdom.jpg" alt="Scholars at a library"><figcaption id="cap-wisdom">Scholars in a library, from a 13th-century manuscript.</figcaption></figure>
-   <figure><img src="img/canon2.jpg" alt="Canon of Medicine"><figcaption id="cap-canon2">The Canon of Medicine.</figcaption></figure>
-   <figure><img src="img/jazari2.jpg" alt="Al-Jazari machine drawing"><figcaption id="cap-jazari2">One of al-Jazari's machines.</figcaption></figure>
+   <figure><img src="img/wisdom.jpg" alt="Scholars at a library"><figcaption id="cap-wisdom">Students and scholars in a library in Basra. Painted by Yahya al-Wasiti in 1237 for a copy of al-Hariri's Maqamat. Bibliothèque nationale de France.</figcaption></figure>
+   <figure><img src="img/canon2.jpg" alt="Canon of Medicine"><figcaption id="cap-canon2">The decorated opening page of a copy of the Canon made in 1597 to 1598.</figcaption></figure>
+   <figure><img src="img/jazari2.jpg" alt="Al-Jazari machine drawing"><figcaption id="cap-jazari2">A water-raising machine from a 1315 copy of al-Jazari's book. Süleymaniye Library, Istanbul.</figcaption></figure>
   </div>
  </div>
 </section>
@@ -501,6 +501,23 @@ const Q=[
  ['Which of your ideas do you think might be wrong, and what would you most want to see in a modern hospital?','Some of his medicine was based on the old theory of the four humours, which we now know is wrong. We want to see if he was open to being corrected, and what he would think of things like X-rays and vaccines.']
 ];
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<div class="q"><div class="n">${i+1}</div><div><blockquote>${q[0]}</blockquote><div class="why"><b>Why we would ask:</b> ${q[1]}</div></div></div>`).join('');
+const CR=[
+ ['Portrait of Ibn Sina','BIU Santé, Paris','Licence Ouverte','Avicenne_-_Avicenna_-_Ibn_Sina_(980-1037)_CIPB2067.jpg'],
+ ['Bust of Ibn Sina','US National Library of Medicine','no restrictions','Avicenna_Bust,_left_profile_(cropped).jpg'],
+ ['Canon of Medicine manuscript, Hamadan','photo by Coffeetalkh','CC BY-SA 3.0','The_Canon_of_Medicine.jpg'],
+ ['Canon of Medicine, 1597 copy','','public domain','Avicenna_canon_1597.jpg'],
+ ['Al-Razi, Gerard of Cremona','','public domain','Al-RaziInGerardusCremonensis1250.JPG'],
+ ['Al-Zahrawi, Treatise on Surgery','Chester Beatty Library','public domain','Treatise_on_Surgery_of_al-Zahrawi_(CBL_Ar_3172,_ff._49b-50a).jpg'],
+ ['Ibn al-Nafis, Commentary','Wellcome Collection','CC BY 4.0','Ibn_an-Nafis,_Commentary_on_Avicenna%27s_Wellcome_L0011502.jpg'],
+ ['Book of Optics, 1572','','public domain','Book_of_Optics_Cover_Page.jpg'],
+ ['Al-Biruni, lunar phases','','public domain','Lunar_phases_al-Biruni.jpg'],
+ ['Al-Khwarizmi, algebra page','','public domain','Image-Al-Kitāb_al-muḫtaṣar_fī_ḥisāb_al-ğabr_wa-l-muqābala.jpg'],
+ ['Al-Idrisi world map','','public domain','Al-Idrisi%27s_world_map.JPG'],
+ ['Al-Jazari elephant clock','','public domain','Al-jazari_elephant_clock.png'],
+ ['Al-Jazari water device','Süleymaniye Library','public domain','Al-jazari_water_device.jpg'],
+ ['Library scene, al-Wasiti','Bibliothèque nationale de France','public domain','Maqamat_hariri.jpg']
+];
+document.getElementById('credits').innerHTML=CR.map(c=>`<li>${c[0]}${c[1]?', '+c[1]:''} (${c[2]}). <a href="https://commons.wikimedia.org/wiki/File:${c[3]}">Wikimedia Commons</a></li>`).join('');
 }
 </script>
 </body>
